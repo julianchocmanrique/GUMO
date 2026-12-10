@@ -158,7 +158,7 @@ function capturePreview(
   direction,
   renderStudio,
 ) {
-  if (renderer.getContext().isContextLost()) return null;
+  if (renderer.getContext?.().isContextLost()) return null;
   const result = document.createElement("canvas");
   result.width = 440;
   result.height = 286;
@@ -166,7 +166,7 @@ function capturePreview(
   if (!ctx) return null;
   const originalSize = renderer.getSize(new THREE.Vector2());
   const ratio = renderer.getPixelRatio();
-  const oldTarget = renderer.getRenderTarget();
+  const oldTarget = renderer.getRenderTarget?.();
   const shot = camera.clone();
   shot.aspect = result.width / result.height;
   shot.updateProjectionMatrix();
@@ -181,7 +181,7 @@ function capturePreview(
   ctx.fillStyle = background;
   ctx.fillRect(0, 0, result.width, result.height);
   try {
-    renderer.setRenderTarget(null);
+    renderer.setRenderTarget?.(null);
     renderer.setPixelRatio(1);
     renderer.setSize(result.width, result.height, false);
     renderStudio(shot);
@@ -189,7 +189,7 @@ function capturePreview(
   } finally {
     renderer.setPixelRatio(ratio);
     renderer.setSize(originalSize.x, originalSize.y, false);
-    renderer.setRenderTarget(oldTarget);
+    renderer.setRenderTarget?.(oldTarget);
   }
   for (const quality of [0.76, 0.57, 0.38]) {
     const encoded = result.toDataURL("image/webp", quality);
@@ -395,11 +395,40 @@ function containDistance(root, target, direction, camera) {
   return distance;
 }
 
+function createWebGLStudioRenderer() {
+  for (const [powerPreference, antialias] of [
+    ["default", true],
+    ["low-power", false],
+  ]) {
+    const canvas = document.createElement("canvas");
+    let context;
+    try {
+      context = canvas.getContext("webgl2", {
+        alpha: true,
+        antialias,
+        powerPreference,
+      });
+      if (context)
+        return new THREE.WebGLRenderer({
+          canvas,
+          context,
+          alpha: true,
+          antialias,
+        });
+    } catch {
+      context?.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+  }
+  return null;
+}
+
 function startStudio(
   root,
   moto,
   resources,
-  lostContext,
+  renderer,
+  software,
+  renderFailed,
   preparedBike,
   paintSuffix,
 ) {
@@ -416,21 +445,19 @@ function startStudio(
   workspace.append(stage, rail);
   frame.append(workspace, panel);
   root.append(frame);
-  const renderer = new THREE.WebGLRenderer({
-    alpha: true,
-    antialias: true,
-    powerPreference: "high-performance",
-  });
   resources.push(() => {
     renderer.dispose();
-    renderer.forceContextLoss();
+    renderer.forceContextLoss?.();
   });
-  const gl = renderer.getContext();
-  const gpu = gl.getExtension("WEBGL_debug_renderer_info");
+  const gl = renderer.getContext?.();
+  const gpu = gl?.getExtension("WEBGL_debug_renderer_info");
   const softwareGpu =
-    gpu &&
-    /swiftshader|llvmpipe|software rasterizer|basic render driver/i.test(
-      gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL),
+    software ||
+    Boolean(
+      gpu &&
+        /swiftshader|llvmpipe|software rasterizer|basic render driver/i.test(
+          gl.getParameter(gpu.UNMASKED_RENDERER_WEBGL),
+        ),
     );
   const canvas = renderer.domElement;
   canvas.className = "gpaint-canvas";
@@ -443,21 +470,28 @@ function startStudio(
       ". Usa las flechas para girar, más o menos para acercar y alejar, y 0 para restablecer la vista.",
   );
   stage.append(canvas);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.04;
+  const scene = new THREE.Scene();
+  if (!software) {
+    renderer.debug.onShaderError = (context, program) => {
+      throw new Error(
+        context.getProgramInfoLog(program) ||
+          "No se pudo preparar el material 3D.",
+      );
+    };
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.setClearColor(0x000000, 0);
+    renderer.shadowMap.enabled = !softwareGpu;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
+    scene.environment = studioEnvironment();
+    resources.push(() => scene.environment?.dispose());
+  }
   renderer.setPixelRatio(
     Math.min(window.devicePixelRatio || 1, softwareGpu ? 1 : 1.8),
   );
-  renderer.setClearColor(0x000000, 0);
-  renderer.shadowMap.enabled = !softwareGpu;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.shadowMap.autoUpdate = false;
-  renderer.shadowMap.needsUpdate = true;
-  const scene = new THREE.Scene();
-  const env = studioEnvironment();
-  scene.environment = env;
-  resources.push(() => env.dispose());
   const bike = preparedBike || createPaintableBike(moto);
   if (!preparedBike) resources.push(() => bike.dispose());
   scene.add(bike.root);
@@ -583,89 +617,95 @@ function startStudio(
     .add(new THREE.Vector3(-length, 0.36 * length, 1.6 * length));
   fill.target.position.copy(center);
   scene.add(fill, fill.target);
-  const floorY = box.min.y - length * 0.0008;
-  // The matte catches the same physical shadows at every camera angle. Its transparent
-  // surroundings join the soft studio sweep without a visible ground edge or horizon.
-  const plane = new THREE.PlaneGeometry(length * 12, length * 12);
-  const floorMaterial = new THREE.ShadowMaterial({
-    color: 0x10151a,
-    opacity: 0.23,
-    depthWrite: false,
-  });
-  const floor = new THREE.Mesh(plane, floorMaterial);
-  floor.layers.set(1);
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.set(center.x, floorY, center.z);
-  floor.receiveShadow = true;
-  scene.add(floor);
-  const reflection = softwareGpu
-    ? null
-    : createFloorReflection(scene, center, floorY, length);
-  resources.push(() => {
-    reflection?.dispose();
-    floorMaterial.dispose();
-    plane.dispose();
-  });
-  const shadowCanvas = document.createElement("canvas");
-  shadowCanvas.width = 96;
-  shadowCanvas.height = 96;
-  const ctx = shadowCanvas.getContext("2d");
-  const contact = ctx.createRadialGradient(48, 48, 3, 48, 48, 48);
-  contact.addColorStop(0, "rgba(4,8,10,.70)");
-  contact.addColorStop(0.54, "rgba(4,8,10,.38)");
-  contact.addColorStop(1, "rgba(9,13,14,0)");
-  ctx.fillStyle = contact;
-  ctx.fillRect(0, 0, 96, 96);
-  const contactMap = new THREE.CanvasTexture(shadowCanvas);
-  const contactPlane = new THREE.PlaneGeometry(
-    size.x * 1.19,
-    Math.max(size.z * 1.8, length * 0.39),
-  );
-  const contactMaterial = new THREE.MeshBasicMaterial({
-    map: contactMap,
-    transparent: true,
-    depthWrite: false,
-    toneMapped: false,
-  });
-  const contactShadow = new THREE.Mesh(contactPlane, contactMaterial);
-  contactShadow.rotation.x = -Math.PI / 2;
-  contactShadow.position.copy(floor.position);
-  contactShadow.position.y = floorY + length * 0.0011;
-  contactShadow.layers.set(1);
-  contactShadow.renderOrder = 1;
-  scene.add(contactShadow);
-  // The two tire contact patches anchor the small area where each wheel actually meets the surface.
-  const patchGeometry = new THREE.PlaneGeometry(length * 0.173, length * 0.105);
-  const wheelPoints = [new THREE.Vector3(), new THREE.Vector3()];
-  const wheelCount = [0, 0];
-  const vertex = new THREE.Vector3();
-  bike.root.traverse((obj) => {
-    const verts = obj.isMesh && obj.geometry?.attributes.position;
-    if (!verts) return;
-    for (let i = 0; i < verts.count; i++) {
-      vertex.fromBufferAttribute(verts, i).applyMatrix4(obj.matrixWorld);
-      if (vertex.y > floorY + length * 0.013) continue;
-      const side = vertex.x > center.x ? 1 : 0;
-      wheelPoints[side].add(vertex);
-      wheelCount[side]++;
-    }
-  });
-  wheelPoints.forEach((point, i) => {
-    if (!wheelCount[i]) return;
-    point.divideScalar(wheelCount[i]);
-    const patch = new THREE.Mesh(patchGeometry, contactMaterial);
-    patch.rotation.x = -Math.PI / 2;
-    patch.position.set(point.x, floorY + length * 0.00125, point.z);
-    patch.layers.set(1);
-    patch.renderOrder = 3;
-    scene.add(patch);
-  });
-  resources.push(() => {
-    patchGeometry.dispose();
-    contactMap.dispose();
-    contactPlane.dispose();
-    contactMaterial.dispose();
-  });
+  let reflection;
+  if (!software) {
+    const floorY = box.min.y - length * 0.0008;
+    // The matte catches the same physical shadows at every camera angle. Its transparent
+    // surroundings join the soft studio sweep without a visible ground edge or horizon.
+    const plane = new THREE.PlaneGeometry(length * 12, length * 12);
+    const floorMaterial = new THREE.ShadowMaterial({
+      color: 0x10151a,
+      opacity: 0.23,
+      depthWrite: false,
+    });
+    const floor = new THREE.Mesh(plane, floorMaterial);
+    floor.layers.set(1);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(center.x, floorY, center.z);
+    floor.receiveShadow = true;
+    scene.add(floor);
+    reflection = softwareGpu
+      ? null
+      : createFloorReflection(scene, center, floorY, length);
+    resources.push(() => {
+      reflection?.dispose();
+      floorMaterial.dispose();
+      plane.dispose();
+    });
+    const shadowCanvas = document.createElement("canvas");
+    shadowCanvas.width = 96;
+    shadowCanvas.height = 96;
+    const ctx = shadowCanvas.getContext("2d");
+    const contact = ctx.createRadialGradient(48, 48, 3, 48, 48, 48);
+    contact.addColorStop(0, "rgba(4,8,10,.70)");
+    contact.addColorStop(0.54, "rgba(4,8,10,.38)");
+    contact.addColorStop(1, "rgba(9,13,14,0)");
+    ctx.fillStyle = contact;
+    ctx.fillRect(0, 0, 96, 96);
+    const contactMap = new THREE.CanvasTexture(shadowCanvas);
+    const contactPlane = new THREE.PlaneGeometry(
+      size.x * 1.19,
+      Math.max(size.z * 1.8, length * 0.39),
+    );
+    const contactMaterial = new THREE.MeshBasicMaterial({
+      map: contactMap,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    const contactShadow = new THREE.Mesh(contactPlane, contactMaterial);
+    contactShadow.rotation.x = -Math.PI / 2;
+    contactShadow.position.copy(floor.position);
+    contactShadow.position.y = floorY + length * 0.0011;
+    contactShadow.layers.set(1);
+    contactShadow.renderOrder = 1;
+    scene.add(contactShadow);
+    // The two tire contact patches anchor the small area where each wheel actually meets the surface.
+    const patchGeometry = new THREE.PlaneGeometry(
+      length * 0.173,
+      length * 0.105,
+    );
+    const wheelPoints = [new THREE.Vector3(), new THREE.Vector3()];
+    const wheelCount = [0, 0];
+    const vertex = new THREE.Vector3();
+    bike.root.traverse((obj) => {
+      const verts = obj.isMesh && obj.geometry?.attributes.position;
+      if (!verts) return;
+      for (let i = 0; i < verts.count; i++) {
+        vertex.fromBufferAttribute(verts, i).applyMatrix4(obj.matrixWorld);
+        if (vertex.y > floorY + length * 0.013) continue;
+        const side = vertex.x > center.x ? 1 : 0;
+        wheelPoints[side].add(vertex);
+        wheelCount[side]++;
+      }
+    });
+    wheelPoints.forEach((point, i) => {
+      if (!wheelCount[i]) return;
+      point.divideScalar(wheelCount[i]);
+      const patch = new THREE.Mesh(patchGeometry, contactMaterial);
+      patch.rotation.x = -Math.PI / 2;
+      patch.position.set(point.x, floorY + length * 0.00125, point.z);
+      patch.layers.set(1);
+      patch.renderOrder = 3;
+      scene.add(patch);
+    });
+    resources.push(() => {
+      patchGeometry.dispose();
+      contactMap.dispose();
+      contactPlane.dispose();
+      contactMaterial.dispose();
+    });
+  }
   let raf = 0;
   let dragging = false;
   let dead = false;
@@ -678,7 +718,8 @@ function startStudio(
   stage.append(marker);
   function renderStudio(viewCamera, interactive = false) {
     reflection?.render(renderer, viewCamera, interactive);
-    renderer.render(scene, viewCamera);
+    if (software) renderer.render(scene, viewCamera, interactive);
+    else renderer.render(scene, viewCamera);
   }
   function draw() {
     if (!raf)
@@ -696,7 +737,12 @@ function startStudio(
           marker.style.left = (projectedPoint.x * 0.5 + 0.5) * 100 + "%";
           marker.style.top = (0.5 - projectedPoint.y * 0.5) * 100 + "%";
         }
-        renderStudio(camera, dragging);
+        try {
+          renderStudio(camera, dragging);
+        } catch (error) {
+          dead = true;
+          renderFailed(error);
+        }
       });
   }
   resources.push(() => {
@@ -704,14 +750,16 @@ function startStudio(
     raf = 0;
   });
   let disposeLightUpgrade;
-  import("./studio-light.js")
-    .then(({ upgradeStudioReflections }) => {
-      if (!dead)
-        disposeLightUpgrade = upgradeStudioReflections(renderer, scene, draw);
-    })
-    .catch(() => {
-      /* Procedural softboxes are already illuminating the model. */
-    });
+  if (software) on(window, "gumo:studio-texture-ready", draw);
+  else
+    import("./studio-light.js")
+      .then(({ upgradeStudioReflections }) => {
+        if (!dead)
+          disposeLightUpgrade = upgradeStudioReflections(renderer, scene, draw);
+      })
+      .catch(() => {
+        /* Procedural softboxes are already illuminating the model. */
+      });
   resources.push(() => {
     dead = true;
     disposeLightUpgrade?.();
@@ -847,6 +895,9 @@ function startStudio(
   hint.innerHTML = mark("cursor");
   hint.append(document.createTextNode("Arrastra para girar · Toca una pieza"));
   stage.append(hint);
+  if (software) {
+    stage.append(element("span", "gpaint-compatible", "Modo compatible"));
+  }
   const expand = iconButton("Ampliar vista", "expand", "gpaint-expand");
   expand.setAttribute("aria-expanded", "false");
   stage.append(expand);
@@ -1014,6 +1065,14 @@ function startStudio(
     description.append(" ", source);
   }
   root.append(description);
+  if (software)
+    root.append(
+      element(
+        "p",
+        "gpaint-description",
+        "El modo compatible usa iluminación simplificada. Puedes girar la moto y pintar las piezas.",
+      ),
+    );
   if (bike.credit) {
     const {
       author,
@@ -1246,10 +1305,11 @@ function startStudio(
       obj = obj.parent;
     }
   });
-  on(canvas, "webglcontextlost", (e) => {
-    e.preventDefault();
-    lostContext();
-  });
+  if (!software)
+    on(canvas, "webglcontextlost", (e) => {
+      e.preventDefault();
+      renderFailed();
+    });
   refreshColors();
   resize();
   if (primaryPaint)
@@ -1298,7 +1358,7 @@ function startStudio(
     });
 }
 
-export function mountConfigurator(container, moto) {
+export function mountConfigurator(container, moto, { openReference } = {}) {
   const root = element("section", "gpaint");
   root.setAttribute("aria-label", "Configurador de pintura 3D");
   const host = element("div", "gpaint-host");
@@ -1311,7 +1371,7 @@ export function mountConfigurator(container, moto) {
     variant = element("select", "gpaint-variant-select");
     variant.add(new Option("Reconstrucción de " + moto.year, "current"));
     variant.add(new Option(alternative, "previous"));
-    variant.onchange = start;
+    variant.onchange = () => start();
     label.append(variant);
     root.prepend(label);
   }
@@ -1328,29 +1388,43 @@ export function mountConfigurator(container, moto) {
     }
     host.replaceChildren();
   }
-  function fallback() {
+  function fallback(error) {
     if (closed) return;
+    if (error)
+      console.warn("GUMO: el visor compatible no pudo dibujar la moto.", error);
     clear();
     const box = element("div", "gpaint-fallback");
-    const icon = element("span", "gpaint-fallback-icon");
-    icon.innerHTML = mark("cube");
-    const h = element("h3", "", "No se pudo mostrar el modelo 3D");
-    const p = element(
+    const preview = element("div", "gpaint-fallback-preview");
+    preview.setAttribute("aria-hidden", "true");
+    const title = element("h3", "", "No se pudo activar la pintura 3D");
+    const detail = element(
       "p",
       "",
-      "Esta vista necesita WebGL. Comprueba que la aceleración gráfica esté habilitada en el navegador.",
+      "En Chrome puedes activar la aceleración gráfica en Configuración → Sistema y reiniciar el navegador.",
     );
-    const b = element("button", "gpaint-retry", "Volver a intentar");
-    b.type = "button";
-    b.onclick = start;
-    box.append(icon, h, p, b);
+    const actions = element("div", "gpaint-fallback-actions");
+    const retry = element("button", "gpaint-retry", "Volver a intentar");
+    retry.type = "button";
+    retry.onclick = () => start();
+    actions.append(retry);
+    if (openReference) {
+      const photos = element("button", "gpaint-alternative", "Ver fotografías");
+      photos.type = "button";
+      photos.onclick = openReference;
+      actions.append(photos);
+    }
+    box.append(preview, title, detail, actions);
     host.append(box);
   }
-  async function start() {
+  async function start(forceSoftware = false) {
     if (closed) return;
     const token = ++sequence;
     clear();
-    const loading = element("div", "gpaint-loading", "Cargando modelo 3D…");
+    const loading = element(
+      "div",
+      "gpaint-loading",
+      forceSoftware ? "Cargando modo compatible…" : "Cargando modelo 3D…",
+    );
     loading.setAttribute("role", "status");
     host.append(loading);
     let prepared;
@@ -1373,6 +1447,32 @@ export function mountConfigurator(container, moto) {
       prepared?.dispose();
       return;
     }
+    let renderer;
+    let software = forceSoftware;
+    try {
+      renderer = software ? null : createWebGLStudioRenderer();
+      if (!renderer) {
+        software = true;
+        loading.textContent = "Cargando modo compatible…";
+        const { createSoftwareStudioRenderer } = await import(
+          "./studio-software.js"
+        );
+        if (closed || token !== sequence) {
+          prepared?.dispose();
+          return;
+        }
+        renderer = createSoftwareStudioRenderer();
+      }
+    } catch (error) {
+      prepared?.dispose();
+      if (token === sequence) fallback(error);
+      return;
+    }
+    const handleFailure = (error) => {
+      if (closed || token !== sequence) return;
+      if (software) fallback(error);
+      else start(true);
+    };
     loading.remove();
     try {
       const attemptedOptional = variant?.value === "previous";
@@ -1381,7 +1481,9 @@ export function mountConfigurator(container, moto) {
         host,
         moto,
         resources,
-        fallback,
+        renderer,
+        software,
+        handleFailure,
         prepared,
         attemptedOptional && prepared ? ":previous" : "",
       );
@@ -1390,8 +1492,8 @@ export function mountConfigurator(container, moto) {
           "Se abrió la reconstrucción de " +
           moto.year +
           ". No se pudo cargar la malla de referencia.";
-    } catch {
-      fallback();
+    } catch (error) {
+      handleFailure(error);
     }
   }
   start();

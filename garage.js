@@ -1622,7 +1622,8 @@ function studioMedia(m) {
   return { reference, photo: studioPhoto(m), turntable };
 }
 function studioSwitches(m, mode, { reference, photo, turntable }) {
-  if (!reference && !photo && !turntable?.embed) return "";
+  if (!reference && !photo && !turntable?.embed && !catalogViews[m.id])
+    return "";
   const options = [["paint", "sliders", "Pintura 3D"]];
   if (reference)
     options.push([
@@ -1819,7 +1820,13 @@ function open3D(mode = "paint") {
       box.replaceChildren();
       disposeViewer = assembly
         ? viewer.mountAssembly(box)
-        : viewer.mountConfigurator(box, m);
+        : viewer.mountConfigurator(box, m, {
+            openReference: catalogViews[m.id]
+              ? () => switchStudioView("angles")
+              : studioPhoto(m)
+                ? () => switchStudioView("photo")
+                : undefined,
+          });
     })
     .catch(() => {
       if (ticket !== viewerTicket) return;
