@@ -393,6 +393,47 @@ function draw(batch, style, target, moving) {
   }
 }
 
+function drawStudioGround(ctx, camera, ground) {
+  const { width, height } = ctx.canvas;
+  const { x, y, z, length, width: bikeWidth } = ground;
+  const center = new Vector3();
+  const xEnd = new Vector3();
+  const zEnd = new Vector3();
+
+  function ellipse(atX, xRadius, zRadius, opacity) {
+    center.set(atX, y, z).project(camera);
+    xEnd
+      .set(atX + xRadius, y, z)
+      .project(camera)
+      .sub(center);
+    zEnd
+      .set(atX, y, z + zRadius)
+      .project(camera)
+      .sub(center);
+    if (center.z < -1 || center.z > 1) return;
+    ctx.save();
+    ctx.transform(
+      (xEnd.x * width) / 2,
+      (-xEnd.y * height) / 2,
+      (zEnd.x * width) / 2,
+      (-zEnd.y * height) / 2,
+      ((center.x + 1) * width) / 2,
+      ((1 - center.y) * height) / 2,
+    );
+    const shade = ctx.createRadialGradient(0, 0, 0.03, 0, 0, 1);
+    shade.addColorStop(0, "rgba(30, 39, 44, " + opacity + ")");
+    shade.addColorStop(0.43, "rgba(30, 39, 44, " + opacity * 0.55 + ")");
+    shade.addColorStop(1, "rgba(30, 39, 44, 0)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
+  }
+
+  ellipse(x, length * 0.64, bikeWidth * 0.6, 0.33);
+  for (const wheel of [-1, 1])
+    ellipse(x + wheel * length * 0.34, length * 0.09, bikeWidth * 0.2, 0.35);
+}
+
 export function createSoftwareStudioRenderer() {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
@@ -564,7 +605,12 @@ export function createSoftwareStudioRenderer() {
     target.context.putImageData(target.image, 0, 0);
     // Resample the larger idle buffer at screen resolution to smooth silhouettes
     // and fine graphics. Motion uses smaller buffers so the CPU can keep up.
-    ctx.globalCompositeOperation = "copy";
+    const ground = scene.userData.studioGround;
+    if (ground) {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawStudioGround(ctx, camera, ground);
+    } else ctx.globalCompositeOperation = "copy";
     ctx.imageSmoothingQuality = interactive ? "low" : "medium";
     ctx.drawImage(target.surface, 0, 0, canvas.width, canvas.height);
   }

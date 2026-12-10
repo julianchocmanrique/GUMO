@@ -2,6 +2,7 @@ import * as THREE from "./vendor/three.module.js";
 import {
   ninja500Us2025,
   paintPreviewKey,
+  yamahaR62006,
   yamahaR62014,
 } from "./paint-preview-key.js";
 import { OrbitControls } from "./vendor/orbit.js";
@@ -502,6 +503,8 @@ function startStudio(
     ),
   );
   const bike = preparedBike || createPaintableBike(moto);
+  const neutralStudio = bike.studioLighting === "neutral";
+  stage.classList.toggle("gpaint-neutral", neutralStudio);
   if (!preparedBike) resources.push(() => bike.dispose());
   scene.add(bike.root);
   const parts = new Map(bike.parts.map((part) => [part.id, part]));
@@ -581,6 +584,15 @@ function startStudio(
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   const length = Math.max(size.x, size.y, size.z, 0.01);
+  if (software && neutralStudio) {
+    scene.userData.studioGround = {
+      y: box.min.y - 0.001,
+      x: center.x,
+      z: center.z,
+      length: size.x,
+      width: size.z,
+    };
+  }
   const camera = new THREE.PerspectiveCamera(34, 1, length / 150, length * 32);
   camera.layers.enable(1);
   const orbit = new OrbitControls(camera, canvas);
@@ -643,9 +655,10 @@ function startStudio(
     floor.position.set(center.x, floorY, center.z);
     floor.receiveShadow = true;
     scene.add(floor);
-    reflection = softwareGpu
-      ? null
-      : createFloorReflection(scene, center, floorY, length);
+    reflection =
+      softwareGpu || neutralStudio
+        ? null
+        : createFloorReflection(scene, center, floorY, length);
     resources.push(() => {
       reflection?.dispose();
       floorMaterial.dispose();
@@ -837,14 +850,17 @@ function startStudio(
     /YZF.?R6|^R6\b/i.test(moto.model || "") &&
     [2006, 2007].includes(Number(moto.year));
   const isNinja500 = moto.id === ninja500Us2025;
+  const isR62006 = moto.id === yamahaR62006;
   const isR62014 = moto.id === yamahaR62014;
-  const threeQuarter = isNinja500
-    ? new THREE.Vector3(0.88, 0.17, 1)
-    : isR62014
-      ? new THREE.Vector3(0.72, 0.19, 1)
-      : isR6Studio
-        ? new THREE.Vector3(0.98, 0.285, 1)
-        : new THREE.Vector3(0.55, 0.235, 1);
+  const threeQuarter = isR62006
+    ? new THREE.Vector3(-0.52, 0.23, -1)
+    : isNinja500
+      ? new THREE.Vector3(0.88, 0.17, 1)
+      : isR62014
+        ? new THREE.Vector3(0.72, 0.19, 1)
+        : isR6Studio
+          ? new THREE.Vector3(0.98, 0.285, 1)
+          : new THREE.Vector3(0.55, 0.235, 1);
   const presets = [
     ["Tres cuartos", "3/4", threeQuarter.normalize()],
     ["Vista de perfil", "Perfil", new THREE.Vector3(0, 0.095, 1).normalize()],
@@ -855,7 +871,7 @@ function startStudio(
       new THREE.Vector3(-0.925, 0.21, -0.37).normalize(),
     ],
   ];
-  if (isNinja500 || isR62014) {
+  if (isNinja500 || isR62006 || isR62014) {
     presets[1] = [
       "Perfil derecho · Escape",
       "Perfil der.",

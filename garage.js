@@ -1,6 +1,10 @@
 import { comparisonHref, createComparison } from "./comparison.js";
 import { icon } from "./icons.js";
-import { paintPreviewKey, yamahaR62014 } from "./paint-preview-key.js";
+import {
+  paintPreviewKey,
+  yamahaR62006,
+  yamahaR62014,
+} from "./paint-preview-key.js";
 
 const main = document.querySelector("#main");
 const modal = document.querySelector("#overlay");
@@ -43,7 +47,7 @@ const tabs = [
   ["evolucion", "history", "Evolución"],
 ];
 const selectedEditions = new Map();
-const defaultId = "yamaha-r6-2006";
+const defaultId = yamahaR62006;
 const kinds = {
   manual: "Manual del fabricante",
   despiece: "Catálogo ilustrado",
@@ -98,8 +102,9 @@ function buildR6(y) {
     const [a, b] = g.years.split("–").map(Number);
     return year >= a && year <= b;
   });
-  const photographed2014 = r6id(year) === yamahaR62014 && photos[yamahaR62014];
-  const image = photographed2014
+  const studioPhotoAvailable =
+    (year === 2006 || year === 2014) && photos[r6id(year)];
+  const image = studioPhotoAvailable
     ? null
     : media.images.find((x) => x.year === year) ||
       media.images
@@ -234,7 +239,7 @@ function empty(title, body, action = "") {
 }
 function stage(m) {
   const photo = currentPhoto(m),
-    hero = m.id === defaultId,
+    hero = m.id === defaultId && !photos[m.id],
     example = m.photoCredit && m.photoCredit.year !== m.year,
     isRealPhoto = m.photoCredit && !hero && m.photoCredit.year !== 2006;
   const word = m.family === "r6" ? "R6" : m.model.split(" ")[0].slice(0, 6);
@@ -1633,13 +1638,12 @@ function studioMedia(m) {
 function studioSwitches(m, mode, { reference, photo, turntable }) {
   if (!reference && !photo && !turntable?.embed && !catalogViews[m.id])
     return "";
-  const options = [["paint", "sliders", "Pintura 3D"]];
-  if (reference)
-    options.push([
-      "scan",
-      "cube",
-      m.id === defaultId ? "Escaneo 3D" : "Referencia 3D",
-    ]);
+  const options = [
+    m.id === yamahaR62006
+      ? ["paint", "cube", "Modelo 3D"]
+      : ["paint", "sliders", "Pintura 3D"],
+  ];
+  if (reference) options.push(["scan", "cube", "Referencia 3D"]);
   if (turntable?.embed) options.push(["spin", "rotate", "Foto 360°"]);
   if (catalogViews[m.id])
     options.push([

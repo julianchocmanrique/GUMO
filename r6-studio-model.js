@@ -7,6 +7,9 @@ import {
   generationMuffler,
 } from "./r6-generations.js";
 import { makeR6Wheel } from "./r6-studio-wheels.js";
+import { applyR62006Livery } from "./r6-2006-livery.js";
+import { applyR62006RunningDetails } from "./r6-2006-running-details.js";
+import { addR62006Cockpit } from "./r6-2006-cockpit.js";
 
 // Longitudinal stations are proportional to the 1,380 mm wheelbase. The drawing plane is X/Y; +Z is the rider's right.
 const UNIT = 1.38 / 590,
@@ -1540,7 +1543,7 @@ function screenAndMirrors(b, e = {}) {
     );
   }
 }
-function chassis(b) {
+function chassis(b, detailed2006) {
   for (const s of [-1, 1]) {
     b.panel(
       "frame",
@@ -1636,38 +1639,40 @@ function chassis(b) {
     b.cyl("brushed", 408, 330, s * 72, 4.1, 1.4, 6);
     // Asymmetric box-section swingarm. The drive-side rail and chain remain separated from the rear tyre.
     const outer = (rt) => rt * (s > 0 ? 1 : 1.04);
-    b.panel(
-      "frameDark",
-      [
+    if (!detailed2006 || s > 0) {
+      b.panel(
+        "frameDark",
         [
-          [159, 375, outer(41)],
-          [232, 332, outer(45)],
-          [287, 278, outer(42)],
-          [317, 262, outer(43)],
-          [383, 301, outer(43)],
-          [411, 322, outer(45)],
+          [
+            [159, 375, outer(41)],
+            [232, 332, outer(45)],
+            [287, 278, outer(42)],
+            [317, 262, outer(43)],
+            [383, 301, outer(43)],
+            [411, 322, outer(45)],
+          ],
+          [
+            [158, 382, outer(48)],
+            [241, 341, outer(54)],
+            [290, 293, outer(55)],
+            [322, 282, outer(54)],
+            [381, 308, outer(55)],
+            [411, 328, outer(52)],
+          ],
+          [
+            [158, 398, outer(42)],
+            [228, 378, outer(46)],
+            [293, 349, outer(48)],
+            [339, 332, outer(48)],
+            [369, 329, outer(46)],
+            [410, 336, outer(45)],
+          ],
         ],
-        [
-          [158, 382, outer(48)],
-          [241, 341, outer(54)],
-          [290, 293, outer(55)],
-          [322, 282, outer(54)],
-          [381, 308, outer(55)],
-          [411, 328, outer(52)],
-        ],
-        [
-          [158, 398, outer(42)],
-          [228, 378, outer(46)],
-          [293, 349, outer(48)],
-          [339, 332, outer(48)],
-          [369, 329, outer(46)],
-          [410, 336, outer(45)],
-        ],
-      ],
-      s,
-      37,
-      12,
-    );
+        s,
+        37,
+        12,
+      );
+    }
     b.cyl("brushed", 168, 380, s * 48, 11.3, 3.6, 6);
     b.cyl("black", 168, 380, s * 50, 5.3, 1.6, 12);
     // Cast rider rearset and drilled passenger/heel plates are independent of the painted body.
@@ -1750,31 +1755,33 @@ function chassis(b) {
       rad * Math.sin(tau),
     ]);
   }
-  b.tube("bronze", spring, 1.8, 108);
-  // Two chain runs and the rear loop are aligned with the sprocket on the left side.
-  const z = -0.103 / UNIT,
-    chain = [];
-  for (let i = 0; i <= 30; i++) {
-    const t = PI / 2 + (i * PI) / 30;
-    chain.push([168 + 46 * Math.cos(t), 380 - 46 * Math.sin(t), z]);
-  }
-  for (let i = 0; i <= 22; i++) {
-    const t = -PI / 2 + (i * PI) / 22;
-    chain.push([415 + 16 * Math.cos(t), 319 - 16 * Math.sin(t), z]);
-  }
-  chain.push(chain[0]);
-  for (let i = 1; i < chain.length; i++)
-    b.rod("brushed", chain[i - 1], chain[i], 1.7, 1.7, 6);
-  for (const sg of [-1, 1]) {
-    const aa = [168, 380 + sg * 46, z],
-      bb = [415, 319 + sg * 16, z];
-    for (let i = 0; i <= 34; i++) {
-      const t = i / 34;
-      b.ball(
-        "cast",
-        [aa[0] + (bb[0] - aa[0]) * t, aa[1] + (bb[1] - aa[1]) * t, z - 1.2],
-        [2.05, 1.8, 0.76],
-      );
+  b.tube(detailed2006 ? "red" : "bronze", spring, 1.8, 108);
+  if (!detailed2006) {
+    // Two chain runs and the rear loop are aligned with the sprocket on the left side.
+    const z = -0.103 / UNIT,
+      chain = [];
+    for (let i = 0; i <= 30; i++) {
+      const t = PI / 2 + (i * PI) / 30;
+      chain.push([168 + 46 * Math.cos(t), 380 - 46 * Math.sin(t), z]);
+    }
+    for (let i = 0; i <= 22; i++) {
+      const t = -PI / 2 + (i * PI) / 22;
+      chain.push([415 + 16 * Math.cos(t), 319 - 16 * Math.sin(t), z]);
+    }
+    chain.push(chain[0]);
+    for (let i = 1; i < chain.length; i++)
+      b.rod("brushed", chain[i - 1], chain[i], 1.7, 1.7, 6);
+    for (const sg of [-1, 1]) {
+      const aa = [168, 380 + sg * 46, z],
+        bb = [415, 319 + sg * 16, z];
+      for (let i = 0; i <= 34; i++) {
+        const t = i / 34;
+        b.ball(
+          "cast",
+          [aa[0] + (bb[0] - aa[0]) * t, aa[1] + (bb[1] - aa[1]) * t, z - 1.2],
+          [2.05, 1.8, 0.76],
+        );
+      }
     }
   }
   b.rod("black", [617, 143, 0], [644, 191, 0], 10.3, 10.3, 22);
@@ -2052,7 +2059,7 @@ function suspension(b, e) {
     8,
   );
 }
-function controlsAndEquipment(b, e) {
+function controlsAndEquipment(b, e, detailed2006) {
   // Clip-ons, brake reservoir, clamps, control pods, levers and the instruments share the steering head.
   for (const s of [-1, 1]) {
     b.rod("brushed", [649, 144, s * 42], [618, 137, s * 78], 4.7, 4.5, 22);
@@ -2096,9 +2103,12 @@ function controlsAndEquipment(b, e) {
   b.rod("brushed", [647, 103, 65], [647, 94, 65], 5.0, 5.1, 20);
   b.rod("reservoir", [647, 100, 65], [647, 82, 65], 7.8, 8.7, 24);
   b.rod("black", [647, 83, 65], [647, 79, 65], 9.0, 9, 28);
-  b.box("black", [677, 134, 0], [20, 24, 62], -0.46);
-  b.ball("black", [673, 126, 7], [11, 15, 27], [0, 0, 0.3]);
-  b.ball("display", [667, 122, 7], [6.3, 9.9, 21], [0, 0, 0.3]);
+  if (detailed2006) addR62006Cockpit(b);
+  else {
+    b.box("black", [677, 134, 0], [20, 24, 62], -0.46);
+    b.ball("black", [673, 126, 7], [11, 15, 27], [0, 0, 0.3]);
+    b.ball("display", [667, 122, 7], [6.3, 9.9, 21], [0, 0, 0.3]);
+  }
   b.tube(
     "rubber",
     [
@@ -2192,11 +2202,12 @@ function controlsAndEquipment(b, e) {
 export function createR6StudioBike(m) {
   const b = studioBuilder();
   const e = r6Edition(Number(m.year));
+  const detailed2006 = Number(m.year) === 2006;
   resources(b, e);
   b.material("steelHose", 0x454749, 0.51, 0.46);
   b.material("reservoir", 0xc4baa0, 0.09, 0.43);
   addWheels(b, e);
-  chassis(b);
+  chassis(b, detailed2006);
   engineAndExhaust(b, e);
   suspension(b, e);
   if (e.body === "2C0") {
@@ -2209,7 +2220,11 @@ export function createR6StudioBike(m) {
     if (e.body === "13S") face(b);
     else generationFace(b, e, screenAndMirrors);
   }
-  controlsAndEquipment(b, e);
+  controlsAndEquipment(b, e, detailed2006);
+  if (detailed2006) {
+    applyR62006RunningDetails(b);
+    applyR62006Livery(b);
+  }
   b.finish();
   const specBase = m.specs?.["Distancia entre ejes"];
   const mm =
@@ -2224,8 +2239,11 @@ export function createR6StudioBike(m) {
   return {
     root: b.root,
     parts: b.parts,
-    description:
-      e.body === "2C0"
+    turntable: detailed2006,
+    studioLighting: detailed2006 ? "neutral" : undefined,
+    description: detailed2006
+      ? "Yamaha YZF-R6 2006 · Blanco y rojo. Reconstrucción de la familia 2C0 con carenado bicolor, cuadro de instrumentos y detalles de cadena y basculante. El filete de los rines y la cadena dorada forman parte del acabado personalizado."
+      : e.body === "2C0"
         ? `Reconstrucción exterior de la Yamaha YZF-R6 ${m.year}, familia 2C0, basada en fotografías de la generación y en su batalla de 1.380 mm.`
         : `Yamaha ${m.model} ${m.year} · Reconstrucción de la ${e.name}. La decoración es orientativa.`,
     dispose: b.dispose,

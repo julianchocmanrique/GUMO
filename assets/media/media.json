@@ -83,20 +83,6 @@
   ],
   "models": [
     {
-      "key": "yamaha-r6-2006",
-      "year": 2006,
-      "title": "Yamaha YZF R-6 (2006)",
-      "artist": "Raiz",
-      "artistUrl": "https://sketchfab.com/RaizVR",
-      "source": "https://sketchfab.com/3d-models/yamaha-yzf-r-6-2006-b827360537ea41f799024e5ffcfbb354",
-      "embed": "https://sketchfab.com/models/b827360537ea41f799024e5ffcfbb354/embed",
-      "note": "Escaneo fotogramétrico de una YZF-R6 de 2006. En la edición 2007 sirve como referencia de la misma familia 2C0.",
-      "catalogIds": [
-        "yamaha-r6-2006",
-        "yamaha-r6-2007"
-      ]
-    },
-    {
       "key": "yamaha-r6-race",
       "year": null,
       "title": "Yamaha YZF R6 Race",

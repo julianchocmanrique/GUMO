@@ -765,3 +765,14 @@
     display: none;
   }
 }
+
+.gpaint-stage.gpaint-neutral {
+  background:
+    radial-gradient(
+      ellipse at 53% 39%,
+      #edf0ef 0%,
+      #d9dedf 40%,
+      transparent 74%
+    ),
+    linear-gradient(145deg, #bec7cb, #d3d8d7 55%, #9aa6ae);
+}
