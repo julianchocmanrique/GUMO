@@ -1,0 +1,236 @@
+.gm-assembly {
+  color: #eff2ec;
+  font: 400 0.86rem/1.4 var(--sans, Arial, sans-serif);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #363d3c;
+  border-radius: 8px;
+  background: #191d1d;
+  text-align: left;
+}
+.gm-stage {
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  height: clamp(275px, 40vw, 475px);
+  min-height: 220px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 49% 38%,
+    #343c3d 0%,
+    #252c2c 46%,
+    #181d1e 90%
+  );
+}
+.gm-canvas,
+.gm-markers {
+  position: absolute;
+  inset: 0;
+}
+.gm-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.gm-canvas canvas:active {
+  cursor: grabbing;
+}
+.gm-canvas canvas:focus-visible {
+  outline-offset: -3px;
+}
+.gm-assembly-kind,
+.gm-gesture,
+.gm-camera-tools,
+.gm-markers {
+  position: absolute;
+  z-index: 1;
+}
+.gm-markers,
+.gm-gesture,
+.gm-assembly-kind {
+  pointer-events: none;
+}
+.gm-assembly-kind {
+  left: 16px;
+  top: 15px;
+  color: #e8ede2;
+  background: #1d2423dd;
+  border: 1px solid #47514b;
+  border-radius: 20px;
+  padding: 4px 9px;
+  font: 500 0.63rem/1.25 var(--mono, monospace);
+  letter-spacing: 0.02em;
+}
+.gm-gesture {
+  bottom: 13px;
+  left: 15px;
+  color: #c1c7c3;
+  font-size: 0.68rem;
+  text-shadow: 0 1px 4px #000;
+}
+.gm-camera-tools {
+  bottom: 11px;
+  right: 12px;
+  display: flex;
+  gap: 4px;
+}
+.gm-camera-tools button,
+.gm-isolate {
+  background: #202725ed;
+  color: #e3e9e4;
+  border: 1px solid #555e57;
+  border-radius: 4px;
+  min-height: 32px;
+  min-width: 33px;
+  padding: 4px 8px;
+  line-height: 1;
+  cursor: pointer;
+}
+.gm-camera-tools button {
+  width: 33px;
+  height: 32px;
+  font:
+    500 17px/1 Arial,
+    sans-serif;
+  display: grid;
+  place-items: center;
+}
+.gm-camera-tools svg {
+  width: 15px;
+  height: 15px;
+}
+.gm-camera-tools [hidden],
+.gm-assembly [hidden] {
+  display: none !important;
+}
+.gm-marker {
+  position: absolute;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: 1px solid #d2decd;
+  background: #1d2424df;
+  color: #fff;
+  font: 600 10px/1 monospace;
+  box-shadow: 0 1px 4px #141b1b;
+}
+.gm-marker.selected {
+  color: #151b13;
+  background: #c5f653;
+  border-color: #c5f653;
+  z-index: 2;
+}
+.gm-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding: 12px 15px 10px;
+  border-top: 1px solid #414845;
+}
+.gm-controls label {
+  color: #c9d1ca;
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+.gm-separation {
+  width: auto;
+  flex: 1 1 170px;
+  max-width: 340px;
+}
+.gm-separation label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  align-items: center;
+}
+.gm-separation output {
+  justify-self: end;
+  font: 500 0.66rem var(--mono, monospace);
+  color: #c5f653;
+}
+.gm-separation input {
+  grid-column: 1/-1;
+  height: 16px;
+  width: 100%;
+  margin: 0;
+  accent-color: #c5f653;
+  cursor: pointer;
+}
+.gm-choice {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  flex: 1 1 220px;
+}
+.gm-choice label {
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+.gm-choice select {
+  width: 100%;
+  max-width: 100%;
+  height: 32px;
+  padding: 3px 20px 3px 8px;
+  border: 1px solid #535c58;
+  border-radius: 4px;
+  background: #222726;
+  color: #eef1eb;
+  font: 500 0.76rem var(--sans, Arial, sans-serif);
+}
+.gm-isolate {
+  font: 500 0.73rem var(--sans, Arial, sans-serif);
+  white-space: nowrap;
+}
+.gm-assembly button:hover:not(:disabled),
+.gm-isolate[aria-pressed="true"] {
+  border-color: #b8d57b;
+  color: #c5f653;
+}
+.gm-isolate:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.gm-detail {
+  color: #b5bdb7;
+  padding: 0 15px 13px;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  min-height: 2em;
+  margin: 0;
+}
+.gm-webgl-message {
+  color: #d1d9d3;
+  position: absolute;
+  inset: 30% 10% auto;
+  text-align: center;
+}
+@media (max-width: 560px) {
+  .gm-stage {
+    height: 285px;
+  }
+  .gm-controls {
+    gap: 9px;
+  }
+  .gm-separation {
+    max-width: none;
+  }
+  .gm-choice {
+    flex-basis: 100%;
+  }
+  .gm-gesture {
+    font-size: 0.57rem;
+    max-width: 49%;
+    line-height: 1.3;
+  }
+  .gm-assembly-kind {
+    font-size: 0.56rem;
+  }
+}

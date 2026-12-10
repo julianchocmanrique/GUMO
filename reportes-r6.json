@@ -1,0 +1,118 @@
+{
+  "2014": [
+    {
+      "id": "10683605",
+      "title": "El acelerador tardó en volver",
+      "detail": "El propietario describió un acelerador que permaneció abierto al desacelerar para tomar una curva. Tras la caída, señaló que el puño seguía sin regresar con facilidad.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10683605",
+      "market": "Estados Unidos"
+    }
+  ],
+  "2001": [
+    {
+      "id": "10153299",
+      "title": "Problemas recurrentes al engranar segunda",
+      "detail": "El propietario indicó que la segunda marcha volvió a patinar después de una reparación en la que se sustituyeron engranajes y horquillas del cambio.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10153299",
+      "market": "Estados Unidos"
+    },
+    {
+      "id": "10860201",
+      "title": "La segunda marcha se desenganchaba",
+      "detail": "El propietario señaló que la transmisión se salía de segunda al acelerar y que la moto perdía velocidad de manera brusca.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10860201",
+      "market": "Estados Unidos"
+    }
+  ],
+  "2007": [
+    {
+      "id": "10350785",
+      "title": "Oscilación del tren delantero",
+      "detail": "El conductor relató que oyó un ruido en la parte delantera, sintió rebotes en la rueda y perdió el control de la moto. El registro no identifica la pieza que originó la oscilación.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10350785",
+      "market": "Estados Unidos"
+    }
+  ],
+  "2004": [
+    {
+      "id": "10357786",
+      "title": "El motor caliente se apagaba al detenerse",
+      "detail": "Según la queja, el motor se paraba al accionar el embrague o detener la moto después de calentarse. El propietario también describió una respuesta tardía del acelerador.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10357786",
+      "market": "Estados Unidos"
+    }
+  ],
+  "2003": [
+    {
+      "id": "10158928",
+      "title": "Paradas del motor al bajar de revoluciones",
+      "detail": "El propietario relató que el motor se apagaba al accionar el embrague o bajar de revoluciones para detenerse. Informó que el síntoma reapareció tras varias visitas al taller.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10158928",
+      "market": "Estados Unidos"
+    },
+    {
+      "id": "10418618",
+      "title": "Pérdida de potencia y paradas intermitentes",
+      "detail": "El propietario indicó que el ralentí bajaba y que el motor podía apagarse circulando o en una parada. Según su relato, volver a arrancar después de unos minutos restablecía temporalmente el funcionamiento.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10418618",
+      "market": "Estados Unidos"
+    }
+  ],
+  "2005": [
+    {
+      "id": "10128525",
+      "title": "Ventilador de refrigeración en marcha continua",
+      "detail": "El propietario indicó que el ventilador permanecía encendido durante la conducción y descargaba la batería. Refirió haber llevado la moto al taller en cuatro ocasiones por este motivo.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10128525",
+      "market": "Estados Unidos"
+    },
+    {
+      "id": "10217557",
+      "title": "Ralentí bajo y paradas durante el trayecto",
+      "detail": "El propietario informó que el ralentí descendía hasta que el motor se apagaba, tanto en calles como en carretera. La causa mecánica no quedó establecida en la queja.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10217557",
+      "market": "Estados Unidos"
+    }
+  ],
+  "2000": [
+    {
+      "id": "10162053",
+      "title": "La caja se salía de segunda",
+      "detail": "El propietario describió un cambio brusco al engranar la segunda marcha y ocasiones en que esta se desenganchaba durante la conducción.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10162053",
+      "market": "Estados Unidos"
+    }
+  ],
+  "2006": [
+    {
+      "id": "10177707",
+      "title": "Paradas del motor sin aviso",
+      "detail": "El propietario describió paradas esporádicas del motor con unas 6.000 millas en el odómetro. Indicó que el síntoma reapareció tras cambiar la bomba de combustible y el sensor de posición del acelerador.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10177707",
+      "market": "Estados Unidos"
+    },
+    {
+      "id": "10183150",
+      "title": "Acelerador abierto al cambiar a tercera",
+      "detail": "Según el relato, el acelerador quedó abierto al seleccionar tercera en una curva. La familia comunicó un choque y mencionó que después recibió el aviso 06V-442. El registro no establece la causa del accidente.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10183150",
+      "market": "Estados Unidos"
+    }
+  ],
+  "1999": [
+    {
+      "id": "10190528",
+      "title": "Fisura en el bastidor",
+      "detail": "El propietario notificó una fisura que se extendía desde el lado izquierdo hacia la parte inferior del bastidor. La queja recoge la valoración de su mecánico sobre esa unidad.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10190528",
+      "market": "Estados Unidos"
+    },
+    {
+      "id": "10215197",
+      "title": "Grietas en el rin trasero",
+      "detail": "El propietario informó que el rin trasero de su R6 presentaba grietas en tres puntos y que sufrió una caída. El reporte describe esa unidad.",
+      "source": "https://www.nhtsa.gov/recalls?nhtsaId=10215197",
+      "market": "Estados Unidos"
+    }
+  ]
+}

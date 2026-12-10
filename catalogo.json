@@ -1,0 +1,3893 @@
+[
+  {
+    "id": "yamaha-nmax-connected-2026-colombia",
+    "brand": "Yamaha",
+    "model": "NMAX Connected",
+    "year": 2026,
+    "category": "Scooter",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "155 cm³",
+      "Motor": "Monocilíndrico SOHC de 4 válvulas con refrigeración líquida",
+      "Potencia": "15,15 hp a 8.000 rpm",
+      "Torque": "14,2 Nm a 6.500 rpm",
+      "Transmisión": "Variador automático CVT y correa",
+      "Peso en orden de marcha": "131 kg",
+      "Altura del asiento": "770 mm",
+      "Depósito": "7,1 L",
+      "Diámetro × carrera": "58,0 × 58,7 mm",
+      "Compresión": "11,6:1",
+      "Frenos": "Disco con ABS en ambos ejes",
+      "Distancia entre ejes": "1.340 mm",
+      "Llanta delantera": "110/70-13",
+      "Llanta trasera": "130/70-13",
+      "Código de versión": "GPD155-A · BUB1"
+    },
+    "sources": [
+      {
+        "label": "NMAX 2026 · Yamaha Colombia",
+        "url": "https://experiencia.incolmotos-yamaha.com.co/nmax/"
+      },
+      {
+        "label": "Especificaciones · Incolmotos Yamaha",
+        "url": "https://www.incolmotos-yamaha.com.co/vehiculo/gpd155a/15956/"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Buscador de manuales · Incolmotos Yamaha",
+        "url": "https://www.incolmotos-yamaha.com.co/manuales/",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Despiece BUB1 · catálogo ilustrado 2026 (PDF)",
+        "url": "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2021/03/N-MAX-BUB1_2026.pdf",
+        "kind": "despiece"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "yamaha-xtz-150-abs-2026-colombia",
+    "brand": "Yamaha",
+    "model": "XTZ 150 ABS",
+    "year": 2026,
+    "category": "Doble propósito",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "149 cm³",
+      "Motor": "Monocilíndrico SOHC de 4 tiempos, refrigerado por aire",
+      "Transmisión": "Manual de 5 velocidades",
+      "Peso en orden de marcha": "136 kg",
+      "Altura del asiento": "830 mm",
+      "Depósito": "11 L",
+      "Diámetro × carrera": "57,3 × 57,9 mm",
+      "Suspensión delantera": "Horquilla telescópica",
+      "Distancia entre ejes": "1.350 mm",
+      "Distancia al suelo": "235 mm",
+      "Llanta delantera": "90/90-19",
+      "Llanta trasera": "110/90-17",
+      "Frenos": "Discos hidráulicos delante y detrás",
+      "Código de versión": "XTZ150-A · BBL3"
+    },
+    "sources": [
+      {
+        "label": "Especificaciones de la XTZ150-A BBL3 · Yamaha Colombia",
+        "url": "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2019/09/BBL3-XTZ150-A-Garantia-2026.pdf#page=83"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario y garantía · BBL3 (PDF)",
+        "url": "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2019/09/BBL3-XTZ150-A-Garantia-2026.pdf",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Despiece BBL3 · catálogo ilustrado 2026 (PDF)",
+        "url": "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2019/09/XTZ150-BBL3_2026.pdf",
+        "kind": "despiece"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "yamaha-mt-07-2024-reino-unido",
+    "brand": "Yamaha",
+    "model": "MT-07",
+    "year": 2024,
+    "category": "Naked",
+    "market": "Reino Unido",
+    "specs": {
+      "Cilindrada": "689 cm³",
+      "Motor": "Bicilíndrico en paralelo CP2, DOHC, refrigerado por líquido",
+      "Potencia": "54,0 kW a 8.750 rpm",
+      "Torque": "67 Nm a 6.500 rpm",
+      "Transmisión": "Manual de 6 velocidades por cadena",
+      "Peso en orden de marcha": "184 kg",
+      "Altura del asiento": "805 mm",
+      "Depósito": "14 L",
+      "Diámetro × carrera": "80,0 × 68,6 mm",
+      "Compresión": "11,5:1",
+      "Suspensión delantera": "Horquilla telescópica convencional",
+      "Freno delantero": "Doble disco de 298 mm",
+      "Freno trasero": "Disco de 245 mm",
+      "Distancia entre ejes": "1.400 mm",
+      "Consumo homologado": "4,2 L/100 km"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica europea · Yamaha (PDF)",
+        "url": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT07A/Factsheets/2024-MT07A_en-GB.pdf"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Buscador de manuales · Yamaha Reino Unido",
+        "url": "https://www.yamaha-motor.eu/gb/en/service-support/owner-manuals/library/",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Buscador de despieces · Yamaha Motor Europe",
+        "url": "https://www.yamaha-motor.eu/gb/en/service-support/parts-catalogue/",
+        "kind": "buscador"
+      }
+    ],
+    "issues": [],
+    "changes": "Esta versión de potencia completa lleva horquilla convencional y pantalla TFT de 5 pulgadas."
+  },
+  {
+    "id": "yamaha-mt-07-2025-reino-unido",
+    "brand": "Yamaha",
+    "model": "MT-07",
+    "year": 2025,
+    "category": "Naked",
+    "market": "Reino Unido",
+    "specs": {
+      "Cilindrada": "689 cm³",
+      "Motor": "Bicilíndrico en paralelo CP2, DOHC, refrigerado por líquido",
+      "Potencia": "54,0 kW a 8.750 rpm",
+      "Torque": "68 Nm a 6.500 rpm",
+      "Transmisión": "Manual de 6 velocidades por cadena",
+      "Peso en orden de marcha": "183 kg",
+      "Altura del asiento": "805 mm",
+      "Depósito": "14 L",
+      "Diámetro × carrera": "80,0 × 68,6 mm",
+      "Compresión": "11,5:1",
+      "Suspensión delantera": "Horquilla invertida de 41 mm",
+      "Freno delantero": "Doble disco de 298 mm",
+      "Freno trasero": "Disco de 245 mm",
+      "Distancia entre ejes": "1.395 mm",
+      "Consumo homologado": "4,1 L/100 km"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica europea · Yamaha (PDF)",
+        "url": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/Factsheets/2025-MT07A_en.pdf"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Buscador de manuales · Yamaha Reino Unido",
+        "url": "https://www.yamaha-motor.eu/gb/en/service-support/owner-manuals/library/",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Buscador de despieces · Yamaha Motor Europe",
+        "url": "https://www.yamaha-motor.eu/gb/en/service-support/parts-catalogue/",
+        "kind": "buscador"
+      }
+    ],
+    "issues": [],
+    "changes": "Para 2025 recibe horquilla invertida, acelerador electrónico YCC-T y modos de conducción. Esta ficha corresponde a la versión manual de potencia completa."
+  },
+  {
+    "id": "honda-xr150l-2025-estados-unidos",
+    "brand": "Honda",
+    "model": "XR150L",
+    "year": 2025,
+    "category": "Doble propósito",
+    "market": "Estados Unidos",
+    "specs": {
+      "Cilindrada": "149 cm³",
+      "Motor": "Monocilíndrico de 4 tiempos refrigerado por aire",
+      "Transmisión": "Manual de 5 velocidades",
+      "Transmisión final": "Cadena",
+      "Diámetro × carrera": "57,3 × 57,8 mm",
+      "Compresión": "9,5:1",
+      "Altura del asiento": "32,8 pulg",
+      "Peso en orden de marcha": "282 lb",
+      "Depósito": "2,8 gal EE. UU.",
+      "Freno delantero": "Disco de 240 mm",
+      "Freno trasero": "Tambor de 110 mm",
+      "Llanta delantera": "90/90-19",
+      "Llanta trasera": "110/90-17"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · American Honda",
+        "url": "https://powersports.honda.com/motorcycle/dual-sport/xr150l/2025/xr150l"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario 2025 · Honda (PDF, inglés)",
+        "url": "https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.akrh2525omen.pdf",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Despiece OEM · RevZilla (distribuidor, EE. UU.)",
+        "url": "https://www.revzilla.com/oem/honda/2025-honda-xr150l",
+        "kind": "despiece"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "honda-cbr500r-2025-estados-unidos",
+    "brand": "Honda",
+    "model": "CBR500R",
+    "year": 2025,
+    "category": "Deportiva",
+    "market": "Estados Unidos",
+    "specs": {
+      "Cilindrada": "471 cm³",
+      "Motor": "Bicilíndrico en paralelo, DOHC, refrigerado por líquido",
+      "Transmisión": "Manual de 6 velocidades",
+      "Transmisión final": "Cadena",
+      "Diámetro × carrera": "67,0 × 66,8 mm",
+      "Compresión": "10,7:1",
+      "Altura del asiento": "31,1 pulg",
+      "Peso en orden de marcha": "421 lb",
+      "Depósito": "4,5 gal EE. UU.",
+      "Freno delantero": "Dos discos de 296 mm con ABS",
+      "Freno trasero": "Disco de 240 mm con ABS",
+      "Llanta delantera": "120/70R-17",
+      "Llanta trasera": "160/60-17"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · American Honda",
+        "url": "https://powersports.honda.com/motorcycle/sport/cbr500r/2025/cbr500r"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario 2025 · Honda (PDF, inglés)",
+        "url": "https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.amlr2525omen.pdf",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Despiece OEM · RevZilla (distribuidor, EE. UU.)",
+        "url": "https://www.revzilla.com/oem/honda/2025-honda-cbr500r-abs",
+        "kind": "despiece"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "honda-cb650r-e-clutch-2025-estados-unidos",
+    "brand": "Honda",
+    "model": "CB650R E-Clutch",
+    "year": 2025,
+    "category": "Naked",
+    "market": "Estados Unidos",
+    "specs": {
+      "Cilindrada": "649 cm³",
+      "Motor": "Cuatro cilindros en línea, DOHC, refrigerados por líquido",
+      "Transmisión": "Manual de 6 velocidades con Honda E-Clutch",
+      "Transmisión final": "Cadena",
+      "Diámetro × carrera": "67,0 × 46,0 mm",
+      "Compresión": "11,6:1",
+      "Altura del asiento": "31,9 pulg",
+      "Peso en orden de marcha": "456 lb",
+      "Depósito": "4,1 gal EE. UU.",
+      "Freno delantero": "Dos discos de 310 mm con ABS",
+      "Freno trasero": "Disco de 240 mm con ABS",
+      "Llanta delantera": "120/70-17",
+      "Llanta trasera": "180/55-17"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · American Honda",
+        "url": "https://powersports.honda.com/motorcycle/standard/cb650r/2025/cb650r-e-clutch"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario 2025 · Honda (PDF, inglés)",
+        "url": "https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.amky2525omen.pdf",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Despiece OEM · RevZilla (distribuidor, EE. UU.)",
+        "url": "https://www.revzilla.com/oem/honda/2025-honda-cb650r-abs",
+        "kind": "despiece"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "honda-africa-twin-2025-estados-unidos",
+    "brand": "Honda",
+    "model": "Africa Twin",
+    "year": 2025,
+    "category": "Aventura",
+    "market": "Estados Unidos",
+    "specs": {
+      "Cilindrada": "1084 cm³",
+      "Motor": "Bicilíndrico en paralelo, Unicam SOHC, refrigerado por líquido",
+      "Transmisión": "Manual de 6 velocidades",
+      "Transmisión final": "Cadena",
+      "Diámetro × carrera": "92,0 × 81,5 mm",
+      "Compresión": "10,5:1",
+      "Altura del asiento": "34,3 o 33,5 pulg",
+      "Peso en orden de marcha": "510 lb",
+      "Depósito": "5,0 gal EE. UU.",
+      "Freno delantero": "Dos discos de 310 mm con ABS",
+      "Freno trasero": "Disco de 256 mm con ABS",
+      "Llanta delantera": "90/90-21",
+      "Llanta trasera": "150/70R-18"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · American Honda",
+        "url": "https://powersports.honda.com/motorcycle/adventure/africa-twin/2025/africa-twin"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario 2025 · Honda (PDF, inglés)",
+        "url": "https://cdn.powersports.honda.com/documentum/MWOM/ml.remawmom.amln2525omen.pdf",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Despiece OEM · RevZilla (distribuidor, EE. UU.)",
+        "url": "https://www.revzilla.com/oem/honda/2025-honda-africa-twin",
+        "kind": "despiece"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "kawasaki-ninja-500-abs-2025-estados-unidos",
+    "brand": "Kawasaki",
+    "model": "Ninja 500 ABS",
+    "year": 2025,
+    "category": "Deportiva",
+    "market": "Estados Unidos",
+    "specs": {
+      "Cilindrada": "451 cm³",
+      "Motor": "Bicilíndrico en paralelo, DOHC, refrigerado por líquido",
+      "Potencia": "51 hp a 10.000 rpm",
+      "Torque": "31,7 lb·pie a 7.500 rpm",
+      "Transmisión": "Manual de 6 velocidades por cadena",
+      "Diámetro × carrera": "70,0 × 58,6 mm",
+      "Compresión": "11,3:1",
+      "Freno delantero": "Disco de 310 mm con ABS",
+      "Freno trasero": "Disco de 220 mm con ABS",
+      "Llanta delantera": "110/70-17",
+      "Llanta trasera": "150/60-17",
+      "Depósito": "3,7 gal EE. UU."
+    },
+    "sources": [
+      {
+        "label": "Ficha oficial de Kawasaki USA (PDF)",
+        "url": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-ninja-500"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Buscador de manuales de usuario y taller · Kawasaki",
+        "url": "https://www.kawasaki.com/en-us/owner-center/service-manuals",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Diagramas OEM del modelo · Kawasaki",
+        "url": "https://www.kawasaki.com/en-us/owner-center/parts/2025/EX500GSFAN",
+        "kind": "despiece"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "kawasaki-z500-abs-2025-estados-unidos",
+    "brand": "Kawasaki",
+    "model": "Z500 ABS",
+    "year": 2025,
+    "category": "Naked",
+    "market": "Estados Unidos",
+    "specs": {
+      "Cilindrada": "451 cm³",
+      "Motor": "Bicilíndrico en paralelo, DOHC, refrigerado por líquido",
+      "Potencia": "51 hp a 10.000 rpm",
+      "Torque": "31,7 lb·pie a 7.500 rpm",
+      "Transmisión": "Manual de 6 velocidades por cadena",
+      "Diámetro × carrera": "70,0 × 58,6 mm",
+      "Compresión": "11,3:1",
+      "Freno delantero": "Disco de 310 mm con ABS",
+      "Freno trasero": "Disco de 220 mm con ABS",
+      "Llanta delantera": "110/70-17",
+      "Llanta trasera": "150/60-17",
+      "Depósito": "3,7 gal EE. UU."
+    },
+    "sources": [
+      {
+        "label": "Ficha oficial de Kawasaki USA (PDF)",
+        "url": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-z500-abs"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Buscador de manuales de usuario y taller · Kawasaki",
+        "url": "https://www.kawasaki.com/en-us/owner-center/service-manuals",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Diagramas OEM del modelo · Kawasaki",
+        "url": "https://www.kawasaki.com/en-us/owner-center/parts/2025/ER500ESFNL",
+        "kind": "despiece"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "kawasaki-ninja-650-2025-estados-unidos",
+    "brand": "Kawasaki",
+    "model": "Ninja 650",
+    "year": 2025,
+    "category": "Deportiva",
+    "market": "Estados Unidos",
+    "specs": {
+      "Cilindrada": "649 cm³",
+      "Motor": "Bicilíndrico en paralelo, DOHC, refrigerado por líquido",
+      "Potencia": "67 hp a 8.000 rpm",
+      "Torque": "48,5 lb·pie a 6.700 rpm",
+      "Transmisión": "Manual de 6 velocidades por cadena",
+      "Diámetro × carrera": "83,0 × 60,0 mm",
+      "Compresión": "10,8:1",
+      "Freno delantero": "Doble disco de 300 mm",
+      "Freno trasero": "Disco de 220 mm",
+      "Llanta delantera": "120/70-17",
+      "Llanta trasera": "160/60-17",
+      "Depósito": "4,0 gal EE. UU."
+    },
+    "sources": [
+      {
+        "label": "Ficha oficial de Kawasaki USA (PDF)",
+        "url": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-ninja-650"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Buscador de manuales de usuario y taller · Kawasaki",
+        "url": "https://www.kawasaki.com/en-us/owner-center/service-manuals",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Buscador de despieces · Kawasaki",
+        "url": "https://www.kawasaki.com/en-us/owner-center/parts/",
+        "kind": "buscador"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "kawasaki-klr650-2025-estados-unidos",
+    "brand": "Kawasaki",
+    "model": "KLR650",
+    "year": 2025,
+    "category": "Doble propósito",
+    "market": "Estados Unidos",
+    "specs": {
+      "Cilindrada": "652 cm³",
+      "Motor": "Monocilíndrico DOHC de 4 tiempos",
+      "Torque": "39,1 lb·pie a 4.500 rpm",
+      "Transmisión": "Manual de 5 velocidades por cadena",
+      "Diámetro × carrera": "100,0 × 83,0 mm",
+      "Compresión": "9,8:1",
+      "Freno delantero": "Disco de 300 mm",
+      "Freno trasero": "Disco de 240 mm",
+      "Llanta delantera": "90/90-21",
+      "Llanta trasera": "130/80-17",
+      "Depósito": "6,1 gal EE. UU."
+    },
+    "sources": [
+      {
+        "label": "Ficha oficial de Kawasaki USA (PDF)",
+        "url": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-klr650"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Buscador de manuales de usuario y taller · Kawasaki",
+        "url": "https://www.kawasaki.com/en-us/owner-center/service-manuals",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Diagramas OEM del modelo · Kawasaki",
+        "url": "https://www.kawasaki.com/en-us/owner-center/parts/2025/KL650FSFNN",
+        "kind": "despiece"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "ducati-panigale-v4-2025-europa",
+    "brand": "Ducati",
+    "model": "Panigale V4",
+    "year": 2025,
+    "category": "Deportiva",
+    "market": "Europa",
+    "specs": {
+      "Cilindrada": "1103 cm³",
+      "Motor": "Desmosedici Stradale V4 a 90°, distribución desmodrómica y refrigeración líquida",
+      "Potencia": "158,9 kW a 13.500 rpm",
+      "Torque": "120,9 Nm a 11.250 rpm",
+      "Transmisión": "6 velocidades con Ducati Quick Shift 2.0",
+      "Peso con líquidos sin combustible": "191 kg",
+      "Altura del asiento": "850 mm",
+      "Diámetro × carrera": "81 × 53,5 mm",
+      "Compresión": "14,0:1",
+      "Alimentación": "Inyección electrónica con dos inyectores por cilindro"
+    },
+    "sources": [
+      {
+        "label": "Especificaciones de la gama Panigale V4 2025 · Ducati (PDF)",
+        "url": "https://media.ducati.com/dam/MY25_Panigale_V4_EU_UC662332.pdf"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Selector de manuales · Ducati",
+        "url": "https://www.ducati.com/es/es/servicio-de-mantenimiento/owner-manuals",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Selector de despieces · Ducati",
+        "url": "https://www.ducati.com/es/es/servicio-de-mantenimiento/ducati-genuine-part-catalogue",
+        "kind": "buscador"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "ducati-panigale-v4-s-2025-europa",
+    "brand": "Ducati",
+    "model": "Panigale V4 S",
+    "year": 2025,
+    "category": "Deportiva",
+    "market": "Europa",
+    "specs": {
+      "Cilindrada": "1103 cm³",
+      "Motor": "Desmosedici Stradale V4 a 90°, distribución desmodrómica y refrigeración líquida",
+      "Potencia": "158,9 kW a 13.500 rpm",
+      "Torque": "120,9 Nm a 11.250 rpm",
+      "Transmisión": "6 velocidades con Ducati Quick Shift 2.0",
+      "Peso con líquidos sin combustible": "187 kg",
+      "Altura del asiento": "850 mm",
+      "Diámetro × carrera": "81 × 53,5 mm",
+      "Compresión": "14,0:1",
+      "Alimentación": "Inyección electrónica con dos inyectores por cilindro"
+    },
+    "sources": [
+      {
+        "label": "Especificaciones de la gama Panigale V4 2025 · Ducati (PDF)",
+        "url": "https://media.ducati.com/dam/MY25_Panigale_V4_EU_UC662332.pdf"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Selector de manuales · Ducati",
+        "url": "https://www.ducati.com/es/es/servicio-de-mantenimiento/owner-manuals",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Selector de despieces · Ducati",
+        "url": "https://www.ducati.com/es/es/servicio-de-mantenimiento/ducati-genuine-part-catalogue",
+        "kind": "buscador"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "ktm-390-duke-2025-australia",
+    "brand": "KTM",
+    "model": "390 Duke",
+    "year": 2025,
+    "category": "Naked",
+    "market": "Australia",
+    "specs": {
+      "Cilindrada": "398,7 cm³",
+      "Motor": "Monocilíndrico de 4 tiempos con refrigeración líquida",
+      "Potencia": "45 CV",
+      "Torque": "39 Nm",
+      "Transmisión": "6 velocidades",
+      "Peso con depósito lleno": "165 kg",
+      "Altura del asiento": "820 / 800 mm",
+      "Distancia entre ejes": "1.357 mm",
+      "Freno delantero": "Disco de 320 mm y pinza radial de 4 pistones",
+      "Freno trasero": "Disco de 240 mm",
+      "Suspensión delantera": "WP APEX invertida de 43 mm",
+      "Recorrido de suspensión": "150 mm en ambos ejes",
+      "Chasis": "Multitubular de acero"
+    },
+    "sources": [
+      {
+        "label": "Especificaciones de la 390 Duke 2025 · KTM",
+        "url": "https://www.ktm.com/en-au/models/naked-bike/2025-ktm-390-duke/technical-specifications.html"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Buscador de manuales · KTM Australia",
+        "url": "https://www.ktm.com/en-au/service/manuals.html",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Buscador de despieces · KTM",
+        "url": "https://sparepartsfinder.ktm.com/",
+        "kind": "buscador"
+      }
+    ],
+    "issues": [
+      {
+        "title": "Campaña REC-006500 · apagado del motor a bajas revoluciones",
+        "summary": "Un problema del software de la unidad de control puede apagar el motor a bajas revoluciones. En Australia, la campaña incluye determinadas 390 Duke de 2024 a 2026. KTM actualiza el software en su red autorizada. El aviso oficial incluye la lista de VIN.",
+        "url": "https://www.vehiclerecalls.gov.au/recalls/rec-006500"
+      }
+    ]
+  },
+  {
+    "id": "bmw-r-1300-gs-2024-estados-unidos",
+    "brand": "BMW",
+    "model": "R 1300 GS",
+    "year": 2024,
+    "category": "Aventura",
+    "market": "Estados Unidos",
+    "specs": {
+      "Cilindrada": "1300 cm³",
+      "Motor": "Bóxer bicilíndrico de 4 tiempos refrigerado por aire y líquido",
+      "Potencia": "145 hp a 7.750 rpm",
+      "Torque": "110 lb·pie a 6.500 rpm",
+      "Transmisión": "6 velocidades con transmisión final por cardán",
+      "Diámetro × carrera": "106,5 × 73 mm",
+      "Compresión": "13,3:1",
+      "Suspensión delantera": "EVO Telelever",
+      "Suspensión trasera": "EVO Paralever",
+      "Freno delantero": "Dos discos de 310 mm con pinzas radiales",
+      "Freno trasero": "Disco de 285 mm",
+      "Llanta delantera": "120/70 R19",
+      "Llanta trasera": "170/60 R17",
+      "Depósito": "5,0 gal EE. UU."
+    },
+    "sources": [
+      {
+        "label": "Especificaciones de lanzamiento · BMW Motorrad USA",
+        "url": "https://newsroom.bmwgroup.com/americas/the-new-2024-bmw-r-1300-gs"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Selector de manuales · BMW Motorrad USA",
+        "url": "https://www.bmwmotorcycles.com/en/service/manuals/service-overview.html",
+        "kind": "buscador"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Despiece de la R 1300 GS 2024 · BMW Motorrad USA",
+        "url": "https://www.shopbmwmotorcycles.com/v-2024-bmw-motorrad-r-1300-gs--base--r",
+        "kind": "despiece"
+      }
+    ],
+    "issues": [
+      {
+        "title": "Campaña 24V-557 · relé de arranque",
+        "summary": "La humedad puede entrar al relé, favorecer la corrosión y provocar sobrecalentamiento. La campaña de EE. UU. cubre determinadas R 1300 GS de 2024. BMW reemplaza el relé y actualiza el software. La aplicación se confirma por VIN.",
+        "url": "https://static.nhtsa.gov/odi/rcl/2024/RCONL-24V557-0275.pdf"
+      }
+    ]
+  },
+  {
+    "id": "akt-nkd-125-2027-colombia",
+    "brand": "AKT",
+    "model": "NKD 125",
+    "year": 2027,
+    "category": "Urbana",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "124 cm³",
+      "Motor": "CGR OHV de 4 tiempos",
+      "Potencia": "10,34 hp a 8.000 rpm",
+      "Torque": "9,3 Nm a 7.000 rpm",
+      "Transmisión": "Manual de 5 velocidades",
+      "Peso en seco": "94,5 kg",
+      "Compresión": "9,5:1",
+      "Encendido": "CDI",
+      "Arranque": "Eléctrico y de pedal",
+      "Freno delantero": "Disco",
+      "Freno trasero": "Tambor",
+      "Distancia entre ejes": "1.270 mm",
+      "Llanta delantera": "2.75-18",
+      "Llanta trasera": "3.00-18"
+    },
+    "sources": [
+      {
+        "label": "Nueva NKD 125 · AKT Colombia",
+        "url": "https://aktmotos.com/motos-akt/calle/nueva-nkd-125/"
+      },
+      {
+        "label": "Ficha técnica · AKT (PDF)",
+        "url": "https://aktmotos.com/wp-content/uploads/2026/10/ficha-tecnica-nkd-125-1.pdf"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario · enlace de la ficha AKT (PDF)",
+        "url": "https://aktmotos.com/wp-content/uploads/2026/09/Manual-de-usuario-NKD-Baja2026-1.pdf",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Buscador de catálogos de partes · AKT",
+        "url": "https://aktmotos.com/catalogo-de-partes/",
+        "kind": "buscador"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "suzuki-gsx-r-1000r-2027-co",
+    "brand": "Suzuki",
+    "model": "GSX-R 1000R",
+    "year": 2027,
+    "category": "Deportiva",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "1000 cm³",
+      "Motor": "4 Tiempos 4 Cilindros",
+      "Potencia": "197.11 HP a 13000 RPM",
+      "Torque": "117.6 NM a 10800 RPM",
+      "Transmisión": "6 Velocidades",
+      "Peso": "202 Kg",
+      "Altura del asiento": "825mm",
+      "Altura": "1145 mm",
+      "Largo": "2075 mm",
+      "Ancho": "705 mm",
+      "Distancia al piso": "130mm",
+      "Distancia entre ejes": "1420 mm",
+      "Diámetro por carrera": "76.0 mm X 55.1mm",
+      "Suspensión delantera": "Telescópica Invertida ajustable",
+      "Suspensión trasera": "Monosuspensión con bieletas ajustable",
+      "Freno delantero": "Doble Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "120/70Z R17 M/C 58W",
+      "Llanta trasera": "190/55ZR17M/C 75W",
+      "Capacidad tanque": "16 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Liquido",
+      "Sistema de válvulas": "DOHC",
+      "Modos de manejo": "Si",
+      "Control de tracción": "Si",
+      "Asistente de bajas revoluciones": "Si",
+      "Quick Shift": "Si"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/alto-cilindraje/gsx-r-1000r"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20GSX%20R%201000%20R%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-12/GSX-R1000R-40-BLUE.png.webp?itok=t7zqpZCK"
+  },
+  {
+    "id": "suzuki-gixxer-sf-250-2027-co",
+    "brand": "Suzuki",
+    "model": "Gixxer SF 250",
+    "year": 2027,
+    "category": "Deportiva",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "249 cm³",
+      "Motor": "4 tiempos, 1 cilindro , refrigerado por aceite",
+      "Potencia": "26.1 HP @ 9000 RPM",
+      "Torque": "22 NM @ 7300 RPM",
+      "Transmisión": "6 Velocidades",
+      "Peso": "160 kg",
+      "Altura del asiento": "800mm",
+      "Altura": "1035 mm",
+      "Largo": "2010mm",
+      "Ancho": "740mm",
+      "Distancia al piso": "165 mm",
+      "Distancia entre ejes": "1340 mm",
+      "Diámetro por carrera": "76.0 mm X 54.9 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Mono Amortiguado, Ajustable en 7 posiciones",
+      "Freno delantero": "Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "110/70 R17M/C 54 STUBELESS",
+      "Llanta trasera": "150/60 R17 M/C 66 STUBELESS",
+      "Capacidad tanque": "12 L / 3.17 Gal",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Aceite",
+      "Sistema de válvulas": "SOHC"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/sport/gixxer-sf-250"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20SUZUKI%20GIXXER%20SF%20250%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-03/GIXXER-SF-250-NEGRA-2026%20%281%29.png.webp?itok=oOCAt-Us"
+  },
+  {
+    "id": "suzuki-gixxer-250-2027-co",
+    "brand": "Suzuki",
+    "model": "Gixxer 250",
+    "year": 2027,
+    "category": "Urbana",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "249 cm³",
+      "Motor": "4 tiempos, 1 cilindro, refrigerado por aceite",
+      "Potencia": "26.1 HP @ 9000 RPM",
+      "Torque": "22 NM @ 7300 RPM",
+      "Transmisión": "6 Velocidades",
+      "Peso": "156 kg",
+      "Altura del asiento": "800mm",
+      "Altura": "1035mm",
+      "Largo": "2010 mm",
+      "Ancho": "805mm",
+      "Distancia al piso": "165mm",
+      "Distancia entre ejes": "1340 mm",
+      "Diámetro por carrera": "76.0 mm X 54.9 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Mono Amortiguado Ajustable en 7 posiciones",
+      "Freno delantero": "Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "110/70 R17M/C 54 S TUBELESS",
+      "Llanta trasera": "150/60 R17 M/C 66 S TUBELESS",
+      "Capacidad tanque": "12 L / 3.17 Gal",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Aceite",
+      "Sistema de válvulas": "SOHC"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/sport/gixxer-250"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20SUZUKI%20GIXXER%20250%20CATALOGO%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-03/GIXXER-250-NEGRA-BRILLANTE.png.webp?itok=7ujs5Ljy"
+  },
+  {
+    "id": "suzuki-v-strom-1050-de-2027-co",
+    "brand": "Suzuki",
+    "model": "V-Strom 1050 DE",
+    "year": 2027,
+    "category": "Aventura",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "1037 cm³",
+      "Motor": "4 Tiempos 2 Cilindros en V",
+      "Potencia": "105.9 HP a 8500 RPM",
+      "Torque": "100 Nm a 6000 RPM",
+      "Transmisión": "6 velocidades",
+      "Peso": "252 kg",
+      "Altura del asiento": "880 mm",
+      "Altura": "1460 - 1505 mm",
+      "Largo": "2390 mm",
+      "Ancho": "960 mm",
+      "Distancia al piso": "190 mm",
+      "Distancia entre ejes": "1595 mm",
+      "Diámetro por carrera": "100.0mm x 66.0mm",
+      "Suspensión delantera": "Telescopica invertida ajustable",
+      "Suspensión trasera": "Mono Amortiguado con bieletas ajustable",
+      "Freno delantero": "Doble Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "90/90-21M/C 54H Neumático",
+      "Llanta trasera": "150/70 R17 M/C 69H",
+      "Capacidad tanque": "20 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Liquido Refrigerante",
+      "Sistema de válvulas": "DOHC",
+      "Modos de manejo": "SI",
+      "Control de tracción": "SI",
+      "Control crucero": "SI",
+      "Sistema de arranque en pendientes": "SI",
+      "Quick Shift": "SI"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/aventura/v-strom-1050-de"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20V-STROM%201050%20DE%20-%20VIG%201%20SEPT%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-09/V-STROM-1050DE-AMARILLA.png%20%28964.95%20KB%29.jpg.webp?itok=y2DKvW6i"
+  },
+  {
+    "id": "suzuki-gixxer-sf-fi-150-abs-2027-co",
+    "brand": "Suzuki",
+    "model": "Gixxer SF FI 150 ABS",
+    "year": 2027,
+    "category": "Deportiva",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "155 cm³",
+      "Motor": "4 tiempos, 1 cilindro, refrigerado por aire",
+      "Transmisión": "5 Velocidades",
+      "Peso": "145 kg",
+      "Altura del asiento": "795 mm",
+      "Altura": "1035 mm",
+      "Largo": "2025 mm",
+      "Ancho": "715 mm",
+      "Distancia al piso": "165 mm",
+      "Distancia entre ejes": "1340 mm",
+      "Diámetro": "56.0 mm X 62.9 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Mono Amortiguado Ajustable en 7 posiciones",
+      "Freno delantero": "Disco ABS",
+      "Freno trasero": "Disco",
+      "Llanta delantera": "100/80 R 17 M/C 52P TUBELESS",
+      "Llanta trasera": "140/60 R 17 M/C 63P TUBELESS",
+      "Capacidad tanque": "12 Lt / 3.17 Gal",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Aire",
+      "Sistema de válvulas": "SOHC"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/sport/gixxer-sf-fi-150-abs"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20%20SUZUKI%20GIXXER%20SF%20150%20%20FI%20ABS%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/GIXXER--SF-150-FI-ABS-AZUL.png.webp?itok=NMl7mbxr"
+  },
+  {
+    "id": "suzuki-gixxer-fi-150-abs-2027-co",
+    "brand": "Suzuki",
+    "model": "Gixxer FI 150 ABS",
+    "year": 2027,
+    "category": "Urbana",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "155 cm³",
+      "Motor": "4 tiempos, 1 cilindro, refrigerado por aire",
+      "Transmisión": "5 velocidades",
+      "Peso": "138 Kg",
+      "Altura del asiento": "795 mm",
+      "Suspensión delantera": "Telescopica",
+      "Suspensión trasera": "Mono Amortiguado Ajustable en 7 posiciones",
+      "Sistema de válvulas": "2 Válvulas",
+      "Diámetro": "56.0 mm 62.9 mm",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Electrico",
+      "Distancia entre ejes": "1335 mm",
+      "Largo": "2020 mm",
+      "Ancho": "800 mm",
+      "Altura": "1035 mm",
+      "Distancia al piso": "160 mm",
+      "Llanta delantera": "100/80 R 17 M/C",
+      "Llanta trasera": "140/60 R 17 M/C",
+      "Freno delantero": "Disco ABS",
+      "Freno trasero": "Disco",
+      "Capacidad tanque": "12 L / 3.17 Gal"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/sport/gixxer-fi-150-abs"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20SUZUKI%20GIXXER%20150%20FI%20ABS%20%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-02/GIXXER-150%20FI%20ABS-NEGRA-2026.png.webp?itok=x7TjcE20"
+  },
+  {
+    "id": "suzuki-gsx-s1000-2026-co",
+    "brand": "Suzuki",
+    "model": "GSX-S1000",
+    "year": 2026,
+    "category": "Naked",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "999 cm³",
+      "Motor": "4 Tiempos 4 Cilindros",
+      "Potencia": "150 HP @ 11000 RPM",
+      "Torque": "106 NM a 9250 RPM",
+      "Transmisión": "6 Velocidades",
+      "Peso": "214 kg",
+      "Altura del asiento": "810 mm",
+      "Altura": "1080 mm",
+      "Largo": "2115 mm",
+      "Ancho": "810 mm",
+      "Distancia al piso": "140 mm",
+      "Distancia entre ejes": "1460 mm",
+      "Diámetro por carrera": "73.4 mm X 59.mm",
+      "Suspensión delantera": "Telescópica Invertida ajustable",
+      "Suspensión trasera": "Monosuspensión con bieletas ajustable",
+      "Freno delantero": "Doble Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "120/70ZR17M/C 58W TUBELESS",
+      "Llanta trasera": "190/50ZR 17M/C 73W TUBELESS",
+      "Capacidad tanque": "19 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Liquido",
+      "Sistema de válvulas": "DOHC",
+      "Modos de manejo": "Si",
+      "Control de tracción": "Si",
+      "Quick Shift": "Si"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/alto-cilindraje/gsx-s1000"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20GSX-S%201000%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-04/GSX-S1000-AZUL.png.webp?itok=2L86X3P8"
+  },
+  {
+    "id": "suzuki-gsx-s150-abs-2027-co",
+    "brand": "Suzuki",
+    "model": "GSX-S150 ABS",
+    "year": 2027,
+    "category": "Urbana",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "147 cm³",
+      "Motor": "4 Tiempos 1 Cilindro",
+      "Potencia": "18.9 HP a 10500 RPM",
+      "Torque": "14.0 NM @ 9000 RPM",
+      "Transmisión": "6 Velocidades",
+      "Peso": "130 kg",
+      "Altura del asiento": "786 mm",
+      "Altura": "1035 mm",
+      "Largo": "2000 mm",
+      "Ancho": "745 mm",
+      "Distancia al piso": "155 mm",
+      "Distancia entre ejes": "1300 mm",
+      "Diámetro por carrera": "62 mm X 48.8 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Mono Amortiguado con bieletas sin graduación",
+      "Freno delantero": "Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "90/80 -17 M/C 46P TUBELESS",
+      "Llanta trasera": "130/70 -17 M/C 62P TUBELESS",
+      "Capacidad tanque": "11 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Liquido",
+      "Sistema de válvulas": "DOHC"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/sport/gsx-s150-abs"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20GSX-S%20%20150%20ABS%20DUAL%20CHANNEL%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-06/GSX-S150-ABS-AZUL.png.webp?itok=UdjW0RkI"
+  },
+  {
+    "id": "suzuki-address-nm-2027-co",
+    "brand": "Suzuki",
+    "model": "ADDRESS NM",
+    "year": 2027,
+    "category": "Scooter",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "113 cm³",
+      "Motor": "4 Tiempos",
+      "Potencia": "9,25 HP a 8000 RPM",
+      "Torque": "8,55 NM a 6250 RPM",
+      "Transmisión": "CVT (Correa de transmisión)",
+      "Peso": "96 kg",
+      "Altura del asiento": "755 mm",
+      "Altura": "1095 mm",
+      "Largo": "1845 mm",
+      "Ancho": "665 mm",
+      "Distancia al piso": "120 mm",
+      "Distancia entre ejes": "1260 mm",
+      "Diámetro por carrera": "51 mm X 55,2 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Mono Amortiguado sin graduación",
+      "Freno delantero": "Disco",
+      "Freno trasero": "Tambor Combinado",
+      "Llanta delantera": "80/90 R14 M/C 40P TUBELESS",
+      "Llanta trasera": "90/90 R14 M/C 46P TUBELESS",
+      "Capacidad tanque": "5.2L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico y Pedal",
+      "Sistema de refrigeración": "Aire",
+      "Sistema de válvulas": "SOHC",
+      "Almacenamiento bajo el asiento": "21,8 L"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/automaticas/address-nm"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20SUZUKI%20ADRESS%20NM%20-%20VIG%201%20ENE%20-%2031%20MAR%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/ADDRESS-NEGRA.png.webp?itok=q4wRSGtO"
+  },
+  {
+    "id": "suzuki-gsx-r150-abs-2027-co",
+    "brand": "Suzuki",
+    "model": "GSX-R150 ABS",
+    "year": 2027,
+    "category": "Deportiva",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "147 cm³",
+      "Motor": "4 Tiempos 1 Cilindro",
+      "Potencia": "18.9 HP A 10500 RPM",
+      "Torque": "14.0 NM @ 9000 RPM",
+      "Transmisión": "6 Velocidades",
+      "Peso": "136 kg",
+      "Altura del asiento": "790 mm",
+      "Altura": "1070 mm",
+      "Largo": "2000 mm",
+      "Ancho": "700 mm",
+      "Distancia al piso": "160 mm",
+      "Distancia entre ejes": "1300 mm",
+      "Diámetro por carrera": "62 mm X 48.8 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Mono Amortiguado con bieletas sin graduación",
+      "Freno delantero": "Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "90/80 -17 M/C 46P TUBELESS",
+      "Llanta trasera": "130/70 -17 M/C 62P TUBELESS",
+      "Capacidad tanque": "11 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Liquido",
+      "Sistema de válvulas": "DOHC"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/sport/gsx-r150-abs"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20GSX-%20R%20150%20ABS%20DUAL%20CHANNEL%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-07/GSX-R150-ABS-AZUL.png.webp?itok=w_PuMBis"
+  },
+  {
+    "id": "suzuki-avenis-2027-co",
+    "brand": "Suzuki",
+    "model": "AVENIS",
+    "year": 2027,
+    "category": "Scooter",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "124,3 cm³",
+      "Motor": "4 Tiempos",
+      "Potencia": "8,5 HP a 6750 RPM",
+      "Torque": "10 NM a 5500 RPM",
+      "Transmisión": "CVT (Correa de transmisión)",
+      "Peso": "106 kg",
+      "Altura del asiento": "780 mm",
+      "Altura": "1.175 mm",
+      "Largo": "1.895 mm",
+      "Ancho": "710 mm",
+      "Distancia al piso": "160 mm",
+      "Distancia entre ejes": "1265 mm",
+      "Diámetro por carrera": "52.5 mm x 57.4 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Mono Amortiguado sin graduación",
+      "Freno delantero": "Disco",
+      "Freno trasero": "Tambor Combinado",
+      "Llanta delantera": "90/90 - 12 54J TUBELESS",
+      "Llanta trasera": "90/100 - 10 53J TUBELESS",
+      "Capacidad tanque": "5,2 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico y pedal",
+      "Sistema de refrigeración": "Aire",
+      "Sistema de válvulas": "SOHC",
+      "Almacenamiento bajo el asiento": "21,8 L"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/automaticas/avenis"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20AVENIS%20-%20VIG%201%20SEP%20-%2031%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/AVENIS%20NEGRA.png.webp?itok=GdKRXzSA"
+  },
+  {
+    "id": "suzuki-v-strom-250-sx-2027-co",
+    "brand": "Suzuki",
+    "model": "V-Strom 250 SX",
+    "year": 2027,
+    "category": "Aventura",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "249 cm³",
+      "Motor": "4 Tiempos 1 Cilindro",
+      "Potencia": "26.1 HP @ 9300 RPM",
+      "Torque": "22,2 NM @ 7300 RPM",
+      "Transmisión": "6 Velocidades",
+      "Peso": "165 kg",
+      "Altura del asiento": "835 mm",
+      "Altura": "1355mm",
+      "Largo": "2180 mm",
+      "Ancho": "880 mm",
+      "Distancia al piso": "205 mm",
+      "Distancia entre ejes": "1440 mm",
+      "Diámetro por carrera": "76.0 mm X 54.9 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Mono Amortiguado ajustable 7 posiciones",
+      "Freno delantero": "Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "100/90 R19 M/C 57S TUBELESS",
+      "Llanta trasera": "140/70 R17 M/C 60S TUBELESS",
+      "Capacidad tanque": "12 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Aceite",
+      "Sistema de válvulas": "SOHC 4 VÁLVULAS"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/aventura/v-strom-250-sx"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20VSTROM%20250%20SX%20-%20%20VIG%201%20SEP%20-%2030%20NOV%202026%20LV.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-03/V-STROM_250SX-2027-AMARILLA.png.webp?itok=gXXLZ9Kg"
+  },
+  {
+    "id": "suzuki-v-strom-800-de-2026-co",
+    "brand": "Suzuki",
+    "model": "V-Strom 800 DE",
+    "year": 2026,
+    "category": "Aventura",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "776 cm³",
+      "Motor": "4 Tiempos 2 Cilindros en línea",
+      "Potencia": "83 HP @ 8500 RPM",
+      "Torque": "78 NM a 6800 RPM",
+      "Transmisión": "6 Velocidades",
+      "Peso": "230 kg",
+      "Altura del asiento": "855 mm",
+      "Altura": "1310 - 1340 mm",
+      "Largo": "2345 mm",
+      "Ancho": "975 mm",
+      "Distancia al piso": "220 mm",
+      "Distancia entre ejes": "1570 mm",
+      "Diámetro por carrera": "84.0 mm x 70.0 mm",
+      "Suspensión delantera": "Telescopica invertida ajustable",
+      "Suspensión trasera": "Mono Amortiguado con bieletas ajustable",
+      "Freno delantero": "Doble Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "90/90-21M/C 54H TUBE TYPE",
+      "Llanta trasera": "150/70R17M/C 69H TUBE TYPE",
+      "Capacidad tanque": "20 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Liquido Refrigerante",
+      "Sistema de válvulas": "DOHC",
+      "Modos de manejo": "SI",
+      "Control de tracción": "SI",
+      "Asistente de bajas revoluciones": "SI",
+      "Quick Shift": "SI"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/aventura/v-strom-800-de"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20VSTROM%20800%20DE%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/V-STROM-800-DE-AMARILLA.png.webp?itok=9upbmpkR"
+  },
+  {
+    "id": "suzuki-gsx-8s-2026-co",
+    "brand": "Suzuki",
+    "model": "GSX-8S",
+    "year": 2026,
+    "category": "Naked",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "776 cm³",
+      "Motor": "4 Tiempos 2 cilindros",
+      "Potencia": "81,8 HP a 8500 RPM",
+      "Torque": "78 NM@ 6800 RPM",
+      "Transmisión": "6 Velocidades",
+      "Peso": "202 kg",
+      "Altura del asiento": "810mm",
+      "Altura": "1105 mm",
+      "Largo": "2115 mm",
+      "Ancho": "775 mm",
+      "Distancia al piso": "145 mm",
+      "Distancia entre ejes": "1465 mm",
+      "Diámetro por carrera": "84 mm X 70,0 mm",
+      "Suspensión delantera": "Telescópica Invertida",
+      "Suspensión trasera": "Mono suspensión con bieletas ajustable",
+      "Freno delantero": "Doble Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "120/70ZR17M/C 58W TUBELESS",
+      "Llanta trasera": "180/55ZR17M/C 73W TUBELESS",
+      "Capacidad tanque": "14L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Liquido",
+      "Sistema de válvulas": "DOHC",
+      "Modos de manejo": "Si",
+      "Control de tracción": "Si",
+      "Quick Shift": "Si"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/alto-cilindraje/gsx-8s"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20GSX-%208S%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/8S-AZUL-1385x800.png.webp?itok=xesiA0Th"
+  },
+  {
+    "id": "suzuki-v-strom-160-2027-co",
+    "brand": "Suzuki",
+    "model": "V-Strom 160",
+    "year": 2027,
+    "category": "Aventura",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "162 cm³",
+      "Motor": "4 Tiempos 1 Cilindro",
+      "Potencia": "14,75 HP a 8000 RPM",
+      "Torque": "14 Nm a 6500 RPM",
+      "Transmisión": "5 velocidades - MANUAL",
+      "Peso": "148 kg",
+      "Altura": "1195 mm",
+      "Largo": "2025 mm",
+      "Ancho": "775 mm",
+      "Distancia al piso": "160 mm",
+      "Distancia entre ejes": "1345 mm",
+      "Relación de compresión": "9,65:1",
+      "Diámetro por carrera": "60 mm x 57,4 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Mono Amortiguada 7 posiciones",
+      "Freno delantero": "Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "100/80/17 525 TUBELESS",
+      "Llanta trasera": "130/70/17 625 TUBELESS",
+      "Capacidad tanque": "13 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Aire",
+      "Sistema de válvulas": "SOHC",
+      "Puerto de Carga": "USB",
+      "Luz delantera": "LED",
+      "Luz trasera": "LED",
+      "Luces direccionales": "LED",
+      "Luces Estacionarias": "SI"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/aventura/v-strom-160"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20V-STROM%20160%20-%20VIG%201%20SEPT%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/V-STROM%20160%20AMARILLA.png.webp?itok=oiFDOp-n"
+  },
+  {
+    "id": "suzuki-ax4-abs-2027-co",
+    "brand": "Suzuki",
+    "model": "AX4 ABS",
+    "year": 2027,
+    "category": "Urbana",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "113 cm³",
+      "Motor": "4 Tiempos 1 Cilindro",
+      "Transmisión": "4 velocidades - MANUAL",
+      "Peso": "112 kg",
+      "Altura del asiento": "777 mm",
+      "Suspensión delantera": "Telescopica",
+      "Suspensión trasera": "Doble amortiguador hidráulico ajustable 5 posiciones",
+      "Sistema de válvulas": "SOHC",
+      "Sistema de alimentación de combustible": "Carburador",
+      "Sistema de arranque": "Eléctrico Y Pedal",
+      "Distancia entre ejes": "1215 mm",
+      "Largo": "1905 mm",
+      "Ancho": "765 mm",
+      "Altura": "1065 mm",
+      "Distancia al piso": "145 mm",
+      "Llanta delantera": "70/100-17",
+      "Llanta trasera": "80/100-17",
+      "Freno delantero": "Disco ABS Delantero",
+      "Freno trasero": "Tambor",
+      "Capacidad tanque": "8,5 L"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/sport/ax4-abs"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20AX4%20ABS%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/AX4%20ABS%20NEGRA.png.webp?itok=xtpi1ISg"
+  },
+  {
+    "id": "suzuki-gn-125-abs-2027-co",
+    "brand": "Suzuki",
+    "model": "GN 125 ABS",
+    "year": 2027,
+    "category": "Urbana",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "125 cm³",
+      "Motor": "4 tiempos 1 Cilindro",
+      "Potencia": "10,46 HP a 8500 RPM 7,8 kW @ 8500 rpm",
+      "Torque": "9.6 Nm a 6500 RPM",
+      "Transmisión": "5 Velocidades - MANUAL",
+      "Peso": "119 kg",
+      "Altura del asiento": "735 mm",
+      "Altura": "1110 mm",
+      "Largo": "1970 mm",
+      "Ancho": "810 mm",
+      "Distancia al piso": "170 mm",
+      "Distancia entre ejes": "1285 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Doble amortiguador hidráulico ajustable 5 posiciones",
+      "Freno delantero": "Disco ABS Delantero",
+      "Freno trasero": "Tambor",
+      "Llanta delantera": "2.75 - 18 42P TUBE TYPE",
+      "Llanta trasera": "3.50 -16 52P TUBE TYPE",
+      "Capacidad tanque": "9,3 L",
+      "Sistema de alimentación de combustible": "Carburador",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Aire",
+      "Sistema de válvulas": "SOHC",
+      "Nivel de emisión Euro": "EURO 3"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/sport/gn-125-abs"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20GN%20125%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-05/Image_20260529_155058_422.png.webp?itok=XDBkdGD5"
+  },
+  {
+    "id": "suzuki-dr-z4s-2026-co",
+    "brand": "Suzuki",
+    "model": "DR-Z4S",
+    "year": 2026,
+    "category": "Doble propósito",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "398 cm³",
+      "Motor": "4 Tiempos 1 Cilindro",
+      "Potencia": "38 HP @8000 rpm",
+      "Torque": "37 Nm @6500 rpm",
+      "Transmisión": "5 velocidades - manual",
+      "Peso": "151 kg",
+      "Altura del asiento": "920 mm",
+      "Altura": "1230 mm",
+      "Largo": "2270 mm",
+      "Ancho": "885 mm",
+      "Distancia al piso": "300 mm",
+      "Distancia entre ejes": "1490 mm",
+      "Diámetro por carrera": "90 mm x62,6 mm",
+      "Relación de compresión": "11,1:1",
+      "Suspensión delantera": "Telescópica barras invertidas",
+      "Suspensión trasera": "Mono-amortiguador",
+      "Freno delantero": "Disco (ABS)",
+      "Freno trasero": "Disco (ABS)",
+      "Llanta delantera": "80/100 R21 MC51P",
+      "Llanta trasera": "120/80 R18 62P",
+      "Capacidad tanque": "8,7 L",
+      "Sistema de alimentación de combustible": "Inyección electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "líquida",
+      "Sistema de válvulas": "DOHC",
+      "Easy Start": "Si",
+      "Luz delantera": "Led",
+      "Luz trasera": "Led",
+      "Luces direccionales": "Led",
+      "Luces Estacionarias": "Si"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/enduro/dr-z4s"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20SUZUKI%20DR-Z%204S%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/DR-Z4S-AMARILLA.png.webp?itok=H2kmFOtU"
+  },
+  {
+    "id": "suzuki-dr-z4sm-2026-co",
+    "brand": "Suzuki",
+    "model": "DR-Z4SM",
+    "year": 2026,
+    "category": "Supermotard",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "398 cm³",
+      "Motor": "4 Tiempos 1 Cilindro",
+      "Potencia": "38 HP @8000 rpm",
+      "Torque": "37 Nm @6500 rpm",
+      "Transmisión": "5 velocidades - manual",
+      "Peso": "154 kg",
+      "Altura del asiento": "890 mm",
+      "Altura": "1190 mm",
+      "Largo": "2195 mm",
+      "Ancho": "885 mm",
+      "Distancia al piso": "260 mm",
+      "Distancia entre ejes": "1465 mm",
+      "Diámetro por carrera": "90 mm x62,6 mm",
+      "Relación de compresión": "11,1:1",
+      "Suspensión delantera": "Telescópica barras invertidas",
+      "Suspensión trasera": "Mono-amortiguador",
+      "Freno delantero": "Disco (ABS)",
+      "Freno trasero": "Disco (ABS)",
+      "Llanta delantera": "120/70 R17 MC 58H",
+      "Llanta trasera": "140/70 R17 MC 66H",
+      "Capacidad tanque": "8,7 L",
+      "Sistema de alimentación de combustible": "Inyección electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "líquida",
+      "Sistema de válvulas": "DOHC",
+      "Easy Start": "Si",
+      "Luz delantera": "Led",
+      "Luz trasera": "Led",
+      "Luces direccionales": "Led",
+      "Luces Estacionarias": "Si"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/alto-cilindraje/dr-z4sm"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20SUZUKI%20%20DR-Z%204SM%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/DR-Z4SM-AZUL.png.webp?itok=hyQvqaDf"
+  },
+  {
+    "id": "suzuki-gsx-8r-2026-co",
+    "brand": "Suzuki",
+    "model": "GSX-8R",
+    "year": 2026,
+    "category": "Deportiva",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "776 cm³",
+      "Motor": "4 Tiempos 2 cilindros",
+      "Potencia": "81,8 HP a 8500 RPM",
+      "Torque": "78 NM a 6800 RPM",
+      "Transmisión": "6 Velocidades - MANUAL",
+      "Peso": "205 kg",
+      "Altura": "1135 mm",
+      "Largo": "2115 mm",
+      "Ancho": "770 mm",
+      "Distancia al piso": "145 mm",
+      "Distancia entre ejes": "1465 mm",
+      "Diámetro por carrera": "84 mm X 70 mm",
+      "Suspensión delantera": "Telescópica Invertida",
+      "Suspensión trasera": "Monosuspensión con bieletas ajustable en 7 posiciones",
+      "Freno delantero": "Doble Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "120/70ZR17M/C 58W TUBELESS",
+      "Llanta trasera": "180/55ZR17M/C 73W TUBELESS",
+      "Capacidad tanque": "14L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Liquido",
+      "Sistema de válvulas": "DOHC",
+      "Modos de manejo": "manejo Si, 3.",
+      "Control de tracción": "Si, 3.",
+      "Quick Shift": "Si",
+      "Tablero digital TFT": "Si",
+      "Aceleración Electrónica": "Si",
+      "Easy Start": "Si",
+      "Luz delantera": "LED",
+      "Luz trasera": "LED",
+      "Luces direccionales": "LED",
+      "Tipo de Frenado": "HIDRÁULICO",
+      "Relación de comprensión": "12,8 :1"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/alto-cilindraje/gsx-8r"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20GSX-8R%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/GSX-8R-BLANCA_0.png.webp?itok=fDSzXYwX"
+  },
+  {
+    "id": "suzuki-hayabusa-2026-co",
+    "brand": "Suzuki",
+    "model": "Hayabusa",
+    "year": 2026,
+    "category": "Deportiva",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "1340 cm³",
+      "Motor": "4 Tiempos 4 Cilindros",
+      "Potencia": "187,74 HP a 9700 RPM",
+      "Torque": "150 NM a 7000rpm",
+      "Transmisión": "6 Velocidades - MANUAL",
+      "Peso": "264 Kg",
+      "Altura del asiento": "800 mm",
+      "Altura": "1165 mm",
+      "Largo": "2180 mm",
+      "Ancho": "735 mm",
+      "Distancia al piso": "125 mm",
+      "Distancia entre ejes": "1480 mm",
+      "Diámetro por carrera": "81 mm x 65 mm",
+      "Suspensión delantera": "Telescópica Invertida ajustable",
+      "Suspensión trasera": "Monosuspensión con bieletas ajustable",
+      "Freno delantero": "Doble Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "120/70ZR17M/C 58W TUBELESS",
+      "Llanta trasera": "190/50ZR17M/C 73W TUBELESS",
+      "Capacidad tanque": "20 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Liquido Refrigerante",
+      "Sistema de válvulas": "DOHC",
+      "Modos de manejo": "SI",
+      "Control de tracción": "SI",
+      "Control crucero": "SI",
+      "Sistema de arranque en pendientes": "SI",
+      "Quick Shift": "SI",
+      "Asistente de bajas revoluciones": "SI"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/alto-cilindraje/hayabusa"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/HAYABUSA%20NEGRA.png.webp?itok=4YqTOHC8"
+  },
+  {
+    "id": "suzuki-v-strom-800-de-travel-2026-co",
+    "brand": "Suzuki",
+    "model": "V-Strom 800 DE TRAVEL",
+    "year": 2026,
+    "category": "Aventura",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "776 cm³",
+      "Motor": "4 Tiempos 2 Cilindros en línea",
+      "Potencia": "83 HP @ 8500 RPM",
+      "Torque": "78 NM a 6800 RPM",
+      "Transmisión": "6 Velocidades",
+      "Peso": "230 kg",
+      "Altura del asiento": "855 mm",
+      "Altura": "1310 - 1340 mm",
+      "Largo": "2345 mm",
+      "Ancho": "975 mm",
+      "Distancia al piso": "220 mm",
+      "Distancia entre ejes": "1570 mm",
+      "Diámetro por carrera": "84.0 mm x 70.0 mm",
+      "Suspensión delantera": "Telescopica invertida ajustable",
+      "Suspensión trasera": "Mono Amortiguado con bieletas ajustable",
+      "Freno delantero": "Doble Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "90/90-21M/C 54H TUBE TYPE",
+      "Llanta trasera": "150/70R17M/C 69H TUBE TYPE",
+      "Capacidad tanque": "20 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Liquido Refrigerante",
+      "Sistema de válvulas": "DOHC",
+      "Modos de manejo": "SI",
+      "Control de tracción": "SI",
+      "Asistente de bajas revoluciones": "SI",
+      "Quick Shift": "SI"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/v-strom/v-strom-800-de-travel"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-01/V-STROM-800-DE-TRAVEL-AMARILLA.png.webp?itok=KtyKE4go"
+  },
+  {
+    "id": "suzuki-viva-fi-abs-2027-co",
+    "brand": "Suzuki",
+    "model": "VIVA FI ABS",
+    "year": 2027,
+    "category": "Urbana",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "113 cm³",
+      "Motor": "4 tiempos 1 cilindro",
+      "Potencia": "9,12 HP @ 7500 rpm",
+      "Torque": "9.0 Nm @ 6500 rpm",
+      "Transmisión": "4 velocidades - manual",
+      "Peso": "96 kg",
+      "Altura": "1090 mm",
+      "Largo": "1910 mm",
+      "Ancho": "690 mm",
+      "Distancia al piso": "150 mm",
+      "Distancia entre ejes": "1220 mm",
+      "Número de cilindros": "1",
+      "Diámetro por carrera": "51.0 mm x 55.2 mm",
+      "Relación de compresión": "9.3:1",
+      "Freno delantero": "Disco (ABS)",
+      "Freno trasero": "Tambor",
+      "Llanta delantera": "70/90-17M/C 38P",
+      "Llanta trasera": "80/90-17M/C 50P",
+      "Capacidad tanque": "Volumen total: 3,9 Litro",
+      "Sistema de alimentación de combustible": "Inyección electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de refrigeración": "Aire",
+      "Nivel de emisión Euro": "EURO 3",
+      "Soporte central": "Sí",
+      "Batería": "Libre de mantenimiento"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/semiautomaticas/viva-fi-abs"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CAT%20VIVA%20FI%20ABS%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-03/VIVA-R-FI-ABS-NEGRA.png.webp?itok=vXu57blu"
+  },
+  {
+    "id": "suzuki-dr-150-abs-2027-co",
+    "brand": "Suzuki",
+    "model": "DR 150 ABS",
+    "year": 2027,
+    "category": "Doble propósito",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "149 cm³",
+      "Potencia": "11,8 HP @ 8000 rpm",
+      "Torque": "11.6 Nm@ 6000 rpm",
+      "Transmisión": "5 velocidades - manual",
+      "Peso": "139 kg",
+      "Altura": "1165 mm",
+      "Largo": "2070 mm",
+      "Ancho": "825 mm",
+      "Distancia al piso": "244 mm",
+      "Distancia entre ejes": "1360 mm",
+      "Diámetro por carrera": "57.3 mm × 57.8 mm",
+      "Relación de compresión": "9.65:1",
+      "Freno delantero": "Disco (ABS)",
+      "Freno trasero": "Tambor",
+      "Llanta delantera": "90/90-19",
+      "Llanta trasera": "110/90-17",
+      "Sistema de alimentación de combustible": "Carburada",
+      "Sistema de arranque": "Eléctrico y patada",
+      "Sistema de válvulas": "EURO 3",
+      "Batería": "Libre de mantenimiento"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/enduro/dr-150-abs"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CAT%20DR%20150%20ABS%20CARBURADA%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2025-12/DR-150-GRIS-1385x800.png.webp?itok=DsFrsRcv"
+  },
+  {
+    "id": "suzuki-dr-160x-2027-co",
+    "brand": "Suzuki",
+    "model": "DR 160X",
+    "year": 2027,
+    "category": "Doble propósito",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "162 cm³",
+      "Potencia": "14,1 HP @ 8000 rpm",
+      "Torque": "14.5 Nm @ 6500 rpm",
+      "Transmisión": "5 velocidades - manual",
+      "Peso": "138 kg",
+      "Altura": "1150 mm",
+      "Largo": "2070 mm",
+      "Ancho": "825 mm",
+      "Distancia al piso": "244 mm",
+      "Distancia entre ejes": "1365 mm",
+      "Diámetro por carrera": "60 mm × 57.4 mm",
+      "Relación de compresión": "9.65:1",
+      "Freno delantero": "Disco (ABS)",
+      "Freno trasero": "Disco",
+      "Llanta delantera": "90/90-19",
+      "Llanta trasera": "110/90-17",
+      "Sistema de alimentación de combustible": "Inyección electrónica",
+      "Sistema de arranque": "Eléctrico",
+      "Sistema de válvulas": "EURO 3",
+      "Batería": "Libre de mantenimiento"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/enduro/dr-160x"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CAT%20DR%20160%20x%20VIG%20ENE%201%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-02/DR-160-AZUL-1385x800_0.png.webp?itok=KinA9Gr2"
+  },
+  {
+    "id": "suzuki-gsx-8t-2026-co",
+    "brand": "Suzuki",
+    "model": "GSX-8T",
+    "year": 2026,
+    "category": "Naked",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "776 cm³",
+      "Motor": "4 Tiempos",
+      "Potencia": "82 HP @8500rpm",
+      "Torque": "78 Nm",
+      "Transmisión": "Manual 6 velocidades",
+      "Peso": "201 kg",
+      "Altura": "1105 mm",
+      "Largo": "2115 mm",
+      "Ancho": "775 mm",
+      "Distancia al piso": "145 mm",
+      "Distancia entre ejes": "1465 mm",
+      "Diámetro por carrera": "84 mm X 70,0 mm",
+      "Relación de compresión": "12.8:1",
+      "Llanta delantera": "120/70ZR17M/C (58W)",
+      "Llanta trasera": "180/55ZR17M/C (73W)",
+      "Capacidad tanque": "16.5 L",
+      "Sistema de alimentación de combustible": "FI",
+      "Sistema de refrigeración": "Liquida Liquida"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/alto-cilindraje/gsx-8t"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20GSX-8T%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-04/8T-VERDE.png.webp?itok=usNTjswP"
+  },
+  {
+    "id": "suzuki-gsx-8tt-2026-co",
+    "brand": "Suzuki",
+    "model": "GSX-8TT",
+    "year": 2026,
+    "category": "Naked",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "776 cm³",
+      "Motor": "4T",
+      "Potencia": "82 HP @8500rpm",
+      "Torque": "78 Nm",
+      "Transmisión": "Manual 6 velocidades",
+      "Peso": "203 kg",
+      "Altura": "1160 mm",
+      "Largo": "2115 mm",
+      "Ancho": "775 mm",
+      "Distancia al piso": "145 mm",
+      "Distancia entre ejes": "1465 mm",
+      "Diámetro por carrera": "84 x 70 mm",
+      "Relación de comprensión": "12.8:1",
+      "Llanta delantera": "120/70ZR17M/C (58W)",
+      "Llanta trasera": "180/55ZR17M/C (73W)",
+      "Capacidad tanque": "16.5 L",
+      "Sistema de alimentación de combustible": "FI",
+      "Sistema de refrigeración": "Liquida"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/alto-cilindraje/gsx-8tt"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20SUZUKI%20GSX-8TT%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-04/8TT-RIN-ROJO.png.webp?itok=ChyDboHx"
+  },
+  {
+    "id": "suzuki-burgman-15-2027-co",
+    "brand": "Suzuki",
+    "model": "Burgman 15",
+    "year": 2027,
+    "category": "Scooter",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "149 cm³",
+      "Motor": "1 Cilindro 4 tiempos",
+      "Potencia": "14,2 hp @8500 rpm",
+      "Torque": "14,2 Nm @ 6500 rpm",
+      "Transmisión": "Automática",
+      "Peso": "145 kg",
+      "Altura": "1160 mm",
+      "Largo": "1970 mm",
+      "Ancho": "755 mm",
+      "Distancia al piso": "135 mm",
+      "Distancia entre ejes": "1315 mm",
+      "Diámetro por carrera": "57,3 mm x57,9 mm",
+      "Freno delantero": "Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "110/80 R14",
+      "Llanta trasera": "130/70 R14",
+      "Sistema de arranque": "Eléctrico"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/automaticas/burgman-15"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20SUZUKI%20B15%20V2%2002%2006%202026%20%281%29.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-04/BURGMAN-15-PLATEADA_0.png.webp?itok=k0imvI11"
+  },
+  {
+    "id": "suzuki-gn-160-2027-co",
+    "brand": "Suzuki",
+    "model": "GN 160",
+    "year": 2027,
+    "category": "Urbana",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "162 cm³",
+      "Motor": "1 Cilindro 4 tiempos",
+      "Potencia": "14,1 hp @8000 rpm",
+      "Torque": "14,5 Nm @ 6500 rpm",
+      "Transmisión": "MANUAL de 5 velocidades",
+      "Peso": "128 kg",
+      "Altura": "1090 mm",
+      "Largo": "2005 mm",
+      "Ancho": "770 mm",
+      "Distancia al piso": "178 mm",
+      "Distancia entre ejes": "1280 mm",
+      "Diámetro por carrera": "60 mm x 57,4 mm",
+      "Freno delantero": "Disco ABS",
+      "Freno trasero": "Tambor",
+      "Llanta delantera": "80/100 R18",
+      "Llanta trasera": "90/90 R18",
+      "Sistema de arranque": "Eléctrico"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/sport/gn-160"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20%20SUZUKI%20GN%20160%20%20-%20VIG%201%20SEP%20-%2030%20NOV%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-04/GN160RL%EF%BC%88RED%29.png.webp?itok=KhxRv42u"
+  },
+  {
+    "id": "suzuki-gsx-s1000gx-2027-co",
+    "brand": "Suzuki",
+    "model": "GSX-S1000GX",
+    "year": 2027,
+    "category": "Sport touring",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "999 cm³",
+      "Motor": "4 Tiempos 4 Cilindros en Línea",
+      "Potencia": "150,19 HP @11000 rpm",
+      "Torque": "106 Nm @ 9250 rpm",
+      "Transmisión": "6 Velocidades - MANUAL",
+      "Peso": "232 kg",
+      "Altura": "1310 mm",
+      "Largo": "2150 mm",
+      "Ancho": "925 mm",
+      "Distancia entre ejes": "1470 mm",
+      "Diámetro por carrera": "73,4mm x 59mm",
+      "Freno delantero": "Doble Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "120/70Z R17 M/C 58W",
+      "Llanta trasera": "190/50Z R17 M/C 73W",
+      "Capacidad tanque": "19 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de refrigeración": "Liquido Refrigerante",
+      "Nivel de emisión Euro": "EURO 4",
+      "Tipo de combustible": "Gasolina",
+      "Relación de compresión": "12,2:1"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/alto-cilindraje/gsx-s1000gx"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-11/SUZUKI%20GSX-S1000GX%20CATALOGO%2019%2011%202026%2003.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-09/GSX-S1000GX%20AZUL.png.webp?itok=3_q8tuxa"
+  },
+  {
+    "id": "suzuki-sv-7gx-2027-co",
+    "brand": "Suzuki",
+    "model": "SV-7GX",
+    "year": 2027,
+    "category": "Sport touring",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "645 cm³",
+      "Motor": "4 Tiempos 2 Cilindros en V",
+      "Potencia": "72,4 HP @8500 rpm",
+      "Torque": "64 Nm @ 6800 rpm",
+      "Transmisión": "6 Velocidades - MANUAL",
+      "Peso": "211 kg",
+      "Altura": "1295 mm",
+      "Largo": "2160 mm",
+      "Ancho": "910 mm",
+      "Distancia al piso": "135 mm",
+      "Distancia entre ejes": "1445 mm",
+      "Diámetro por carrera": "81mm x 62,6mm",
+      "Freno delantero": "Doble Disco ABS",
+      "Freno trasero": "Disco ABS",
+      "Llanta delantera": "20/70Z R17 M/C 58W",
+      "Llanta trasera": "160/60Z R17 M/C 69W",
+      "Capacidad tanque": "17,4 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de refrigeración": "Liquido Refrigerante",
+      "Nivel de emisión Euro": "EURO 4",
+      "Tipo de combustible": "Gasolina",
+      "Relación de compresión": "11,2:1"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/alto-cilindraje/sv-7gx"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-11/CATALOGO%20SV-7GX%2019%2011%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-09/SV-7GX%20azul.png.webp?itok=T2L5Ind6"
+  },
+  {
+    "id": "suzuki-burgman-street-125-2027-co",
+    "brand": "Suzuki",
+    "model": "Burgman STREET 125",
+    "year": 2027,
+    "category": "Scooter",
+    "market": "Colombia",
+    "specs": {
+      "Cilindrada": "124 cm³",
+      "Motor": "4 Tiempos",
+      "Potencia": "8,31 HP @ 6500 rpm",
+      "Torque": "10,2 Nm @ 5000 rpm",
+      "Transmisión": "CVT (Correa de trasmision)",
+      "Peso": "114 kg",
+      "Altura del asiento": "775 mm",
+      "Altura": "1140 mm",
+      "Largo": "1860 mm",
+      "Ancho": "700 mm",
+      "Distancia al piso": "160 mm",
+      "Distancia entre ejes": "1285 mm",
+      "Número de cilindros": "1",
+      "Diámetro por carrera": "52.5 mm x 57.4 mm",
+      "Suspensión delantera": "Telescópica",
+      "Suspensión trasera": "Mono Amortiguado",
+      "Freno delantero": "Disco",
+      "Freno trasero": "Tambor Combinado",
+      "Llanta delantera": "90/90-12 54J",
+      "Llanta trasera": "100/80-12 56J",
+      "Capacidad tanque": "5,5 L",
+      "Sistema de alimentación de combustible": "Inyección Electrónica",
+      "Sistema de arranque": "Eléctrico y Pedal",
+      "Sistema de refrigeración": "Aire",
+      "Nivel de emisión Euro": "EURO 3",
+      "Puerto de Carga": "USB",
+      "Easy Start": "SI",
+      "Luz delantera": "LED",
+      "Luz trasera": "LED",
+      "Luces direccionales": "LED",
+      "Relación de compresión": "10,3:1"
+    },
+    "sources": [
+      {
+        "label": "Ficha técnica · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/motocicletas/automaticas/burgman-street-125"
+      },
+      {
+        "label": "Ficha comercial del modelo · Suzuki (PDF)",
+        "url": "https://www.suzuki.com.co/sites/default/files/2026-12/CATALOGO%20BURGMAN_STREET125%2025%2011%202026.pdf"
+      },
+      {
+        "label": "Buscador de campañas · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/mantenimiento-preventivo/seguridad"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Consultar el manual con la red autorizada · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/red-suzuki",
+        "kind": "consulta"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Cotizar una pieza por modelo y año · Suzuki Colombia",
+        "url": "https://www.suzuki.com.co/contactanos/cotizar-un-repuesto-o-accesorio",
+        "kind": "consulta"
+      }
+    ],
+    "issues": [],
+    "image": "https://www.suzuki.com.co/sites/default/files/styles/webp/public/2026-09/BURGMAN125%20Azul%20mate.png.webp?itok=g8n31S21"
+  },
+  {
+    "id": "kove-350r-2027-co",
+    "brand": "KOVE",
+    "model": "350R",
+    "year": 2027,
+    "category": "Naked",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Motor": "Bicilíndrico en línea, DOHC, 4 tiempos, 8 válvulas, refrigeración líquida",
+      "Cilindrada": "344 cm³",
+      "Potencia máxima": "46.94 HP @ 11,500 rpm (35 kW)",
+      "Par máximo": "32.0 Nm @ 9,000 rpm",
+      "Embrague": "Multidisco húmedo con antirrebote",
+      "Transmisión": "Manual de 6 velocidades",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI)",
+      "Refrigeración": "Líquida",
+      "Instrumentación": "TFT 5”",
+      "Suspensión delantera": "Horquilla invertida USD Ø41 mm (YUAN)",
+      "Freno delantero": "Disco 320 mm, pinza 2 pistones con ABS",
+      "Llanta delantera": "110/70 R17",
+      "Suspensión trasera": "Monoshock ajustable",
+      "Freno trasero": "Disco 220 mm, pinza 1 pistón con ABS",
+      "Llanta trasera": "150/60 R17",
+      "Chasis": "Tipo diamante, doble viga integrada",
+      "ABS": "Doble canal",
+      "Longitud": "1980 mm",
+      "Ancho": "835 mm",
+      "Altura": "1075 mm",
+      "Distancia entre ejes": "1370 mm",
+      "Peso": "153 kg",
+      "Capacidad del depósito": "13 L",
+      "Altura del asiento": "790 mm"
+    },
+    "sources": [
+      {
+        "url": "https://kovemotocolombia.co/es/modelos/350r",
+        "label": "Ficha del modelo · KOVE Colombia"
+      },
+      {
+        "url": "https://kovemotocolombia.co/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario · 250R / 350R · primera revisión de 2025 (inglés, PDF)",
+        "url": "https://co.kovemoto.com/wp-content/uploads/2026/06/250R350R-USERS-MANUAL-202504.pdf",
+        "kind": "manual"
+      },
+      {
+        "label": "Ficha técnica de 350R (PDF)",
+        "url": "https://kovemotocolombia.co/api/ficha-tecnica/350r",
+        "kind": "documento"
+      },
+      {
+        "label": "Manual de garantía y mantenimiento · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/posventa/manuales",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/contacto",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "kove-350rr-2027-co",
+    "brand": "KOVE",
+    "model": "350RR",
+    "year": 2027,
+    "category": "Deportiva",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Motor": "Bicilíndrico en línea, DOHC, 4 tiempos, 8 válvulas, refrigeración líquida",
+      "Cilindrada": "344 cm³",
+      "Potencia máxima": "46,94 HP @ 11,500 rpm (34–35 kW)",
+      "Par máximo": "32.2 Nm @ 9,000 rpm",
+      "Embrague": "Multidisco húmedo",
+      "Transmisión": "Manual de 6 velocidades",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI)",
+      "Refrigeración": "Líquida",
+      "Instrumentación": "TFT digital",
+      "Suspensión delantera": "Horquilla invertida USD hidráulica",
+      "Freno delantero": "Doble disco 320 mm con ABS",
+      "Llanta delantera": "110/70 R17",
+      "Suspensión trasera": "Monoshock central",
+      "Freno trasero": "Disco con ABS",
+      "Llanta trasera": "150/60 R17",
+      "Chasis": "Tipo diamante doble viga",
+      "ABS": "Doble canal",
+      "Longitud": "1975 mm",
+      "Ancho": "743 mm",
+      "Altura": "1100 mm",
+      "Distancia entre ejes": "1370 mm",
+      "Peso": "151 kg",
+      "Capacidad del depósito": "13 L",
+      "Altura del asiento": "790 mm"
+    },
+    "sources": [
+      {
+        "url": "https://kovemotocolombia.co/es/modelos/350rr",
+        "label": "Ficha del modelo · KOVE Colombia"
+      },
+      {
+        "url": "https://kovemotocolombia.co/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario · 350RR · primera edición de 2025 (inglés, PDF)",
+        "url": "https://co.kovemoto.com/wp-content/uploads/2026/06/350RR-USER-MANUAL-2026.01.pdf",
+        "kind": "manual"
+      },
+      {
+        "label": "Ficha técnica de 350RR (PDF)",
+        "url": "https://kovemotocolombia.co/api/ficha-tecnica/350rr",
+        "kind": "documento"
+      },
+      {
+        "label": "Manual de garantía y mantenimiento · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/posventa/manuales",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/contacto",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "kove-450rr-2027-co",
+    "brand": "KOVE",
+    "model": "450RR",
+    "year": 2027,
+    "category": "Deportiva",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Motor": "4 cilindros en línea, 4 tiempos, DOHC, 16 válvulas, refrigeración líquida",
+      "Cilindrada": "443 cm³",
+      "Potencia máxima": "69,73 HP @ 13.000 rpm",
+      "Par máximo": "39 Nm @ 10.500 rpm",
+      "Embrague": "Multidisco antirrebote",
+      "Transmisión": "6 velocidades",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica BOSCH EFI",
+      "Refrigeración": "Líquida",
+      "Instrumentación": "TFT digital",
+      "Suspensión delantera": "Horquilla invertida Ø41 mm totalmente ajustable",
+      "Freno delantero": "Doble disco 300 mm, pinza radial de 4 pistones, ABS",
+      "Llanta delantera": "120/70 - R17",
+      "Suspensión trasera": "Monoamortiguador ajustable con depósito externo",
+      "Freno trasero": "Disco 220 mm, pinza de 1 pistón, ABS",
+      "Llanta trasera": "160/60 - R17",
+      "Chasis": "Marco de aluminio tipo trellis / 3/4",
+      "ABS": "Sí, doble canal",
+      "Longitud": "2.015 mm",
+      "Ancho": "740 mm",
+      "Altura": "1.090 mm",
+      "Distancia entre ejes": "1.385 mm",
+      "Peso": "165 kg",
+      "Capacidad del depósito": "14–15 L",
+      "Altura del asiento": "780–795 mm"
+    },
+    "sources": [
+      {
+        "url": "https://kovemotocolombia.co/es/modelos/450rr",
+        "label": "Ficha del modelo · KOVE Colombia"
+      },
+      {
+        "url": "https://kovemotocolombia.co/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario · 450RR · referencia 2026 (inglés, PDF)",
+        "url": "https://co.kovemoto.com/wp-content/uploads/2026/07/450RR-2026-USER-MANUAL-2026.02-1.pdf",
+        "kind": "manual"
+      },
+      {
+        "label": "Ficha técnica de 450RR (PDF)",
+        "url": "https://kovemotocolombia.co/api/ficha-tecnica/450rr",
+        "kind": "documento"
+      },
+      {
+        "label": "Manual de garantía y mantenimiento · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/posventa/manuales",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/contacto",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "kove-450-rally-2027-co",
+    "brand": "KOVE",
+    "model": "450 RALLY",
+    "year": 2027,
+    "category": "Rally",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Motor": "Monocilíndrico, 4 tiempos, DOHC, 4 válvulas",
+      "Cilindrada": "449 cm³",
+      "Potencia máxima": "51.6 HP @ 8.500 RPM",
+      "Par máximo": "40 Nm @ 7000 rpm",
+      "Embrague": "Multidisco en baño de aceite",
+      "Transmisión": "6 velocidades",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI Bosch)",
+      "Refrigeración": "Líquida + enfriador de aceite",
+      "Instrumentación": "TFT digital",
+      "Suspensión delantera": "Horquilla invertida 49 mm totalmente ajustable",
+      "Llanta delantera": "90/90 - 21",
+      "Suspensión trasera": "Monoamortiguador con depósito, totalmente ajustable",
+      "Freno trasero": "Disco 240 mm, pinza de 1 pistón",
+      "Llanta trasera": "140/80 - 18",
+      "Chasis": "Doble viga en acero / perímetro",
+      "ABS": "Sí, desconectable",
+      "Longitud": "2.190 mm",
+      "Ancho": "805 mm",
+      "Altura": "1.390 mm",
+      "Distancia entre ejes": "1.490 mm",
+      "Peso": "145 kg (en orden de marcha aprox.)",
+      "Capacidad del depósito": "30–32 L (sistema triple tanque)",
+      "Altura del asiento": "960 mm"
+    },
+    "sources": [
+      {
+        "url": "https://kovemotocolombia.co/es/modelos/450-rally",
+        "label": "Ficha del modelo · KOVE Colombia"
+      },
+      {
+        "url": "https://kovemotocolombia.co/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario · 450 Rally (inglés, PDF)",
+        "url": "https://co.kovemoto.com/wp-content/uploads/2026/06/450Rally-user-manual.pdf",
+        "kind": "manual"
+      },
+      {
+        "label": "Ficha técnica de 450 RALLY (PDF)",
+        "url": "https://kovemotocolombia.co/api/ficha-tecnica/450-rally",
+        "kind": "documento"
+      },
+      {
+        "label": "Manual de garantía y mantenimiento · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/posventa/manuales",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/contacto",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "kove-625-x-2027-co",
+    "brand": "KOVE",
+    "model": "625 X",
+    "year": 2027,
+    "category": "Aventura",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Motor": "Bicilíndrico en línea, 4 tiempos, DOHC, 8 válvulas",
+      "Cilindrada": "581 cm³",
+      "Potencia máxima": "63 HP @ 8500 rpm",
+      "Par máximo": "57 Nm @ 7000 rpm",
+      "Embrague": "Multidisco en baño de aceite",
+      "Transmisión": "6 velocidades",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI Bosch)",
+      "Refrigeración": "Líquida",
+      "Instrumentación": "TFT digital, Monitoreo de presion de ruedas, Llave Keyless, 2 modos de manejo, Grips calefactables, Silla conductor calefactable, control de traccion",
+      "Suspensión delantera": "Horquilla invertida KYB ajustable (precarga y amortiguación",
+      "Freno delantero": "Doble disco, pinza de 2 pistones, ABS",
+      "Llanta delantera": "110/80 - R19",
+      "Suspensión trasera": "Monoamortiguador KYB ajustable",
+      "Freno trasero": "Disco, pinza de 1–2 pistones, ABS",
+      "Llanta trasera": "150/70 - R17",
+      "Chasis": "Doble viga de acero tipo diamante",
+      "ABS": "Sí, doble canal desconectable",
+      "Longitud": "2260 mm",
+      "Ancho": "945 mm",
+      "Altura": "1390 mm",
+      "Distancia entre ejes": "1470 mm",
+      "Peso": "206 kg (seco aprox.)",
+      "Capacidad del depósito": "20 L",
+      "Altura del asiento": "820 mm"
+    },
+    "sources": [
+      {
+        "url": "https://kovemotocolombia.co/es/modelos/625-x",
+        "label": "Ficha del modelo · KOVE Colombia"
+      },
+      {
+        "url": "https://kovemotocolombia.co/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario · 625X Pro (inglés, PDF)",
+        "url": "https://co.kovemoto.com/wp-content/uploads/2026/06/625X-Pro-Users-manual.pdf",
+        "kind": "manual"
+      },
+      {
+        "label": "Ficha técnica de 625 X (PDF)",
+        "url": "https://kovemotocolombia.co/api/ficha-tecnica/625-x",
+        "kind": "documento"
+      },
+      {
+        "label": "Manual de garantía y mantenimiento · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/posventa/manuales",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/contacto",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "kove-800x-2027-co",
+    "brand": "KOVE",
+    "model": "800X",
+    "year": 2027,
+    "category": "Aventura",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Motor": "Bicilíndrico en línea, 4 tiempos, DOHC, 8 válvulas, refrigeración líquida",
+      "Cilindrada": "799 cm³",
+      "Potencia máxima": "95,21 HP @ 9000 rpm",
+      "Par máximo": "80 Nm @ 7500 rpm",
+      "Embrague": "Multidisco antirrebote",
+      "Transmisión": "6 velocidades",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI)",
+      "Refrigeración": "Líquida",
+      "Instrumentación": "TFT digital",
+      "Suspensión delantera": "Horquilla invertida Ø48 mm ajustable (240 mm recorrido)",
+      "Freno delantero": "Doble disco 320 mm, pinza de 4 pistones, ABS Llanta",
+      "Llanta delantera": "90/90 - R21",
+      "Suspensión trasera": "Monoamortiguador ajustable (240 mm recorrido)",
+      "Freno trasero": "Disco, pinza de 1 pistón, ABS",
+      "Llanta trasera": "150/70 - R18",
+      "Chasis": "Tipo diamante, doble viga en acero",
+      "ABS": "Tipo diamante, doble viga en acero",
+      "Longitud": "2250 mm",
+      "Ancho": "895 mm",
+      "Altura": "1410 mm",
+      "Distancia entre ejes": "1520 mm",
+      "Peso": "183–190 kg (en orden de marcha según versión)",
+      "Capacidad del depósito": "20 L",
+      "Altura del asiento": "875–895 mm"
+    },
+    "sources": [
+      {
+        "url": "https://kovemotocolombia.co/es/modelos/800x",
+        "label": "Ficha del modelo · KOVE Colombia"
+      },
+      {
+        "url": "https://kovemotocolombia.co/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Manual del propietario · 800X Pro · referencia 2026 (inglés, PDF)",
+        "url": "https://co.kovemoto.com/wp-content/uploads/2026/08/800X-PRO-2026-USER-MANUAL-2026.03.pdf",
+        "kind": "manual"
+      },
+      {
+        "label": "Ficha técnica de 800X (PDF)",
+        "url": "https://kovemotocolombia.co/api/ficha-tecnica/800x",
+        "kind": "documento"
+      },
+      {
+        "label": "Manual de garantía y mantenimiento · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/posventa/manuales",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · KOVE Colombia",
+        "url": "https://kovemotocolombia.co/es/contacto",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "qjmotor-cov-125-2027-co",
+    "brand": "QJMOTOR",
+    "model": "COV 125",
+    "year": 2027,
+    "category": "Supermotard",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Cilindrada": "124,8 cm³",
+      "Potencia máxima": "14.7 HP @ 9.500 rpm",
+      "Par máximo": "12.1 Nm @ 7.500 rpm",
+      "Embrague": "Multidisco en baño de aceite",
+      "Transmisión": "Manual de 6 velocidades",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI)",
+      "Refrigeración": "Líquido",
+      "Instrumentación": "LCD digital",
+      "Suspensión delantera": "Horquilla invertida",
+      "Freno delantero": "Disco 320 mm con ABS",
+      "Llanta delantera": "100/80/R17",
+      "Suspensión trasera": "Monoamortiguador con brazo oscilante",
+      "Freno trasero": "Disco 220 mm con ABS",
+      "Llanta trasera": "130/70/R17",
+      "ABS": "Doble Canal",
+      "Longitud": "2070 mm",
+      "Ancho": "835 mm",
+      "Altura": "1220 mm",
+      "Distancia entre ejes": "1430 mm",
+      "Peso": "115 Kg en seco",
+      "Capacidad del depósito": "8 L",
+      "Altura del asiento": "885 mm"
+    },
+    "sources": [
+      {
+        "url": "https://qjmotorcolombia.com/es/modelos/cov-125-315",
+        "label": "Ficha del modelo · QJMOTOR Colombia"
+      },
+      {
+        "url": "https://qjmotorcolombia.com/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Ficha técnica de COV 125 (PDF)",
+        "url": "https://www.dropbox.com/scl/fi/kpsx8bechhs6r0781zj9w/315.pdf?rlkey=h5ofx3eyt0da8pbebzqgivtir&raw=1",
+        "kind": "documento"
+      },
+      {
+        "label": "Plan de mantenimiento de COV 125",
+        "url": "https://qjmotorcolombia.com/es/posventa/manuales#tabla-cov-125",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/repuestos",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "qjmotor-cov-125-x-2027-co",
+    "brand": "QJMOTOR",
+    "model": "COV 125 X",
+    "year": 2027,
+    "category": "Enduro",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Cilindrada": "124,8 cm³",
+      "Potencia máxima": "14.7 HP @ 9.500 rpm",
+      "Par máximo": "12.1 Nm @ 7.500 rpm",
+      "Embrague": "Multidisco en baño de aceite",
+      "Transmisión": "Manual de 6 velocidades",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI)",
+      "Refrigeración": "Líquido",
+      "Instrumentación": "LCD Digital",
+      "Suspensión delantera": "Horquilla Telescópica invertida",
+      "Freno delantero": "Disco 320 mm con ABS",
+      "Llanta delantera": "90/90/R21",
+      "Suspensión trasera": "Amortiguador hidraulico con muelle Telescópico (Helecoidal)",
+      "Freno trasero": "Disco 220 mm con ABS",
+      "Llanta trasera": "120/80/R18",
+      "ABS": "Doble canal",
+      "Longitud": "2100mm",
+      "Ancho": "835 mm",
+      "Altura": "1250 mm",
+      "Distancia entre ejes": "1430 mm",
+      "Peso": "115 Kg en seco",
+      "Capacidad del depósito": "8 L",
+      "Altura del asiento": "920 mm"
+    },
+    "sources": [
+      {
+        "url": "https://qjmotorcolombia.com/es/modelos/cov-125-x-337",
+        "label": "Ficha del modelo · QJMOTOR Colombia"
+      },
+      {
+        "url": "https://qjmotorcolombia.com/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Ficha técnica de COV 125 X (PDF)",
+        "url": "https://www.dropbox.com/scl/fi/uwrcqp8atxv2v5vmvvv1f/337.pdf?rlkey=057jjo5kj67m741vosin29wg2&raw=1",
+        "kind": "documento"
+      },
+      {
+        "label": "Plan de mantenimiento de COV 125 X",
+        "url": "https://qjmotorcolombia.com/es/posventa/manuales#tabla-cov-125-x",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/repuestos",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "qjmotor-atr-200-2027-co",
+    "brand": "QJMOTOR",
+    "model": "ATR 200",
+    "year": 2027,
+    "category": "Scooter",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Cilindrada": "175 cm³",
+      "Potencia máxima": "17.4 HP a 8.500 RPM",
+      "Par máximo": "15.2 Nm a 6.500 rpm",
+      "Embrague": "Automático CVT",
+      "Transmisión": "Automática por banda (CVT)",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI)",
+      "Refrigeración": "Líquida",
+      "Instrumentación": "TFT",
+      "Suspensión delantera": "Horquilla telescópica",
+      "Freno delantero": "Disco con ABS 240 mm",
+      "Llanta delantera": "110/80/R14",
+      "Suspensión trasera": "Amortiguador hidráulico telescópico",
+      "Freno trasero": "Disco con ABS 220 mm",
+      "Llanta trasera": "130/70/R13",
+      "ABS": "Doble canal",
+      "Longitud": "1975 mm",
+      "Ancho": "770 mm",
+      "Altura": "1180 mm",
+      "Distancia entre ejes": "1345 mm",
+      "Peso": "133 Kg En seco",
+      "Capacidad del depósito": "8.5 L",
+      "Altura del asiento": "780 mm"
+    },
+    "sources": [
+      {
+        "url": "https://qjmotorcolombia.com/es/modelos/atr-200-314",
+        "label": "Ficha del modelo · QJMOTOR Colombia"
+      },
+      {
+        "url": "https://qjmotorcolombia.com/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Ficha técnica de ATR 200 (PDF)",
+        "url": "https://www.dropbox.com/scl/fi/d254enqr7r4pdcj0jmw1m/314.pdf?rlkey=ar87kdlxn4lq85oemrpy0iglb&raw=1",
+        "kind": "documento"
+      },
+      {
+        "label": "Plan de mantenimiento de ATR 200",
+        "url": "https://qjmotorcolombia.com/es/posventa/manuales#tabla-atr-200",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/repuestos",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "qjmotor-srk-500s-2027-co",
+    "brand": "QJMOTOR",
+    "model": "SRK 500S",
+    "year": 2027,
+    "category": "Naked",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Cilindrada": "450 cm³",
+      "Potencia máxima": "46.9 HP @ 9,500 rpm",
+      "Par máximo": "41 Nm @ 6,750 rpm",
+      "Embrague": "Multidisco en baño de aceite antirrebote",
+      "Transmisión": "Mecánica de 6 velocidades, transmisión final por cadena",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica EFI",
+      "Refrigeración": "Líquida",
+      "Instrumentación": "TFT digital multifunción",
+      "Suspensión delantera": "Horquilla invertida QJ MOTOR",
+      "Freno delantero": "Doble disco de 260 mm ABS",
+      "Llanta delantera": "120/70/R17",
+      "Suspensión trasera": "Mono amortiguador ajustable",
+      "Freno trasero": "Disco de 240 mm ABS",
+      "Llanta trasera": "160/60/R17",
+      "ABS": "Doble canal",
+      "Longitud": "2030 mm",
+      "Ancho": "815 mm",
+      "Altura": "1095 mm",
+      "Distancia entre ejes": "1420 mm",
+      "Peso": "174.5 Kg en seco",
+      "Capacidad del depósito": "17.5 L",
+      "Altura del asiento": "820 mm"
+    },
+    "sources": [
+      {
+        "url": "https://qjmotorcolombia.com/es/modelos/srk-500s-332",
+        "label": "Ficha del modelo · QJMOTOR Colombia"
+      },
+      {
+        "url": "https://qjmotorcolombia.com/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Ficha técnica de SRK 500S (PDF)",
+        "url": "https://www.dropbox.com/scl/fi/xerp1pstoioxeb3w3syx5/332.pdf?rlkey=2t9ga4s78emhoex8p73374i0e&raw=1",
+        "kind": "documento"
+      },
+      {
+        "label": "Plan de mantenimiento de SRK 500S",
+        "url": "https://qjmotorcolombia.com/es/posventa/manuales#tabla-srk-500-s",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/repuestos",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "qjmotor-srk-450-rr-2027-co",
+    "brand": "QJMOTOR",
+    "model": "SRK 450 RR",
+    "year": 2027,
+    "category": "Deportiva",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Cilindrada": "421 cm³",
+      "Potencia máxima": "76.4 HP a 14.000 rpm",
+      "Par máximo": "39 Nm a 13.000 rpm",
+      "Embrague": "Multidisco húmedo",
+      "Transmisión": "Mecánica",
+      "Arranque": "ELECTRICO",
+      "Alimentación": "Inyección electrónica EFI",
+      "Refrigeración": "LIQUIDO",
+      "Instrumentación": "Pantalla TFT",
+      "Suspensión delantera": "Horquilla invertida telescópica",
+      "Freno delantero": "Disco 300 mm ABS hidráulico",
+      "Llanta delantera": "120/70/R17",
+      "Suspensión trasera": "Amortiguación hidráulica con muelle helicoidal telescópio",
+      "Freno trasero": "Disco 240 mm ABS hidráulico",
+      "Llanta trasera": "160/60/R17",
+      "ABS": "ABS doble canal",
+      "Longitud": "2020 mm",
+      "Ancho": "755 mm",
+      "Altura": "1.170 mm",
+      "Distancia entre ejes": "1.385 mm",
+      "Peso": "176 Kg en seco",
+      "Capacidad del depósito": "16.5 litros",
+      "Altura del asiento": "795 mm"
+    },
+    "sources": [
+      {
+        "url": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+        "label": "Ficha del modelo · QJMOTOR Colombia"
+      },
+      {
+        "url": "https://qjmotorcolombia.com/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Ficha técnica de SRK 450 RR (PDF)",
+        "url": "https://www.dropbox.com/scl/fi/a70r7uo00pner3bjazsex/326.pdf?rlkey=6ryewkw1zqqkvnu08k3q5e6bn&raw=1",
+        "kind": "documento"
+      },
+      {
+        "label": "Plan de mantenimiento de SRK 450 RR",
+        "url": "https://qjmotorcolombia.com/es/posventa/manuales#tabla-srk-450-rr",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/repuestos",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "qjmotor-srt-600-sx-2027-co",
+    "brand": "QJMOTOR",
+    "model": "SRT 600 SX",
+    "year": 2027,
+    "category": "Aventura",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Cilindrada": "554 cm³",
+      "Potencia máxima": "55,2 HP 8250 rpm",
+      "Par máximo": "54 Nm A 5500 RPM",
+      "Embrague": "Multidisco bañado en aceite",
+      "Transmisión": "Mecanica",
+      "Arranque": "Electrico",
+      "Alimentación": "Inyección Electronica",
+      "Refrigeración": "liquido",
+      "Instrumentación": "tft",
+      "Suspensión delantera": "telescópica invertida",
+      "Freno delantero": "Doble disco 320 mm ABS",
+      "Llanta delantera": "110/80/R19",
+      "Suspensión trasera": "Mono amortiguador",
+      "Freno trasero": "Disco 260 mm ABS",
+      "Llanta trasera": "150/70/R17",
+      "ABS": "ABS, Control de tracción",
+      "Longitud": "2200 MM",
+      "Ancho": "900 MM",
+      "Altura": "1380 MM",
+      "Distancia entre ejes": "1.500 mm",
+      "Peso": "206 Kg en seco",
+      "Capacidad del depósito": "20.5 LITROS",
+      "Altura del asiento": "845 MM"
+    },
+    "sources": [
+      {
+        "url": "https://qjmotorcolombia.com/es/modelos/srt-600-sx-329",
+        "label": "Ficha del modelo · QJMOTOR Colombia"
+      },
+      {
+        "url": "https://qjmotorcolombia.com/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Ficha técnica de SRT 600 SX (PDF)",
+        "url": "https://www.dropbox.com/scl/fi/0kffcz9hiwuex5zllzb7u/329.pdf?rlkey=5esiz5mhv1h3ccrr6yj6s61jn&raw=1",
+        "kind": "documento"
+      },
+      {
+        "label": "Manual de garantía y mantenimiento · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/manuales",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/repuestos",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "qjmotor-srt-800-rx-2027-co",
+    "brand": "QJMOTOR",
+    "model": "SRT 800 RX",
+    "year": 2027,
+    "category": "Aventura",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Cilindrada": "799 cm³",
+      "Potencia máxima": "93.8 HP 9000 RPM",
+      "Par máximo": "87 Nm 6750 RPM",
+      "Embrague": "Multidisco húmedo",
+      "Transmisión": "Mecánica de 6 velocidades, transmisión final por cadena",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI)",
+      "Refrigeración": "Líquida",
+      "Instrumentación": ": TFT digital a color (estimado basado en línea SRT 800)",
+      "Suspensión delantera": "Horquilla invertida",
+      "Freno delantero": "Doble disco de 320mm ABS",
+      "Llanta delantera": "90/90/R21",
+      "Suspensión trasera": "Monoamortiguador ajustable",
+      "Freno trasero": "Disco de 260 mm ABS",
+      "Llanta trasera": "150/70/R18",
+      "ABS": "Doble canal",
+      "Longitud": "2240 mm",
+      "Ancho": "935 mm",
+      "Altura": "1390 mm",
+      "Distancia entre ejes": "1525 mm",
+      "Peso": "196 Kg en seco",
+      "Capacidad del depósito": "21 L",
+      "Altura del asiento": "830 mm"
+    },
+    "sources": [
+      {
+        "url": "https://qjmotorcolombia.com/es/modelos/srt-800-rx-309",
+        "label": "Ficha del modelo · QJMOTOR Colombia"
+      },
+      {
+        "url": "https://qjmotorcolombia.com/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Ficha técnica de SRT 800 RX (PDF)",
+        "url": "https://www.dropbox.com/scl/fi/axoqormp1d1ctr8ssjevh/309.pdf?rlkey=x7e354hhj1ihid3oimj86mtlk&raw=1",
+        "kind": "documento"
+      },
+      {
+        "label": "Plan de mantenimiento de SRT 800 RX",
+        "url": "https://qjmotorcolombia.com/es/posventa/manuales#tabla-srt-800-rx",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/repuestos",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "qjmotor-srt500rx-2027-co",
+    "brand": "QJMOTOR",
+    "model": "SRT500RX",
+    "year": 2027,
+    "category": "Aventura",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Cilindrada": "449,5 cm³",
+      "Potencia máxima": "46.9 HP A 9500 RPM",
+      "Par máximo": "41 NM A 8000 RPM",
+      "Embrague": "Multidisco bañado en aceite",
+      "Transmisión": "Mecánica",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección Electrónica (EFI)",
+      "Refrigeración": "Líquido",
+      "Instrumentación": "TFT",
+      "Suspensión delantera": "Horquilla Telescópico Invertida",
+      "Freno delantero": "DISCO de 320 mm",
+      "Llanta delantera": "90/90/R21",
+      "Suspensión trasera": "Monoamortiguador central",
+      "Freno trasero": "DISCO 240 mm",
+      "Llanta trasera": "140/70/R18",
+      "ABS": "ABS CONTROL DE TRACCION",
+      "Longitud": "2240 mm",
+      "Ancho": "935 MM",
+      "Altura": "1390 MM",
+      "Distancia entre ejes": "1505 MM",
+      "Peso": "184 Kg en seco",
+      "Capacidad del depósito": "18 LITROS",
+      "Altura del asiento": "835 MM"
+    },
+    "sources": [
+      {
+        "url": "https://qjmotorcolombia.com/es/modelos/srt500rx-328",
+        "label": "Ficha del modelo · QJMOTOR Colombia"
+      },
+      {
+        "url": "https://qjmotorcolombia.com/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Ficha técnica de SRT500RX (PDF)",
+        "url": "https://www.dropbox.com/scl/fi/fjrw2asm44ia4dqdad5gw/328.pdf?rlkey=htmz5usyhuim0c5mkkbkhjeqm&raw=1",
+        "kind": "documento"
+      },
+      {
+        "label": "Plan de mantenimiento de SRT500RX",
+        "url": "https://qjmotorcolombia.com/es/posventa/manuales#tabla-srt-500-rx",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/repuestos",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "qjmotor-srv-300-2027-co",
+    "brand": "QJMOTOR",
+    "model": "SRV 300",
+    "year": 2027,
+    "category": "Cruiser",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Cilindrada": "296 cm³",
+      "Potencia máxima": "30.3 HP @ 9,000 rpm",
+      "Par máximo": "26 Nm @ 5,000 rpm",
+      "Embrague": "Multidisco en baño de aceite",
+      "Transmisión": "Mecánica de 6 velocidades, transmisión final por cadena",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI)",
+      "Refrigeración": "Líquida",
+      "Instrumentación": "Próximamente",
+      "Suspensión delantera": "Horquilla telescópica invertida",
+      "Freno delantero": "Disco de 280 mm ABS",
+      "Llanta delantera": "120/80/R16",
+      "Suspensión trasera": "Horquilla telescopica con amortiguación de aceite",
+      "Freno trasero": "Disco de 240 mm ABS",
+      "Llanta trasera": "150/80/R15",
+      "ABS": "Doble canal",
+      "Longitud": "2110 mm",
+      "Ancho": "850 mm",
+      "Altura": "1100 mm",
+      "Distancia entre ejes": "1400 mm",
+      "Peso": "155 Kg en Seco",
+      "Capacidad del depósito": "13.5 Litros Relacion Compresion 11.8:1",
+      "Altura del asiento": "700 mm"
+    },
+    "sources": [
+      {
+        "url": "https://qjmotorcolombia.com/es/modelos/srv-300-311",
+        "label": "Ficha del modelo · QJMOTOR Colombia"
+      },
+      {
+        "url": "https://qjmotorcolombia.com/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Ficha técnica de SRV 300 (PDF)",
+        "url": "https://www.dropbox.com/scl/fi/at1mtd4e8dq7ah4ipd0ue/311.pdf?rlkey=cyddf79ekkfbqvgeq9ax4dpkv&raw=1",
+        "kind": "documento"
+      },
+      {
+        "label": "Plan de mantenimiento de SRV 300",
+        "url": "https://qjmotorcolombia.com/es/posventa/manuales#tabla-srv-300",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/repuestos",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  },
+  {
+    "id": "qjmotor-srv-300-a-2027-co",
+    "brand": "QJMOTOR",
+    "model": "SRV 300 A",
+    "year": 2027,
+    "category": "Cruiser",
+    "market": "Colombia",
+    "visualMode": "documentary",
+    "specs": {
+      "Cilindrada": "296 cm³",
+      "Potencia máxima": "30.3 HP @ 9,000 rpm",
+      "Par máximo": "26 Nm @ 5,000 rpm",
+      "Embrague": "Multidisco en baño de aceite",
+      "Transmisión": "Automático por correa",
+      "Arranque": "Eléctrico",
+      "Alimentación": "Inyección electrónica (EFI)",
+      "Refrigeración": "Líquida",
+      "Instrumentación": "LCD",
+      "Suspensión delantera": "Horquilla telescópica invertida",
+      "Freno delantero": "Disco de 280 mm ABS",
+      "Llanta delantera": "120/80/R16",
+      "Suspensión trasera": "Horquilla telescopica con amortiguación de aceite",
+      "Freno trasero": "Disco de 240 mm ABS",
+      "Llanta trasera": "150/80/R15",
+      "ABS": "Doble canal",
+      "Longitud": "2110 mm",
+      "Ancho": "850 mm",
+      "Altura": "1100 mm",
+      "Distancia entre ejes": "1400 mm",
+      "Peso": "155 Kg en Seco",
+      "Capacidad del depósito": "13.5 Litros Relacion Compresion 11.8:1",
+      "Altura del asiento": "700 MM"
+    },
+    "sources": [
+      {
+        "url": "https://qjmotorcolombia.com/es/modelos/srv-300-a-331",
+        "label": "Ficha del modelo · QJMOTOR Colombia"
+      },
+      {
+        "url": "https://qjmotorcolombia.com/es/precios",
+        "label": "Gama colombiana 2027 · Carrera Motos"
+      }
+    ],
+    "manuals": [
+      {
+        "label": "Ficha técnica de SRV 300 A (PDF)",
+        "url": "https://www.dropbox.com/scl/fi/9gin8v3v72grmo5srzp7r/331.pdf?rlkey=m71a38ss9grk6b1qinhoee2pb&raw=1",
+        "kind": "documento"
+      },
+      {
+        "label": "Plan de mantenimiento de SRV 300 A",
+        "url": "https://qjmotorcolombia.com/es/posventa/manuales#tabla-srv-300-a",
+        "kind": "manual"
+      }
+    ],
+    "parts": [
+      {
+        "label": "Consulta de repuestos originales · QJMOTOR Colombia",
+        "url": "https://qjmotorcolombia.com/es/posventa/repuestos",
+        "kind": "consulta"
+      }
+    ],
+    "issues": []
+  }
+]

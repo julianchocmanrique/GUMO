@@ -1,0 +1,50 @@
+MODELOS TRIDIMENSIONALES DEL GARAJE GUMO
+
+Yamaha R6 de 2005
+«Yamaha YZR R6», Scopia Visual Interfaces Systems, s.l. y Space Mushrooms.
+https://www.scopia.es/
+https://www.spacemushrooms.it/
+https://www.sweethome3d.com/freeModels.jsp
+Paquete fuente con licencia CC BY 3.0 y la denominación de archivo de Blender que identifica 2005.
+https://www.sweethome3d.com/wp-content/themes/sweet-home-3d/theme/assets/models/scopia/yamaha-yzr-r6.zip
+https://creativecommons.org/licenses/by/3.0/
+
+Conversión «Yamaha yzr r6» de 1-3D.com a partir de la creación de Scopia.
+https://sketchfab.com/1-3D.com
+https://sketchfab.com/3d-models/yamaha-yzr-r6-600b0a256041403e9a55cc24da80350b
+Archivo de distribución del Allen Institute for AI, colección Objaverse.
+https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-034/600b0a256041403e9a55cc24da80350b.glb
+El derivado de GUMO, yamaha-r6-2005.glb, se distribuye bajo CC BY-SA 4.0. GUMO dividió la geometría existente por zonas de pintura y añade la identificación de cada pieza. La web permite cambiar la pintura conservando los gráficos.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Ducati Panigale V4
+«Ducati Panigale V4» de ROY, publicado el 30 de agosto de 2022. El autor no indica el año de fabricación de la moto representada.
+https://sketchfab.com/roy.3dartist
+https://sketchfab.com/3d-models/ducati-panigale-v4-47f87e3d70f644289e34cbff91255d0c
+Archivo de distribución del Allen Institute for AI, colección Objaverse.
+https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-083/47f87e3d70f644289e34cbff91255d0c.glb
+El derivado de GUMO, ducati-panigale-v4.glb, se distribuye bajo CC BY 4.0. GUMO simplificó la geometría y separó las zonas de pintura.
+https://creativecommons.org/licenses/by/4.0/
+
+El cargador GLTFLoader y BufferGeometryUtils provienen de Three.js r160, bajo licencia MIT. Véase ../../vendor/three-LICENSE.txt.
+
+Iluminación del estudio de pintura
+«Studio Small 09», fotografía HDR de Sergej Majboroda para Poly Haven (CC0).
+GUMO adaptó la resolución y la exposición del entorno para el simulador.
+https://polyhaven.com/a/studio_small_09
+https://polyhaven.com/license
+El lector RGBELoader proviene de Three.js r160 y comparte su licencia MIT.
+
+Yamaha YZF-R6 de 2006 y 2007, familia 2C0
+Reconstrucción y materiales creados para GUMO. El detalle del reflector se
+adaptó de «Blue 2006 YZFR6.jpg», fotografía de Rritterson de dominio público.
+https://commons.wikimedia.org/wiki/File:Blue_2006_YZFR6.jpg
+
+Resto del catálogo 3D de GUMO
+Los modelos de pintura y las miniaturas del catálogo son reconstrucciones creadas para GUMO. Cada ficha identifica el año, el mercado y las fuentes de las características y fotografías de referencia. La geometría exterior y los acabados son orientativos. Las referencias de terceros incluyen la atribución junto a su visor.
+
+Kawasaki Ninja 500 ABS 2025 · Metallic Matte Whitish Silver / Metallic Moondust Gray
+Reconstrucción exterior de GUMO trazada a partir de los perfiles de Kawasaki. Se modelaron por separado la carrocería, el bastidor, las ruedas, las ópticas y el escape. La textura del reflector de 192 × 72 px se adaptó de la fotografía de tres cuartos de Kawasaki Australia.
+https://www.kawasaki.com.au/en-au/motorcycle/ninja/sport/ninja-500/2025-ninja-500
+https://content2.kawasaki.com/ContentStorage/KMA/Products/12214/ed3b7c69-b390-4802-9d44-4215b21ca7f7.jpg
+https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-ninja-500

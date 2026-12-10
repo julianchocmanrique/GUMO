@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101213" />
+    <meta
+      name="description"
+      content="GUMO, Gusto Motos. Explora fichas técnicas, generaciones, visores 3D, manuales y despieces de motocicletas por año y referencia."
+    />
+    <title>GUMO · Garaje de motocicletas</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="garage.css" />
+    <link rel="stylesheet" href="configurator.css" />
+    <link rel="stylesheet" href="comparison.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <header class="bar">
+      <div class="bar-inner">
+        <a class="logo" href="#/" aria-label="GUMO, inicio"
+          ><span class="speedmark" aria-hidden="true"
+            ><i></i><i></i><i></i></span
+          ><span>GUMO</span></a
+        >
+        <span class="logo-desc">GUSTO<br />MOTOS</span>
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#/catalogo" data-nav="catalogo"
+            ><span data-icon="grid"></span>Catálogo</a
+          >
+          <a href="#/comparar" data-nav="comparar"
+            ><span data-icon="compare"></span>Comparar</a
+          >
+          <a href="#/garaje" data-nav="garaje"
+            ><span data-icon="bookmark"></span>Mi garaje<span
+              id="saved-count"
+            ></span
+          ></a>
+        </nav>
+        <div class="bar-right">
+          <button
+            id="search-open"
+            class="nav-search"
+            aria-label="Buscar en GUMO"
+          >
+            <span data-icon="search"></span
+            ><span class="search-label">Buscar</span><kbd>⌘ K</kbd>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="loading">Cargando las motos…</div>
+    </main>
+    <footer>
+      <div class="footer-inner">
+        <a class="footer-brand" href="#/">GUMO <span>/ Gusto Motos</span></a>
+        <div>
+          <a href="#/catalogo">Catálogo</a><a href="#/comparar">Comparar</a
+          ><a href="#/garaje">Mi garaje</a
+          ><button id="credits">Fuentes y créditos</button>
+        </div>
+      </div>
+    </footer>
+    <dialog id="overlay"><div id="dialog-content"></div></dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="garage.js"></script>
+  </body>
+</html>
