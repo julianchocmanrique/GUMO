@@ -9,8 +9,12 @@ import {
 } from "./vendor/three.module.js";
 
 const STRIDE = 8;
-const REST_EDGE = 704;
-const DRAG_EDGE = 460;
+const DISPLAY_EDGE = 2048;
+const DISPLAY_PIXELS = 2_100_000;
+const REST_EDGE = 2304;
+const REST_PIXELS = 2_850_000;
+const REST_SUPERSAMPLE = 1.28;
+const DRAG_EDGE = 560;
 const keyLight = new Vector3(0.45, 0.83, 0.45).normalize();
 const fillLight = new Vector3(-0.81, 0.44, -0.38).normalize();
 
@@ -395,8 +399,8 @@ export function createSoftwareStudioRenderer() {
   if (!ctx) throw new Error("El navegador no permite dibujar en canvas.");
   let width = 1,
     height = 1,
-    pixelRatio = 1,
-    target;
+    pixelRatio = 1;
+  const buffers = [null, null];
   let batches = new WeakMap(),
     textures = new WeakMap(),
     gloss = new WeakMap();
@@ -411,23 +415,54 @@ export function createSoftwareStudioRenderer() {
   };
 
   function sizeTarget(interactive) {
-    const cap = interactive ? DRAG_EDGE : REST_EDGE;
-    const scale = Math.min(pixelRatio, cap / Math.max(width, height));
-    const w = Math.max(1, Math.round(width * scale)),
-      h = Math.max(1, Math.round(height * scale));
-    if (!target || target.width !== w || target.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-      const image = ctx.createImageData(w, h);
-      target = {
+    const edge = Math.max(width, height);
+    const area = width * height;
+    const displayScale = Math.min(
+      pixelRatio,
+      DISPLAY_EDGE / edge,
+      Math.sqrt(DISPLAY_PIXELS / area),
+    );
+    const outputScale = interactive ? Math.min(displayScale, 1) : displayScale;
+    const outputWidth = Math.max(1, Math.round(width * outputScale));
+    const outputHeight = Math.max(1, Math.round(height * outputScale));
+    if (canvas.width !== outputWidth || canvas.height !== outputHeight) {
+      canvas.width = outputWidth;
+      canvas.height = outputHeight;
+    }
+    const sampleScale = interactive
+      ? Math.min(outputScale, DRAG_EDGE / edge)
+      : Math.min(
+          displayScale * REST_SUPERSAMPLE,
+          REST_EDGE / edge,
+          Math.sqrt(REST_PIXELS / area),
+        );
+    const w = Math.max(1, Math.round(width * sampleScale));
+    const h = Math.max(1, Math.round(height * sampleScale));
+    const level = interactive ? 0 : 1;
+    let buffer = buffers[level];
+    if (!buffer || buffer.width !== w || buffer.height !== h) {
+      const surface = buffer?.surface ?? document.createElement("canvas");
+      surface.width = w;
+      surface.height = h;
+      const context = surface.getContext("2d");
+      if (!context)
+        throw Error("El navegador no permite preparar el lienzo 3D.");
+      const image = context.createImageData(w, h);
+      buffer = {
         width: w,
         height: h,
         image,
         pixels: image.data,
         depth: new Float32Array(w * h),
+        surface,
+        context,
       };
-    } else target.pixels.fill(0);
-    target.depth.fill(0);
+      buffers[level] = buffer;
+    } else {
+      buffer.pixels.fill(0);
+      buffer.depth.fill(0);
+    }
+    return buffer;
   }
 
   function getBatches(mesh) {
@@ -487,7 +522,7 @@ export function createSoftwareStudioRenderer() {
     lights.view.setFromMatrixColumn(camera.matrixWorld, 2).normalize();
     lights.keyHalf.copy(lights.view).add(keyLight).normalize();
     lights.fillHalf.copy(lights.view).add(fillLight).normalize();
-    sizeTarget(interactive);
+    const target = sizeTarget(interactive);
     const opaque = [],
       transparent = [],
       styles = new Map();
@@ -526,7 +561,12 @@ export function createSoftwareStudioRenderer() {
         draw(batch, style, target, interactive);
       }
     }
-    ctx.putImageData(target.image, 0, 0);
+    target.context.putImageData(target.image, 0, 0);
+    // Resample the larger idle buffer at screen resolution to smooth silhouettes
+    // and fine graphics. Motion uses smaller buffers so the CPU can keep up.
+    ctx.globalCompositeOperation = "copy";
+    ctx.imageSmoothingQuality = interactive ? "low" : "medium";
+    ctx.drawImage(target.surface, 0, 0, canvas.width, canvas.height);
   }
 
   return {
@@ -550,7 +590,10 @@ export function createSoftwareStudioRenderer() {
       batches = new WeakMap();
       textures = new WeakMap();
       gloss = new WeakMap();
-      target = null;
+      for (const surface of buffers) {
+        if (surface) surface.surface.width = surface.surface.height = 1;
+      }
+      buffers.fill(null);
       canvas.width = 1;
       canvas.height = 1;
     },

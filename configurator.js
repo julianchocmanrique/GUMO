@@ -490,7 +490,10 @@ function startStudio(
     resources.push(() => scene.environment?.dispose());
   }
   renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, softwareGpu ? 1 : 1.8),
+    Math.min(
+      window.devicePixelRatio || 1,
+      software ? 2 : softwareGpu ? 1 : 1.8,
+    ),
   );
   const bike = preparedBike || createPaintableBike(moto);
   if (!preparedBike) resources.push(() => bike.dispose());
@@ -707,6 +710,7 @@ function startStudio(
     });
   }
   let raf = 0;
+  let refineTimer = 0;
   let dragging = false;
   let dead = false;
   const stageCam = new THREE.Vector3();
@@ -721,33 +725,46 @@ function startStudio(
     if (software) renderer.render(scene, viewCamera, interactive);
     else renderer.render(scene, viewCamera);
   }
+  function drawFrame(interactive) {
+    if (dead) return;
+    if (markerActive) {
+      projectedPoint.copy(markerPoint).project(camera);
+      marker.hidden =
+        projectedPoint.z > 1 ||
+        projectedPoint.z < -1 ||
+        Math.abs(projectedPoint.x) > 0.95 ||
+        Math.abs(projectedPoint.y) > 0.92 ||
+        dragging;
+      marker.style.left = (projectedPoint.x * 0.5 + 0.5) * 100 + "%";
+      marker.style.top = (0.5 - projectedPoint.y * 0.5) * 100 + "%";
+    }
+    try {
+      renderStudio(camera, interactive);
+    } catch (error) {
+      dead = true;
+      renderFailed(error);
+    }
+  }
   function draw() {
     if (!raf)
       raf = requestAnimationFrame(() => {
         raf = 0;
-        if (dead) return;
-        if (markerActive) {
-          projectedPoint.copy(markerPoint).project(camera);
-          marker.hidden =
-            projectedPoint.z > 1 ||
-            projectedPoint.z < -1 ||
-            Math.abs(projectedPoint.x) > 0.95 ||
-            Math.abs(projectedPoint.y) > 0.92 ||
-            dragging;
-          marker.style.left = (projectedPoint.x * 0.5 + 0.5) * 100 + "%";
-          marker.style.top = (0.5 - projectedPoint.y * 0.5) * 100 + "%";
-        }
-        try {
-          renderStudio(camera, dragging);
-        } catch (error) {
-          dead = true;
-          renderFailed(error);
-        }
+        drawFrame(software || dragging);
       });
+    if (!software) return;
+    clearTimeout(refineTimer);
+    if (!dragging) {
+      refineTimer = setTimeout(() => {
+        // A throttled tab may still have a preview frame queued.
+        cancelAnimationFrame(raf);
+        raf = 0;
+        drawFrame(false);
+      }, 140);
+    }
   }
   resources.push(() => {
     cancelAnimationFrame(raf);
-    raf = 0;
+    clearTimeout(refineTimer);
   });
   let disposeLightUpgrade;
   if (software) on(window, "gumo:studio-texture-ready", draw);
@@ -766,6 +783,7 @@ function startStudio(
   });
   const dragStart = () => {
       dragging = true;
+      clearTimeout(refineTimer);
     },
     dragEnd = () => {
       dragging = false;
@@ -855,18 +873,26 @@ function startStudio(
   resources.push(() => orbit.removeEventListener("change", syncPreset));
   const resetView = () => switchView(0);
   let previousWidth = 0,
-    previousHeight = 0;
+    previousHeight = 0,
+    previousScale = 0;
   function resize() {
     const width = Math.round(stage.clientWidth),
       height = Math.round(stage.clientHeight);
+    const scale = software
+      ? Math.min(window.devicePixelRatio || 1, 2)
+      : renderer.getPixelRatio();
     if (
       !width ||
       !height ||
-      (width === previousWidth && height === previousHeight)
+      (width === previousWidth &&
+        height === previousHeight &&
+        scale === previousScale)
     )
       return;
     previousWidth = width;
     previousHeight = height;
+    previousScale = scale;
+    if (software) renderer.setPixelRatio(scale);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -889,6 +915,7 @@ function startStudio(
   }
   const observer = new ResizeObserver(resize);
   observer.observe(stage);
+  if (software) on(window, "resize", resize);
   resources.push(() => observer.disconnect());
 
   const hint = element("span", "gpaint-hint");
