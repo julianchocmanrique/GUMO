@@ -1,5 +1,9 @@
 import * as THREE from "./vendor/three.module.js";
-import { ninja500Us2025, paintPreviewKey } from "./paint-preview-key.js";
+import {
+  ninja500Us2025,
+  paintPreviewKey,
+  yamahaR62014,
+} from "./paint-preview-key.js";
 import { OrbitControls } from "./vendor/orbit.js";
 import { createPaintableBike } from "./motorcycle-model.js";
 
@@ -46,6 +50,8 @@ const paths = {
   cursor: '<path d="m4 3 5 17 3.1-7 7-3.2L4 3Z"/>',
   cube: '<path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10"/>',
   check: '<path d="m5 12 4.1 4.1L19 6.5"/>',
+  play: '<path d="m8 5 11 7-11 7Z"/>',
+  pause: '<path d="M8.5 5v14m7-14v14"/>',
   drop: '<path d="M12 2s-6.5 7.2-6.5 12.2a6.5 6.5 0 1 0 13 0C18.5 9.2 12 2 12 2Z"/>',
 };
 function mark(name) {
@@ -712,6 +718,10 @@ function startStudio(
   let raf = 0;
   let refineTimer = 0;
   let dragging = false;
+  let spinFrame = 0;
+  let spinning = false;
+  let lastSpinTime = 0;
+  let spinButton;
   let dead = false;
   const stageCam = new THREE.Vector3();
   const markerPoint = new THREE.Vector3();
@@ -726,7 +736,7 @@ function startStudio(
     else renderer.render(scene, viewCamera);
   }
   function drawFrame(interactive) {
-    if (dead) return;
+    if (dead || !stage.getClientRects().length) return;
     if (markerActive) {
       projectedPoint.copy(markerPoint).project(camera);
       marker.hidden =
@@ -749,11 +759,11 @@ function startStudio(
     if (!raf)
       raf = requestAnimationFrame(() => {
         raf = 0;
-        drawFrame(software || dragging);
+        drawFrame(software || dragging || spinning);
       });
     if (!software) return;
     clearTimeout(refineTimer);
-    if (!dragging) {
+    if (!dragging && !spinning) {
       refineTimer = setTimeout(() => {
         // A throttled tab may still have a preview frame queued.
         cancelAnimationFrame(raf);
@@ -764,6 +774,7 @@ function startStudio(
   }
   resources.push(() => {
     cancelAnimationFrame(raf);
+    cancelAnimationFrame(spinFrame);
     clearTimeout(refineTimer);
   });
   let disposeLightUpgrade;
@@ -781,8 +792,32 @@ function startStudio(
     dead = true;
     disposeLightUpgrade?.();
   });
+  function stopSpin() {
+    if (!spinning) return;
+    spinning = false;
+    orbit.autoRotate = false;
+    cancelAnimationFrame(spinFrame);
+    spinButton.innerHTML = mark("play") + "<span>Giro 360°</span>";
+    spinButton.title = "Reproducir giro 360°";
+    spinButton.setAttribute("aria-pressed", "false");
+    draw();
+  }
+  function spin(now) {
+    if (!spinning || dead) return;
+    if (document.hidden || !canvas.getClientRects().length) {
+      stopSpin();
+      return;
+    }
+    const seconds = lastSpinTime
+      ? Math.min((now - lastSpinTime) / 1000, 0.12)
+      : 0;
+    lastSpinTime = now;
+    if (seconds > 0) orbit.update(seconds);
+    spinFrame = requestAnimationFrame(spin);
+  }
   const dragStart = () => {
       dragging = true;
+      stopSpin();
       clearTimeout(refineTimer);
     },
     dragEnd = () => {
@@ -802,11 +837,14 @@ function startStudio(
     /YZF.?R6|^R6\b/i.test(moto.model || "") &&
     [2006, 2007].includes(Number(moto.year));
   const isNinja500 = moto.id === ninja500Us2025;
+  const isR62014 = moto.id === yamahaR62014;
   const threeQuarter = isNinja500
     ? new THREE.Vector3(0.88, 0.17, 1)
-    : isR6Studio
-      ? new THREE.Vector3(0.98, 0.285, 1)
-      : new THREE.Vector3(0.55, 0.235, 1);
+    : isR62014
+      ? new THREE.Vector3(0.72, 0.19, 1)
+      : isR6Studio
+        ? new THREE.Vector3(0.98, 0.285, 1)
+        : new THREE.Vector3(0.55, 0.235, 1);
   const presets = [
     ["Tres cuartos", "3/4", threeQuarter.normalize()],
     ["Vista de perfil", "Perfil", new THREE.Vector3(0, 0.095, 1).normalize()],
@@ -817,16 +855,16 @@ function startStudio(
       new THREE.Vector3(-0.925, 0.21, -0.37).normalize(),
     ],
   ];
-  if (isNinja500) {
+  if (isNinja500 || isR62014) {
     presets[1] = [
       "Perfil derecho · Escape",
       "Perfil der.",
-      new THREE.Vector3(0, 0.007, 1).normalize(),
+      new THREE.Vector3(0, 0.026, 1).normalize(),
     ];
     presets.splice(2, 0, [
       "Perfil izquierdo · Cadena",
       "Perfil izq.",
-      new THREE.Vector3(0, 0.007, -1).normalize(),
+      new THREE.Vector3(0, 0.026, -1).normalize(),
     ]);
   }
   const openingView = presets[0][2];
@@ -842,6 +880,7 @@ function startStudio(
       b.setAttribute("aria-pressed", String(idx === currentPreset));
   }
   function switchView(index) {
+    stopSpin();
     currentPreset = index;
     showActivePreset();
     const direction = presets[index][2];
@@ -958,6 +997,7 @@ function startStudio(
   cameraBar.setAttribute("aria-label", "Cámara del modelo");
   rail.append(cameraBar);
   function turn(dx, dy) {
+    stopSpin();
     const sph = new THREE.Spherical().setFromVector3(
       camera.position.clone().sub(orbit.target),
     );
@@ -973,6 +1013,7 @@ function startStudio(
     orbit.update();
   }
   function zoom(multiplier) {
+    stopSpin();
     const offset = camera.position.clone().sub(orbit.target);
     const dist = THREE.MathUtils.clamp(
       offset.length() * multiplier,
@@ -994,6 +1035,35 @@ function startStudio(
     const b = iconButton(label, icon, "gpaint-tool");
     cameraBar.append(b);
     on(b, "click", action);
+  }
+  if (bike.turntable) {
+    spinButton = iconButton(
+      "Giro automático 360°",
+      "play",
+      "gpaint-tool gpaint-spin",
+    );
+    spinButton.title = "Reproducir giro 360°";
+    spinButton.append(element("span", "", "Giro 360°"));
+    spinButton.setAttribute("aria-pressed", "false");
+    cameraBar.prepend(spinButton);
+    on(spinButton, "click", () => {
+      if (spinning) {
+        stopSpin();
+        return;
+      }
+      spinning = true;
+      orbit.autoRotate = true;
+      orbit.autoRotateSpeed = 4;
+      lastSpinTime = 0;
+      clearTimeout(refineTimer);
+      spinButton.innerHTML = mark("pause") + "<span>Pausar</span>";
+      spinButton.title = "Pausar giro 360°";
+      spinButton.setAttribute("aria-pressed", "true");
+      spinFrame = requestAnimationFrame(spin);
+    });
+    on(document, "visibilitychange", () => {
+      if (document.hidden) stopSpin();
+    });
   }
   on(canvas, "keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -1090,6 +1160,16 @@ function startStudio(
     source.target = "_blank";
     source.rel = "noopener noreferrer";
     description.append(" ", source);
+  }
+  if (bike.download) {
+    const download = element(
+      "a",
+      "gpaint-source-link",
+      "Descargar modelo 3D animado",
+    );
+    download.href = bike.download;
+    download.download = "";
+    description.append(" · ", download);
   }
   root.append(description);
   if (software)

@@ -1,3 +1,5 @@
+import { createR62014StudioBike } from "./r6-2014-model.js";
+import { yamahaR62014 } from "./paint-preview-key.js";
 import { createNinja500StudioBike } from "./ninja500-model.js";
 import { addRunningGear } from "./motorcycle-running-gear.js";
 import { createR6StudioBike } from "./r6-studio-model.js";
@@ -2697,6 +2699,7 @@ function scooterClothes(b, p, steer) {
   b.box("tail-light", [-1.577, h + 0.013, 0], [0.059, 0.053, tailW * 1.51]);
 }
 export function createPaintableBike(m = {}) {
+  if (m.id === yamahaR62014) return createR62014StudioBike();
   if (m.id === "kawasaki-ninja-500-abs-2025-estados-unidos") return createNinja500StudioBike();
   if (
     m.brand === "Yamaha" &&

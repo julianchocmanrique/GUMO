@@ -746,3 +746,22 @@
   color: #edf5ea;
   background: #20292a;
 }
+
+.gpaint-spin[aria-pressed="true"] {
+  color: var(--paint-accent);
+  background: #2b3821;
+}
+
+.gpaint-tool.gpaint-spin {
+  display: inline-flex;
+  gap: 4px;
+  width: auto;
+  padding: 0 6px;
+  font-size: 0.71rem;
+  white-space: nowrap;
+}
+@media (max-width: 375px) {
+  .gpaint-spin span {
+    display: none;
+  }
+}

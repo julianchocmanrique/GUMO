@@ -1,6 +1,6 @@
 import { comparisonHref, createComparison } from "./comparison.js";
 import { icon } from "./icons.js";
-import { paintPreviewKey } from "./paint-preview-key.js";
+import { paintPreviewKey, yamahaR62014 } from "./paint-preview-key.js";
 
 const main = document.querySelector("#main");
 const modal = document.querySelector("#overlay");
@@ -98,16 +98,18 @@ function buildR6(y) {
     const [a, b] = g.years.split("–").map(Number);
     return year >= a && year <= b;
   });
-  const image =
-    media.images.find((x) => x.year === year) ||
-    media.images
-      .filter(
-        (x) =>
-          generation &&
-          x.year >= Number(generation.years.slice(0, 4)) &&
-          x.year <= Number(generation.years.slice(-4)),
-      )
-      .sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year))[0];
+  const photographed2014 = r6id(year) === yamahaR62014 && photos[yamahaR62014];
+  const image = photographed2014
+    ? null
+    : media.images.find((x) => x.year === year) ||
+      media.images
+        .filter(
+          (x) =>
+            generation &&
+            x.year >= Number(generation.years.slice(0, 4)) &&
+            x.year <= Number(generation.years.slice(-4)),
+        )
+        .sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year))[0];
   const man = r6.manuals
     .filter((x) => x.year === year)
     .map((x) => ({
@@ -120,6 +122,11 @@ function buildR6(y) {
   ];
   if (y.specUrl)
     sources.unshift({ label: "Ficha Yamaha · " + year, url: y.specUrl });
+  if (year === 2014)
+    sources.push({
+      label: "Catálogo Yamaha · 2CX7 / 2CX8 y código de pintura 0564",
+      url: "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2018/08/R6_2014.pdf",
+    });
   if (edition?.source && !sources.some((s) => s.url === edition.source))
     sources.unshift({
       label: "Archivo del fabricante · " + year,
@@ -159,7 +166,9 @@ function buildR6(y) {
     summary:
       year === 2006
         ? "La tercera generación de la R6 estrenó acelerador electrónico YCC-T y un cuatro cilindros que entrega 127 CV a 14.500 rpm."
-        : null,
+        : year === 2014
+          ? "La ficha técnica corresponde a Europa. El visor representa la versión estadounidense 2CX7 en azul y blanco, con el carenado de la revisión de 2008."
+          : null,
     specs,
     parts,
     manuals: man,
@@ -1636,7 +1645,11 @@ function studioSwitches(m, mode, { reference, photo, turntable }) {
     options.push([
       "angles",
       "camera",
-      catalogViews[m.id].kind === "orbit" ? "Fotos 360°" : "Fotos de Kawasaki",
+      catalogViews[m.id].kind === "orbit"
+        ? "Fotos 360°"
+        : m.id === yamahaR62014
+          ? "Fotos de referencia"
+          : "Fotos de Kawasaki",
     ]);
   if (photo && !catalogViews[m.id])
     options.push([

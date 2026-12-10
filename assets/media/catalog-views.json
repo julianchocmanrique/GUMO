@@ -553,5 +553,32 @@
       "https://content2.kawasaki.com/ContentStorage/KMA/Products/12214/4d095c51-08d7-4428-bcee-882bb107636e.jpg",
       "https://content2.kawasaki.com/ContentStorage/KMA/Products/12214/8c25ffe7-3785-4fef-b5a2-a45877128d48.jpg"
     ]
+  },
+  "yamaha-r6-2014": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2014 · Team Yamaha Blue / White",
+    "credit": "National Powersports Distributors · anuncio archivado en Supreme Motos",
+    "source": "https://suprememotos.com/yamaha/199226-2014-yamaha-yzf-r6-600-one-owner-only-1683-miles-bone-stock.html",
+    "note": "Fotografías de la versión estadounidense azul y blanca usadas para modelar la carrocería.",
+    "frames": [
+      "https://suprememotos.com/uploads/postfotos/2014-yamaha-yzf-r6-600-one-owner-only-1683-miles-bone-stock-8.jpg",
+      "https://suprememotos.com/uploads/postfotos/2014-yamaha-yzf-r6-600-one-owner-only-1683-miles-bone-stock-1.jpg",
+      "https://suprememotos.com/uploads/postfotos/2014-yamaha-yzf-r6-600-one-owner-only-1683-miles-bone-stock-7.jpg",
+      "https://suprememotos.com/uploads/postfotos/2014-yamaha-yzf-r6-600-one-owner-only-1683-miles-bone-stock-5.jpg",
+      "https://suprememotos.com/uploads/postfotos/2014-yamaha-yzf-r6-600-one-owner-only-1683-miles-bone-stock-4.jpg",
+      "https://suprememotos.com/uploads/postfotos/2014-yamaha-yzf-r6-600-one-owner-only-1683-miles-bone-stock-2.jpg",
+      "https://suprememotos.com/uploads/postfotos/2014-yamaha-yzf-r6-600-one-owner-only-1683-miles-bone-stock-11.jpg",
+      "https://suprememotos.com/uploads/postfotos/2014-yamaha-yzf-r6-600-one-owner-only-1683-miles-bone-stock-10.jpg"
+    ],
+    "labels": [
+      "Perfil derecho · escape",
+      "Tres cuartos delantero derecho",
+      "Frente",
+      "Tres cuartos delantero izquierdo",
+      "Perfil izquierdo · cadena",
+      "Tres cuartos trasero izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
   }
 }
