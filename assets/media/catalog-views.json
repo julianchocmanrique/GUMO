@@ -580,5 +580,161 @@
       "Trasera",
       "Tres cuartos trasero derecho"
     ]
+  },
+  "yamaha-mt-07-2024-reino-unido": {
+    "kind": "gallery",
+    "title": "Yamaha MT-07 2024 · Midnight Cyan",
+    "source": "https://www.yamahamotorsports.com/models/24-mt-07/specs",
+    "credit": "Yamaha Motorsports · Giro de fábrica",
+    "note": "Giro de fábrica del mismo acabado Midnight Cyan. El material estadounidense se usa para cotejar la silueta de la edición británica.",
+    "frames": [
+      "assets/media/estudio/yamaha-mt-07-2024-reino-unido/01.webp",
+      "assets/media/estudio/yamaha-mt-07-2024-reino-unido/02.webp",
+      "assets/media/estudio/yamaha-mt-07-2024-reino-unido/03.webp",
+      "assets/media/estudio/yamaha-mt-07-2024-reino-unido/04.webp",
+      "assets/media/estudio/yamaha-mt-07-2024-reino-unido/05.webp",
+      "assets/media/estudio/yamaha-mt-07-2024-reino-unido/06.webp",
+      "assets/media/estudio/yamaha-mt-07-2024-reino-unido/07.webp",
+      "assets/media/estudio/yamaha-mt-07-2024-reino-unido/08.webp"
+    ],
+    "labels": [
+      "Tres cuartos derecho",
+      "Perfil derecho",
+      "Tres cuartos trasero derecho",
+      "Trasera",
+      "Tres cuartos trasero izquierdo",
+      "Perfil izquierdo",
+      "Tres cuartos izquierdo",
+      "Frente"
+    ]
+  },
+  "yamaha-mt-07-2025-reino-unido": {
+    "kind": "gallery",
+    "title": "Yamaha MT-07 2025 · Ice Storm",
+    "source": "https://www.yamaha-motor.eu/fr/fr/motorcycles/hyper-naked/pdp/mt-07-2025/",
+    "credit": "Yamaha Motor Europe · Estudio",
+    "note": "Serie de fábrica de la versión europea Ice Storm.",
+    "frames": [
+      "assets/media/estudio/yamaha-mt-07-2025-reino-unido/01.webp",
+      "assets/media/estudio/yamaha-mt-07-2025-reino-unido/02.webp",
+      "assets/media/estudio/yamaha-mt-07-2025-reino-unido/03.webp",
+      "assets/media/estudio/yamaha-mt-07-2025-reino-unido/04.webp"
+    ],
+    "labels": [
+      "Tres cuartos derecho",
+      "Perfil derecho",
+      "Trasera",
+      "Perfil izquierdo"
+    ]
+  },
+  "suzuki-v-strom-800-de-2026-co": {
+    "kind": "gallery",
+    "title": "Suzuki V-Strom 800 DE 2026 · Champion Yellow",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026v-strom800de/",
+    "credit": "Suzuki Global · Giro de fábrica",
+    "note": "Serie mundial en color Champion Yellow para cotejar el modelo estándar colombiano.",
+    "frames": [
+      "assets/media/estudio/suzuki-v-strom-800-de-2026-co/01.webp",
+      "assets/media/estudio/suzuki-v-strom-800-de-2026-co/02.webp",
+      "assets/media/estudio/suzuki-v-strom-800-de-2026-co/03.webp",
+      "assets/media/estudio/suzuki-v-strom-800-de-2026-co/04.webp",
+      "assets/media/estudio/suzuki-v-strom-800-de-2026-co/05.webp"
+    ],
+    "labels": [
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Perfil derecho"
+    ]
+  },
+  "honda-cbr500r-2025-estados-unidos": {
+    "kind": "gallery",
+    "title": "Honda CBR500R · Grand Prix Red",
+    "source": "https://hondanews.com/en-US/channels/honda-cbr500r?selectedTabId=honda-cbr500r-photos",
+    "credit": "American Honda · Galería de fábrica",
+    "note": "El perfil corresponde a la edición 2025. Los tres cuartos muestran la carrocería Grand Prix Red del año 2024.",
+    "frames": [
+      "assets/media/estudio/honda-cbr500r-2025-estados-unidos/01.webp",
+      "assets/media/estudio/honda-cbr500r-2025-estados-unidos/02.webp",
+      "assets/media/estudio/honda-cbr500r-2025-estados-unidos/03.webp"
+    ],
+    "labels": [
+      "Perfil derecho · 2025",
+      "Tres cuartos delantero · 2024",
+      "Tres cuartos trasero · 2024"
+    ]
+  },
+  "yamaha-nmax-connected-2026-colombia": {
+    "kind": "gallery",
+    "title": "Yamaha NMAX Connected · BUB1 roja",
+    "source": "https://www.incolmotos-yamaha.com.co/vehiculo/gpd155a/15956/",
+    "credit": "Incolmotos Yamaha · Colombia",
+    "note": "La foto principal muestra la BUB1 roja. Las fotos de detalle provienen de la galería de la misma carrocería en otro acabado.",
+    "frames": [
+      "assets/media/estudio/yamaha-nmax-connected-2026-colombia/01.webp",
+      "assets/media/estudio/yamaha-nmax-connected-2026-colombia/02.webp",
+      "assets/media/estudio/yamaha-nmax-connected-2026-colombia/03.webp"
+    ],
+    "labels": [
+      "Tres cuartos delantero · BUB1 roja",
+      "Ópticas delanteras",
+      "Tres cuartos trasero · Otro acabado"
+    ]
+  },
+  "honda-africa-twin-2025-estados-unidos": {
+    "kind": "gallery",
+    "title": "Honda Africa Twin · Matte Black Metallic",
+    "source": "https://hondanews.com/en-US/releases/release-a7f6e80eb97eda86d5973d38501408df-2025-honda-africa-twin-features-benefits",
+    "credit": "American Honda · Galería de la CRF1100L manual",
+    "note": "Vista de estudio y puesto de conducción de la versión manual estadounidense 2025.",
+    "frames": [
+      "assets/media/estudio/honda-africa-twin-2025-estados-unidos/01.webp",
+      "assets/media/estudio/honda-africa-twin-2025-estados-unidos/02.webp",
+      "assets/media/estudio/honda-africa-twin-2025-estados-unidos/03.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Puesto de conducción"
+    ]
+  },
+  "kawasaki-ninja-650-2025-estados-unidos": {
+    "kind": "gallery",
+    "title": "Kawasaki Ninja 650 · Candy Steel Furnace Orange",
+    "source": "https://www.kawasaki.ca/en-ca/motorcycle/ninja/sport/ninja-650/2025-ninja-650",
+    "credit": "Kawasaki · Galería del acabado naranja 2025",
+    "note": "Las fotografías publicadas por Kawasaki Canadá muestran el acabado naranja, negro y púrpura que Kawasaki también ofrece en Estados Unidos.",
+    "frames": [
+      "assets/media/estudio/kawasaki-ninja-650-2025-estados-unidos/01.webp",
+      "assets/media/estudio/kawasaki-ninja-650-2025-estados-unidos/02.webp",
+      "assets/media/estudio/kawasaki-ninja-650-2025-estados-unidos/03.webp"
+    ],
+    "labels": [
+      "Tres cuartos delantero",
+      "Perfil derecho",
+      "Perfil izquierdo"
+    ]
+  },
+  "kawasaki-z500-abs-2025-estados-unidos": {
+    "kind": "gallery",
+    "title": "Kawasaki Z500 2025 · Negro / gris grafeno",
+    "source": "https://www.kawasaki.co.uk/en/Motorcycles/Supernaked/Z500_2025.html/ER500ESFNN/ER500ESFNN",
+    "credit": "Kawasaki Reino Unido · Estudio",
+    "note": "Serie británica 2025 en el mismo acabado de la versión estadounidense. Catadióptricos y portaplaca pueden variar por mercado.",
+    "frames": [
+      "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/01.webp",
+      "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/02.webp",
+      "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/03.webp",
+      "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/04.webp",
+      "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/05.webp"
+    ],
+    "labels": [
+      "Tres cuartos derecho",
+      "Perfil derecho",
+      "Perfil izquierdo",
+      "Detalle del faro",
+      "Puesto de conducción"
+    ]
   }
 }

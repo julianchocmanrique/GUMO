@@ -201,6 +201,7 @@ export function makeKoveWheel(
   width,
   bead,
   adventure = false,
+  { frontDisc = 0.16, rearDisc = 0.12 } = {},
 ) {
   const group = new THREE.Group();
   group.name = front
@@ -385,13 +386,13 @@ export function makeKoveWheel(
     for (const z of [-0.06, 0.06]) {
       perforated(
         "rallyDisc",
-        0.16,
+        frontDisc,
         0.11,
         z,
         [
-          [0.142, 0.0038, 0],
-          [0.15, 0.0036, 0.45],
-          [0.132, 0.0038, 0.65],
+          [frontDisc - 0.018, 0.0038, 0],
+          [frontDisc - 0.01, 0.0036, 0.45],
+          [frontDisc - 0.028, 0.0038, 0.65],
         ],
         20,
       );
@@ -427,7 +428,7 @@ export function makeKoveWheel(
   } else {
     perforated(
       "rallyDisc",
-      0.12,
+      rearDisc,
       0.035,
       0.069,
       [

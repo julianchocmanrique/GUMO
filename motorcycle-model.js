@@ -2694,6 +2694,157 @@ function scooterClothes(b, p, steer) {
   }
   b.box("tail-light", [-1.577, h + 0.013, 0], [0.059, 0.053, tailW * 1.51]);
 }
+const dedicatedRoutes = new Map([
+  [
+    yamahaR62014,
+    [
+      "r6-13s-2cx7",
+      "createR62014StudioBike",
+      "r6-2014-model.js",
+      "team-yamaha-blue-white-us-2cx7",
+    ],
+  ],
+  [
+    ninja500Us2025,
+    [
+      "ninja-500-ex500-2025",
+      "createNinja500StudioBike",
+      "ninja500-model.js",
+      "metallic-matte-whitish-silver-us-2025",
+    ],
+  ],
+  [
+    "kawasaki-ninja-650-2025-estados-unidos",
+    [
+      "ninja-650-ex650p-2025-us",
+      "buildNinja6502025Model",
+      "ninja650-2025-model.js",
+      "candy-steel-furnace-orange-us",
+    ],
+  ],
+  [
+    "kawasaki-z500-abs-2025-estados-unidos",
+    [
+      "z500-er500e-2025-us",
+      "createZ5002025StudioBike",
+      "z500-2025-model.js",
+      "spark-black-matte-graphenesteel-gray-us",
+    ],
+  ],
+  [
+    "honda-xr150l-2025-estados-unidos",
+    [
+      "xr150l-us-2025",
+      "buildTrail150Model",
+      "trail-150-model.js",
+      "white-red-blue-us",
+    ],
+  ],
+  [
+    "yamaha-xtz-150-abs-2026-colombia",
+    [
+      "xtz150-abs-bbl3",
+      "buildTrail150Model",
+      "trail-150-model.js",
+      "blanco-grafito-colombia",
+    ],
+  ],
+  [
+    "yamaha-nmax-connected-2026-colombia",
+    [
+      "nmax155-connected-bub1",
+      "createNmax2026StudioBike",
+      "nmax-2026-model.js",
+      "vrc1-rojo-colombia",
+    ],
+  ],
+  [
+    "honda-cbr500r-2025-estados-unidos",
+    [
+      "honda-cbr500ra-2025-us",
+      "buildCbr500R2025Model",
+      "cbr500r-2025-model.js",
+      "grand-prix-red-us",
+    ],
+  ],
+  [
+    "honda-africa-twin-2025-estados-unidos",
+    [
+      "crf1100l-manual-2025-us",
+      "buildAfricaTwin2025Model",
+      "africa-twin-2025-model.js",
+      "matte-black-metallic-us",
+    ],
+  ],
+  [
+    "honda-cb650r-e-clutch-2025-estados-unidos",
+    [
+      "cb650r-e-clutch-2025-us",
+      "createCb650r2025StudioBike",
+      "cb650r-2025-model.js",
+      "pearl-smoky-gray-us",
+    ],
+  ],
+  [
+    "yamaha-mt-07-2024-reino-unido",
+    [
+      "mt-07-2024-tft",
+      "buildMT07Model",
+      "mt07-24-25-model.js",
+      "midnight-cyan",
+    ],
+  ],
+  [
+    "yamaha-mt-07-2025-reino-unido",
+    ["mt-07-2025-manual", "buildMT07Model", "mt07-24-25-model.js", "ice-storm"],
+  ],
+  [
+    "suzuki-v-strom-800-de-2026-co",
+    [
+      "v-strom-800de-2026-standard-co",
+      "buildVStrom800DEModel",
+      "v-strom-800de-model.js",
+      "champion-yellow-co",
+    ],
+  ],
+  [
+    "suzuki-v-strom-800-de-travel-2026-co",
+    [
+      "v-strom-800de-2026-travel-co",
+      "buildVStrom800DEModel",
+      "v-strom-800de-model.js",
+      "champion-yellow-co-travel",
+    ],
+  ],
+  [
+    "kove-450-rally-2027-co",
+    [
+      "kove-450-rally-regular-e5",
+      "buildKove450RallyModel",
+      "kove-450-rally-model.js",
+      "regular-edition-rojo-colombia",
+    ],
+  ],
+  [
+    "kove-800x-2027-co",
+    [
+      "kove-800x-pro-e5",
+      "buildKove800XModel",
+      "kove-800x-model.js",
+      "pro-gris-colombia",
+    ],
+  ],
+  [
+    "kove-625-x-2027-co",
+    [
+      "kove-625x-pro-581",
+      "buildKove625XModel",
+      "kove-625-x-model.js",
+      "pro-negra-oro-colombia",
+    ],
+  ],
+]);
+
 export async function getPaintableBikeRoute(m) {
   const family = motorcycleFamily(m);
   const route = (
@@ -2703,41 +2854,8 @@ export async function getPaintableBikeRoute(m) {
     livery = m.id,
     profile = null,
   ) => ({ family, geometryId, builder, sourceModule, livery, profile });
-  if (m.id === yamahaR62014)
-    return route(
-      "r6-13s-2cx7",
-      "createR62014StudioBike",
-      "r6-2014-model.js",
-      "team-yamaha-blue-white-us-2cx7",
-    );
-  if (m.id === ninja500Us2025)
-    return route(
-      "ninja-500-ex500-2025",
-      "createNinja500StudioBike",
-      "ninja500-model.js",
-      "metallic-matte-whitish-silver-us-2025",
-    );
-  if (m.id === "kove-450-rally-2027-co")
-    return route(
-      "kove-450-rally-regular-e5",
-      "buildKove450RallyModel",
-      "kove-450-rally-model.js",
-      "regular-edition-rojo-colombia",
-    );
-  if (m.id === "kove-800x-2027-co")
-    return route(
-      "kove-800x-pro-e5",
-      "buildKove800XModel",
-      "kove-800x-model.js",
-      "pro-gris-colombia",
-    );
-  if (m.id === "kove-625-x-2027-co")
-    return route(
-      "kove-625x-pro-581",
-      "buildKove625XModel",
-      "kove-625-x-model.js",
-      "pro-negra-oro-colombia",
-    );
+  const dedicated = dedicatedRoutes.get(m.id);
+  if (dedicated) return route(...dedicated);
   if (m.brand === "KOVE") {
     const { getKoveStreetProfile } = await import("./bikes-kove-street.js");
     const kove = getKoveStreetProfile(m);

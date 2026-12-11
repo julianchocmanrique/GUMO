@@ -6,8 +6,8 @@ export function createNinja500StudioBike() {
   const b = studioBuilder();
   const silver = {
     metalness: 0.46,
-    roughness: 0.35,
-    clearcoat: 0.42,
+    roughness: 0.42,
+    clearcoat: 0.30,
     clearcoatRoughness: 0.26,
   };
   const pieces = [

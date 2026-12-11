@@ -1,3 +1,5 @@
+import { completeR62006Cowl } from "./r6-2006-cowl.js";
+
 // Original livery geometry for the 2C0 exterior. Coordinates of the speed blocks
 // are registered to the 2006 white/red right elevation. The passenger-seat cover
 // follows the pearl solo-seat configuration rather than the factory red pad.
@@ -524,4 +526,5 @@ export function applyR62006Livery(b) {
       });
     }
   }
+  completeR62006Cowl(b);
 }

@@ -244,7 +244,7 @@ function radialPoses(count, radius, z, offset = 0) {
   });
 }
 
-function castWheel(group, front, bead, width, paint, spokes) {
+function castWheel(group, front, bead, width, paint, spokes, spokeWidth) {
   const id = front ? "front-rim" : "rear-rim";
   const half = width * (front ? 0.385 : 0.39);
   const profile = [
@@ -291,7 +291,8 @@ function castWheel(group, front, bead, width, paint, spokes) {
       const faces = 8;
       for (let k = 0; k < faces; k++) {
         const phi = (k / faces) * TAU;
-        const along = Math.cos(phi) * halfWidth * (spokes === 3 ? 1.6 : 1);
+        const along =
+          Math.cos(phi) * halfWidth * spokeWidth * (spokes === 3 ? 1.6 : 1);
         const z = Math.sin(phi) * (depth + (front ? 0.004 : 0.006));
         points.push(r * x - along * y, r * y + along * x, z);
         if (!j) continue;
@@ -425,8 +426,7 @@ function brushedTrack(radius) {
   });
 }
 
-function brake(group, front, sign, face, mat, frontRotor = 0.155) {
-  const radius = front ? frontRotor : 0.11;
+function brake(group, front, sign, face, mat, radius) {
   const inner = radius * (front ? 0.745 : 0.58);
   const z = sign * face,
     track = annulus(radius, inner);
@@ -636,7 +636,9 @@ export function makeR6Wheel({
   width,
   paint,
   spokes = 5,
+  spokeWidth = 1,
   frontRotor = 0.155,
+  rearRotor = 0.11,
 }) {
   const group = new THREE.Group();
   group.name = front ? "Rueda delantera YZF-R6" : "Rueda trasera YZF-R6";
@@ -671,10 +673,10 @@ export function makeR6Wheel({
     tyreRubber(front),
     "Neumático radial con surcos y flancos",
   );
-  castWheel(group, front, bead, width, paint, spokes);
+  castWheel(group, front, bead, width, paint, spokes, spokeWidth);
 
   const mat = {
-    track: brushedTrack(front ? frontRotor : 0.11),
+    track: brushedTrack(front ? frontRotor : rearRotor),
     carrier: metal(0x30343a, 0.39, 0.66),
     rearCarrier: metal(0x92999d, 0.45),
     bobbin: metal(0xa8a086, 0.36, 0.7),
@@ -688,7 +690,7 @@ export function makeR6Wheel({
     brake(group, true, 1, 0.067, mat, frontRotor);
     brake(group, true, -1, 0.067, mat, frontRotor);
   } else {
-    brake(group, false, 1, width * 0.48, mat);
+    brake(group, false, 1, width * 0.48, mat, rearRotor);
     sprocket(group, width, mat);
   }
   return group;

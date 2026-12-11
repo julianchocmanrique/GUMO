@@ -220,6 +220,7 @@ function addMaterials(b) {
     ["n5-clear", 0xa7bac7, 0.13, 0.09],
     ["n5-bezel", 0x15181c, 0.36, 0.26],
     ["n5-reflector", 0xc2ccd2, 0.86, 0.13],
+    ["n5-fluted-lens", 0xc3ccce, 0.25, 0.28],
     ["n5-lamp", 0xe3eff2, 0.15, 0.16],
     ["n5-clock", 0x667773, 0.19, 0.31],
     ["n5-orange", 0xd67724, 0.21, 0.29],
@@ -292,10 +293,18 @@ function seatsTankAndTail(t) {
     function tankPoint(u, v, lift = 0) {
       const [x, high, width] = tankHigh(u);
       const [heightFraction, widthFraction] = crossSection(v);
+      // The tank stamping has a diagonal shoulder that turns downward where
+      // the rider's knee meets the tank. Preserve its crest and the flatter
+      // band below it, as in Kawasaki's front-quarter photograph.
+      const active = Math.sin(Math.PI * clamp((x - 423) / 172, 0, 1));
+      const crease = .17 + .29 * clamp((x - 498) / 63, 0, 1);
+      const distance = heightFraction - crease;
+      const shoulder = active * (5.6 * Math.max(0, 1 - Math.abs(distance) / .20)
+        - 3.6 * Math.exp(-((distance - .15) ** 2) / .011));
       return [
         x,
         lerp(high, tankLow(u)[1], heightFraction),
-        side * (width * widthFraction + lift),
+        side * ((width + shoulder) * widthFraction + lift),
       ];
     }
     t.grid("tank", tankPoint, 62, 40, "tank", side > 0);
@@ -368,13 +377,13 @@ function seatsTankAndTail(t) {
   t.shell(
     "seat",
     [
-      [291, 197, 203, 2],
-      [304, 214, 226, 16],
-      [319, 226, 240, 26],
-      [339, 234, 251, 38],
-      [362, 239.8, 264, 44],
-      [388, 241.4, 271, 46],
-      [406, 241.1, 271, 44],
+      [291, 197, 203, 8],
+      [304, 214, 227, 30],
+      [319, 226, 244, 41],
+      [339, 234, 254, 46],
+      [362, 239.8, 267, 49],
+      [388, 241.4, 271, 49],
+      [406, 241.1, 271, 46],
       [418, 237, 271, 41],
       [430, 246, 269, 34],
       [443, 259, 265, 8],
@@ -952,6 +961,9 @@ function bodyPanels(b, t) {
       shifted(chinWidth, 0.63),
       { depth: 0.7, owner: "nose" },
     );
+    // The indicator occupies the crease between the cheek return and its
+    // side panel. Its widest edge needs to stand proud of both surfaces.
+    const lensWidth = (x,y) => Math.max(chinWidth(x,y), 73.5 - .11*(y-294));
     t.panel(
       "n5-bezel",
       s,
@@ -963,11 +975,11 @@ function bodyPanels(b, t) {
         [688, 305],
         [680, 312],
       ],
-      shifted(chinWidth, 1.65),
+      shifted(lensWidth, 1.65),
       { depth: 1, owner: "nose" },
     );
     t.panel(
-      "n5-reflector",
+      "n5-fluted-lens",
       s,
       [
         [662, 321],
@@ -977,7 +989,7 @@ function bodyPanels(b, t) {
         [686, 303],
         [678, 308],
       ],
-      shifted(chinWidth, 2.3),
+      shifted(lensWidth, 2.3),
       { depth: 0.4, owner: "nose" },
     );
     for (let j = 0; j < 4; j++) {
@@ -989,14 +1001,14 @@ function bodyPanels(b, t) {
           [x, y],
           [x + 1, y - 5],
           [x + 3, y - 8],
-        ].map((p) => sPt(p, chinWidth, s, 2.9)),
+        ].map((p) => sPt(p, lensWidth, s, 2.9)),
         0.55,
         "nose",
       );
     }
     t.orb(
       "n5-orange",
-      sPt([678, 304], chinWidth, s, 3),
+      sPt([678, 304], lensWidth, s, 3),
       [3.3, 2.2, 1.1],
       [0, 0, 0.25],
       "nose",
@@ -1451,10 +1463,10 @@ function mirrorsAndControls(t) {
     );
     const sections = [
       [89, 736, 146, 1.8, 1.5],
-      [95, 737, 142, 5.2, 4],
-      [107, 735, 134.5, 9.8, 8.5],
+      [95, 737, 142, 6.1, 5.3],
+      [107, 735, 134.5, 11.3, 9.6],
       [126, 730, 126.2, 13.4, 11.6],
-      [138, 726, 120.5, 11.9, 9.8],
+      [138, 726, 120.5, 12.5, 10.4],
       [145, 723, 114.5, 4.9, 5.2],
       [147, 722.5, 110.5, 0.7, 1],
     ];
@@ -1467,8 +1479,8 @@ function mirrorsAndControls(t) {
         sa = Math.sin(a);
       return mirrorStation(
         [
-          x + rx * Math.sign(ca) * Math.abs(ca) ** 0.7,
-          y + ry * Math.sign(sa) * Math.abs(sa) ** 0.71,
+          x + rx * Math.sign(ca) * Math.abs(ca) ** 0.45,
+          y + ry * Math.sign(sa) * Math.abs(sa) ** 0.45,
           z,
         ],
         s,
@@ -1596,6 +1608,9 @@ function rearHanger(t) {
     "tail",
   );
   for (const s of [-1, 1]) {
+    // Side reflector and backing sit on the pressed plate bracket.
+    t.panel("n5-black",s,[[135,243],[146,242],[160,250],[170,259],[169,268],[161,273],[140,275],[134,269]],()=>21.5,{depth:3,owner:"tail"});
+    t.rod("n5-rubber",sidePt([147,268,21.4],s),sidePt([147,268,24.1],s),10.4,10,28,"tail");
     t.tube(
       "n5-under",
       [
@@ -1649,7 +1664,7 @@ function rearHanger(t) {
     );
     t.orb(
       "n5-red",
-      sidePt([147, 268, 21], s),
+      sidePt([147, 268, 24.5], s),
       [10, 9.3, 1.1],
       [0, 0, 0.14],
       "tail",

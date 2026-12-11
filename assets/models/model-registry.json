@@ -82,66 +82,66 @@
       ]
     },
     {
-      "geometryId": "international-africa",
+      "geometryId": "crf1100l-manual-2025-us",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "africa-twin-2025-model.js",
+        "export": "buildAfricaTwin2025Model"
       },
       "family": "adventure",
       "editions": [
         {
           "id": "honda-africa-twin-2025-estados-unidos",
-          "livery": "honda-africa-twin-2025-estados-unidos"
+          "livery": "matte-black-metallic-us"
         }
       ]
     },
     {
-      "geometryId": "international-cb650",
+      "geometryId": "cb650r-e-clutch-2025-us",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "cb650r-2025-model.js",
+        "export": "createCb650r2025StudioBike"
       },
       "family": "retro",
       "editions": [
         {
           "id": "honda-cb650r-e-clutch-2025-estados-unidos",
-          "livery": "honda-cb650r-e-clutch-2025-estados-unidos"
+          "livery": "pearl-smoky-gray-us"
         }
       ]
     },
     {
-      "geometryId": "international-cbr500",
+      "geometryId": "honda-cbr500ra-2025-us",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "cbr500r-2025-model.js",
+        "export": "buildCbr500R2025Model"
       },
       "family": "sport",
       "editions": [
         {
           "id": "honda-cbr500r-2025-estados-unidos",
-          "livery": "honda-cbr500r-2025-estados-unidos"
+          "livery": "grand-prix-red-us"
         }
       ]
     },
     {
-      "geometryId": "international-xr",
+      "geometryId": "xr150l-us-2025",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "trail-150-model.js",
+        "export": "buildTrail150Model"
       },
       "family": "dirt",
       "editions": [
         {
           "id": "honda-xr150l-2025-estados-unidos",
-          "livery": "honda-xr150l-2025-estados-unidos"
+          "livery": "white-red-blue-us"
         }
       ]
     },
@@ -178,34 +178,34 @@
       ]
     },
     {
-      "geometryId": "international-ninja650",
+      "geometryId": "ninja-650-ex650p-2025-us",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "ninja650-2025-model.js",
+        "export": "buildNinja6502025Model"
       },
       "family": "sport",
       "editions": [
         {
           "id": "kawasaki-ninja-650-2025-estados-unidos",
-          "livery": "kawasaki-ninja-650-2025-estados-unidos"
+          "livery": "candy-steel-furnace-orange-us"
         }
       ]
     },
     {
-      "geometryId": "international-z500",
+      "geometryId": "z500-er500e-2025-us",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "z500-2025-model.js",
+        "export": "createZ5002025StudioBike"
       },
       "family": "naked",
       "editions": [
         {
           "id": "kawasaki-z500-abs-2025-estados-unidos",
-          "livery": "kawasaki-z500-abs-2025-estados-unidos"
+          "livery": "spark-black-matte-graphenesteel-gray-us"
         }
       ]
     },
@@ -946,34 +946,34 @@
       ]
     },
     {
-      "geometryId": "suzuki-v-strom-800-de",
+      "geometryId": "v-strom-800de-2026-standard-co",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-suzuki.js",
-        "export": "buildSuzukiBody"
+        "module": "v-strom-800de-model.js",
+        "export": "buildVStrom800DEModel"
       },
       "family": "adventure",
       "editions": [
         {
           "id": "suzuki-v-strom-800-de-2026-co",
-          "livery": "suzuki-v-strom-800-de-2026-co"
+          "livery": "champion-yellow-co"
         }
       ]
     },
     {
-      "geometryId": "suzuki-v-strom-800-de-travel",
+      "geometryId": "v-strom-800de-2026-travel-co",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-suzuki.js",
-        "export": "buildSuzukiBody"
+        "module": "v-strom-800de-model.js",
+        "export": "buildVStrom800DEModel"
       },
       "family": "adventure",
       "editions": [
         {
           "id": "suzuki-v-strom-800-de-travel-2026-co",
-          "livery": "suzuki-v-strom-800-de-travel-2026-co"
+          "livery": "champion-yellow-co-travel"
         }
       ]
     },
@@ -994,50 +994,50 @@
       ]
     },
     {
-      "geometryId": "international-mt24",
+      "geometryId": "mt-07-2024-tft",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "mt07-24-25-model.js",
+        "export": "buildMT07Model"
       },
       "family": "naked",
       "editions": [
         {
           "id": "yamaha-mt-07-2024-reino-unido",
-          "livery": "yamaha-mt-07-2024-reino-unido"
+          "livery": "midnight-cyan"
         }
       ]
     },
     {
-      "geometryId": "international-mt25",
+      "geometryId": "mt-07-2025-manual",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "mt07-24-25-model.js",
+        "export": "buildMT07Model"
       },
       "family": "naked",
       "editions": [
         {
           "id": "yamaha-mt-07-2025-reino-unido",
-          "livery": "yamaha-mt-07-2025-reino-unido"
+          "livery": "ice-storm"
         }
       ]
     },
     {
-      "geometryId": "international-nmax",
+      "geometryId": "nmax155-connected-bub1",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "nmax-2026-model.js",
+        "export": "createNmax2026StudioBike"
       },
       "family": "maxi",
       "editions": [
         {
           "id": "yamaha-nmax-connected-2026-colombia",
-          "livery": "yamaha-nmax-connected-2026-colombia"
+          "livery": "vrc1-rojo-colombia"
         }
       ]
     },
@@ -1266,18 +1266,18 @@
       ]
     },
     {
-      "geometryId": "international-xtz",
+      "geometryId": "xtz150-abs-bbl3",
       "builder": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "trail-150-model.js",
+        "export": "buildTrail150Model"
       },
       "family": "dirt",
       "editions": [
         {
           "id": "yamaha-xtz-150-abs-2026-colombia",
-          "livery": "yamaha-xtz-150-abs-2026-colombia"
+          "livery": "blanco-grafito-colombia"
         }
       ]
     }
@@ -1497,7 +1497,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -1728,7 +1728,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -2041,7 +2041,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -2344,7 +2344,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -2367,17 +2367,17 @@
         "primary": "estudio de pintura 3D",
         "external3D": "https://sketchfab.com/models/0dea18ebbc46415cbd6f2275576a6678/embed",
         "photographicSpin": null,
-        "photos": "https://hondanews.com/en-US/powersports/releases/release-a7f6e80eb97eda86d5973d38501408df/photos/1",
+        "photos": "https://hondanews.com/en-US/releases/release-a7f6e80eb97eda86d5973d38501408df-2025-honda-africa-twin-features-benefits",
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "international-africa",
-      "livery": "honda-africa-twin-2025-estados-unidos",
+      "geometryId": "crf1100l-manual-2025-us",
+      "livery": "matte-black-metallic-us",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "africa-twin-2025-model.js",
+        "export": "buildAfricaTwin2025Model"
       },
       "dimensions": {
         "declared": {
@@ -2401,11 +2401,7 @@
           },
           "version": "CRF1100L"
         },
-        "builderCalibration": {
-          "wheelbaseMm": 1575,
-          "seatHeightMm": 870,
-          "source": "bikes-international.js"
-        },
+        "builderCalibration": null,
         "scope": "Medidas declaradas en la ficha; las fuentes se conservan en el mismo orden que en GUMO."
       },
       "references": [
@@ -2428,10 +2424,28 @@
         },
         {
           "type": "foto-ficha",
-          "url": "https://wieck-honda-production.s3.amazonaws.com/photos/a7ac3b0982d908cb3ac39d9e0c49d9ef8412ec0f/preview-928x522.jpg",
-          "source": "https://hondanews.com/en-US/powersports/releases/release-a7f6e80eb97eda86d5973d38501408df/photos/1",
-          "credit": "American Honda Motor Co. · Uso editorial",
-          "file": "assets/media/catalog/honda-africa-twin-2025-estados-unidos.webp"
+          "file": "assets/media/estudio/honda-africa-twin-2025-estados-unidos/01.webp",
+          "source": "https://hondanews.com/en-US/releases/release-a7f6e80eb97eda86d5973d38501408df-2025-honda-africa-twin-features-benefits",
+          "credit": "American Honda · Galería de la CRF1100L manual",
+          "url": "https://wieck-honda-production.s3.amazonaws.com/photos/fd03be8c3451c15cfae60227444276ad62dff58e/preview-928x522.jpg"
+        },
+        {
+          "type": "serie-fotográfica",
+          "kind": "gallery",
+          "title": "Honda Africa Twin · Matte Black Metallic",
+          "source": "https://hondanews.com/en-US/releases/release-a7f6e80eb97eda86d5973d38501408df-2025-honda-africa-twin-features-benefits",
+          "credit": "American Honda · Galería de la CRF1100L manual",
+          "note": "Vista de estudio y puesto de conducción de la versión manual estadounidense 2025.",
+          "frames": [
+            "assets/media/estudio/honda-africa-twin-2025-estados-unidos/01.webp",
+            "assets/media/estudio/honda-africa-twin-2025-estados-unidos/02.webp",
+            "assets/media/estudio/honda-africa-twin-2025-estados-unidos/03.webp"
+          ],
+          "labels": [
+            "Perfil derecho",
+            "Tres cuartos derecho",
+            "Puesto de conducción"
+          ]
         },
         {
           "type": "giro-fotográfico",
@@ -2459,77 +2473,77 @@
         "integration": "constructor integrado",
         "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
       },
-      "signature": "d002c199810622a64cfd7760120df760d1bb0885d100780bc176da64c56e09ec",
-      "description": "Reconstrucción 3D de la Africa Twin 2025 de EE. UU. en negro mate con torre de navegación, óptica doble, depósito alto y rueda delantera de 21 pulgadas.",
+      "signature": "8f71b4d3ccc080fd12bc9ba5746b08da12963ae500073a93f76355df70e20a1f",
+      "description": "Honda Africa Twin CRF1100L 2025, manual en Matte Black Metallic. Reconstrucción basada en la vista lateral, tres cuartos y el puesto de conducción de American Honda. Ejes a 1.574,8 mm, ruedas de radios 21/18, doble disco delantero de 310 mm y cúpula alta de la estándar.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#3b4043",
-          "objects": 1
-        },
-        {
-          "id": "left-panel",
-          "label": "Pasta lateral izquierda",
-          "material": "MeshPhysicalMaterial",
-          "color": "#3b4043",
-          "objects": 2
-        },
-        {
-          "id": "right-panel",
-          "label": "Pasta lateral derecha",
-          "material": "MeshPhysicalMaterial",
-          "color": "#3b4043",
+          "color": "#333537",
           "objects": 2
         },
         {
           "id": "nose",
           "label": "Frontal",
           "material": "MeshPhysicalMaterial",
-          "color": "#3b4043",
-          "objects": 5
+          "color": "#2a2d30",
+          "objects": 7
+        },
+        {
+          "id": "left-panel",
+          "label": "Carenado izquierdo",
+          "material": "MeshPhysicalMaterial",
+          "color": "#4b4e50",
+          "objects": 4
+        },
+        {
+          "id": "right-panel",
+          "label": "Carenado derecho",
+          "material": "MeshPhysicalMaterial",
+          "color": "#4b4e50",
+          "objects": 4
         },
         {
           "id": "tail",
           "label": "Colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#3b4043",
-          "objects": 1
+          "color": "#323437",
+          "objects": 2
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#3b4043",
+          "color": "#373a3d",
           "objects": 1
         },
         {
           "id": "front-rim",
           "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#393d40",
+          "color": "#353639",
           "objects": 1
         },
         {
           "id": "rear-rim",
           "label": "Rin trasero",
           "material": "MeshPhysicalMaterial",
-          "color": "#393d40",
+          "color": "#353639",
           "objects": 1
         },
         {
           "id": "seat",
           "label": "Tapizado del asiento",
           "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
+          "color": "#27292b",
           "objects": 1
         },
         {
           "id": "muffler",
-          "label": "Cubierta del silenciador",
+          "label": "Protector del silenciador",
           "material": "MeshPhysicalMaterial",
-          "color": "#555e63",
+          "color": "#a1a5a7",
           "objects": 1
         }
       ],
@@ -2540,30 +2554,34 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 97858,
-        "meshes": 46,
-        "instancedMeshes": 0,
+        "triangles": 78664,
+        "meshes": 66,
+        "instancedMeshes": 6,
         "sceneExtentXYZ": [
-          4.5126,
-          2.6593,
-          1.858
+          2.3329,
+          1.4727,
+          1.0274
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 3.15,
-          "observedMm": 1575,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.5748,
+          "observedMm": 1574.8,
           "manufacturerMm": 1574.8,
-          "deltaMm": 0.2
+          "deltaMm": 0
         },
         "issues": []
       },
       "optionalMeshes": [],
       "downloadableExport": null,
-      "documentedViewLabels": [],
+      "documentedViewLabels": [
+        "perfil derecho",
+        "tres cuartos",
+        "puesto de conducción"
+      ],
       "pending": [
-        "La portada cenital ayuda con la anchura del depósito. Hace falta un perfil lateral de la CRF1100L estándar para el frontal y los bajos.",
-        "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
+        "El cotejo corresponde a la CRF1100L manual estadounidense. Conviene refinar la anchura de la torre, la defensa y el relieve de las tapas del motor.",
+        "Identificar y anotar referencias de la versión para: perfil izquierdo, frente, trasera.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
       "evidence": {
@@ -2577,11 +2595,11 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "La portada cenital ayuda con la anchura del depósito. Hace falta un perfil lateral de la CRF1100L estándar para el frontal y los bajos."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "La superficie negra del depósito, la torre frontal y el escape alto sustituyen al volumen separado del prototipo anterior. El panel rojo sigue la forma del bastidor posterior."
       }
     },
     {
@@ -2604,13 +2622,13 @@
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "international-cb650",
-      "livery": "honda-cb650r-e-clutch-2025-estados-unidos",
+      "geometryId": "cb650r-e-clutch-2025-us",
+      "livery": "pearl-smoky-gray-us",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "cb650r-2025-model.js",
+        "export": "createCb650r2025StudioBike"
       },
       "dimensions": {
         "declared": {
@@ -2634,11 +2652,7 @@
           },
           "version": "CB650RA"
         },
-        "builderCalibration": {
-          "wheelbaseMm": 1448,
-          "seatHeightMm": 810,
-          "source": "bikes-international.js"
-        },
+        "builderCalibration": null,
         "scope": "Medidas declaradas en la ficha; las fuentes se conservan en el mismo orden que en GUMO."
       },
       "references": [
@@ -2679,79 +2693,79 @@
       "state": {
         "construction": "reconstrucción por referencia",
         "integration": "constructor integrado",
-        "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
+        "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "62f523c443bd30a36272324b3516b7c1d144c4686dbe3127f473efa2c171fbeb",
-      "description": "Reconstrucción 3D de la CB650R E-Clutch 2025 en gris perla con faro redondo, cuatro colectores de escape, tapas laterales de radiador y actuador de embrague.",
+      "signature": "f6a926da68ce5752220764bc008d8f795eace14eea860b7149c7005ceabe87d5",
+      "description": "Reconstrucción exterior de la CB650R E-Clutch estadounidense de 2025 en Pearl Smoky Gray. El depósito, el faro y las tomas se trazaron a partir de fotografías del modelo; su batalla es de 57 pulgadas.",
       "paint": [
         {
           "id": "tank",
-          "label": "Depósito",
+          "label": "Depósito Pearl Smoky Gray",
           "material": "MeshPhysicalMaterial",
-          "color": "#949b9f",
-          "objects": 3
-        },
-        {
-          "id": "left-panel",
-          "label": "Pasta lateral izquierda",
-          "material": "MeshPhysicalMaterial",
-          "color": "#9ca6ab",
-          "objects": 1
-        },
-        {
-          "id": "right-panel",
-          "label": "Pasta lateral derecha",
-          "material": "MeshPhysicalMaterial",
-          "color": "#9ca6ab",
-          "objects": 1
-        },
-        {
-          "id": "nose",
-          "label": "Carcasa del faro",
-          "material": "MeshPhysicalMaterial",
-          "color": "#949b9f",
+          "color": "#828485",
           "objects": 4
         },
         {
-          "id": "tail",
-          "label": "Colín",
+          "id": "left-panel",
+          "label": "Toma izquierda del radiador",
           "material": "MeshPhysicalMaterial",
-          "color": "#949b9f",
+          "color": "#b7b8b8",
+          "objects": 5
+        },
+        {
+          "id": "right-panel",
+          "label": "Toma derecha del radiador",
+          "material": "MeshPhysicalMaterial",
+          "color": "#b7b8b8",
+          "objects": 5
+        },
+        {
+          "id": "nose",
+          "label": "Bisel del faro",
+          "material": "MeshPhysicalMaterial",
+          "color": "#acaeaf",
+          "objects": 8
+        },
+        {
+          "id": "tail",
+          "label": "Pasta del colín",
+          "material": "MeshPhysicalMaterial",
+          "color": "#414347",
           "objects": 1
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#949b9f",
+          "color": "#424347",
           "objects": 1
         },
         {
           "id": "front-rim",
           "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#726356",
+          "color": "#76624e",
           "objects": 1
         },
         {
           "id": "rear-rim",
           "label": "Rin trasero",
           "material": "MeshPhysicalMaterial",
-          "color": "#726356",
+          "color": "#76624e",
           "objects": 1
         },
         {
           "id": "seat",
           "label": "Tapizado del asiento",
           "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
-          "objects": 1
+          "color": "#24262a",
+          "objects": 2
         },
         {
           "id": "muffler",
-          "label": "Cubierta del silenciador",
+          "label": "Protector del escape bajo",
           "material": "MeshPhysicalMaterial",
-          "color": "#555e63",
+          "color": "#bab9b6",
           "objects": 1
         }
       ],
@@ -2762,21 +2776,21 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 84246,
-        "meshes": 42,
+        "triangles": 97703,
+        "meshes": 48,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
-          4.1256,
-          2.2489,
-          1.678
+          2.138,
+          1.2389,
+          0.6652
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 2.896,
-          "observedMm": 1448,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.4478,
+          "observedMm": 1447.8,
           "manufacturerMm": 1447.8,
-          "deltaMm": 0.2
+          "deltaMm": 0
         },
         "issues": []
       },
@@ -2784,7 +2798,7 @@
       "downloadableExport": null,
       "documentedViewLabels": [],
       "pending": [
-        "Revisar la zona entre faro y tijas, los cuatro colectores y las tapas laterales del conjunto E-Clutch.",
+        "La foto oficial confirma estos elementos exteriores. El volumen de la carcasa E-Clutch y el recorrido individual de los colectores requieren más vistas.",
         "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
@@ -2799,11 +2813,12 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "Revisar la zona entre faro y tijas, los cuatro colectores y las tapas laterales del conjunto E-Clutch."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "La reconstrucción incorpora el faro redondo, la horquilla dorada, las tomas plateadas, el motor cobrizo y los cuatro colectores que desembocan bajo el bloque.",
+        "comparisonSheet": "docs/modeling/comparativas/cb650r-2025-e-clutch.webp"
       }
     },
     {
@@ -2822,17 +2837,17 @@
         "primary": "estudio de pintura 3D",
         "external3D": null,
         "photographicSpin": null,
-        "photos": "https://hondanews.com/en-US/powersports/releases/release-a7f6e80eb97eda86d5973d3850135fb3/photos/0",
+        "photos": "https://hondanews.com/en-US/channels/honda-cbr500r?selectedTabId=honda-cbr500r-photos",
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "international-cbr500",
-      "livery": "honda-cbr500r-2025-estados-unidos",
+      "geometryId": "honda-cbr500ra-2025-us",
+      "livery": "grand-prix-red-us",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "cbr500r-2025-model.js",
+        "export": "buildCbr500R2025Model"
       },
       "dimensions": {
         "declared": {
@@ -2856,11 +2871,7 @@
           },
           "version": "CBR500RA"
         },
-        "builderCalibration": {
-          "wheelbaseMm": 1410,
-          "seatHeightMm": 790,
-          "source": "bikes-international.js"
-        },
+        "builderCalibration": null,
         "scope": "Medidas declaradas en la ficha; las fuentes se conservan en el mismo orden que en GUMO."
       },
       "references": [
@@ -2889,6 +2900,24 @@
           "file": "assets/media/catalog/honda-cbr500r-2025-estados-unidos.webp"
         },
         {
+          "type": "serie-fotográfica",
+          "kind": "gallery",
+          "title": "Honda CBR500R · Grand Prix Red",
+          "source": "https://hondanews.com/en-US/channels/honda-cbr500r?selectedTabId=honda-cbr500r-photos",
+          "credit": "American Honda · Galería de fábrica",
+          "note": "El perfil corresponde a la edición 2025. Los tres cuartos muestran la carrocería Grand Prix Red del año 2024.",
+          "frames": [
+            "assets/media/estudio/honda-cbr500r-2025-estados-unidos/01.webp",
+            "assets/media/estudio/honda-cbr500r-2025-estados-unidos/02.webp",
+            "assets/media/estudio/honda-cbr500r-2025-estados-unidos/03.webp"
+          ],
+          "labels": [
+            "Perfil derecho · 2025",
+            "Tres cuartos delantero · 2024",
+            "Tres cuartos trasero · 2024"
+          ]
+        },
+        {
           "type": "giro-fotográfico",
           "source": "American Honda Motor Co.",
           "year": 2025,
@@ -2901,87 +2930,87 @@
       "state": {
         "construction": "reconstrucción por referencia",
         "integration": "constructor integrado",
-        "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
+        "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "c7eebd3958fb6f0667162f28c546e0f10e4794ee98243f85658a8ab694b6d5b5",
-      "description": "Reconstrucción 3D de la CBR500R 2025 en rojo Grand Prix, con ópticas estrechas, aletas integradas en el carenado y gráficos claros sobre los laterales.",
+      "signature": "3e9f842255c45f101a35cd231a2d4bd427ad379047d72682470b8208f438a6ab",
+      "description": "Honda CBR500R estadounidense 2025 en Grand Prix Red. Carrocería, ópticas, escape y decoración reconstruidos con la fotografía de perfil de American Honda, la batalla de 55,5 pulgadas y perspectivas de la misma generación.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#c92736",
-          "objects": 1
+          "color": "#bb202b",
+          "objects": 9
         },
         {
           "id": "left-panel",
           "label": "Pasta lateral izquierda",
           "material": "MeshPhysicalMaterial",
-          "color": "#c92736",
-          "objects": 2
+          "color": "#bb202b",
+          "objects": 4
         },
         {
           "id": "right-panel",
           "label": "Pasta lateral derecha",
           "material": "MeshPhysicalMaterial",
-          "color": "#c92736",
-          "objects": 2
+          "color": "#bb202b",
+          "objects": 4
         },
         {
           "id": "nose",
-          "label": "Frontal",
+          "label": "Máscara delantera",
           "material": "MeshPhysicalMaterial",
-          "color": "#c92736",
-          "objects": 5
+          "color": "#bb202b",
+          "objects": 14
         },
         {
           "id": "tail",
           "label": "Colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#c92736",
-          "objects": 1
+          "color": "#b8232e",
+          "objects": 5
+        },
+        {
+          "id": "belly",
+          "label": "Quilla",
+          "material": "MeshPhysicalMaterial",
+          "color": "#bb202b",
+          "objects": 5
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#c92736",
+          "color": "#bc202b",
           "objects": 1
         },
         {
           "id": "front-rim",
           "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#22282c",
+          "color": "#242529",
           "objects": 1
         },
         {
           "id": "rear-rim",
           "label": "Rin trasero",
           "material": "MeshPhysicalMaterial",
-          "color": "#22282c",
-          "objects": 1
-        },
-        {
-          "id": "belly",
-          "label": "Quilla",
-          "material": "MeshPhysicalMaterial",
-          "color": "#30363d",
+          "color": "#242529",
           "objects": 1
         },
         {
           "id": "seat",
-          "label": "Tapizado del asiento",
+          "label": "Tapizado de los asientos",
           "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
+          "color": "#25262a",
           "objects": 1
         },
         {
           "id": "muffler",
-          "label": "Cubierta del silenciador",
+          "label": "Protector exterior del escape",
           "material": "MeshPhysicalMaterial",
-          "color": "#555e63",
-          "objects": 1
+          "color": "#b5b0a8",
+          "objects": 2
         }
       ],
       "finishes": [
@@ -2991,30 +3020,33 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 113982,
-        "meshes": 46,
+        "triangles": 167619,
+        "meshes": 66,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
-          4.0454,
-          2.21,
-          1.546
+          2.066,
+          1.1477,
+          0.7622
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 2.82,
-          "observedMm": 1410,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.4097,
+          "observedMm": 1409.7,
           "manufacturerMm": 1409.7,
-          "deltaMm": 0.3
+          "deltaMm": 0
         },
         "issues": []
       },
       "optionalMeshes": [],
       "downloadableExport": null,
-      "documentedViewLabels": [],
+      "documentedViewLabels": [
+        "perfil derecho",
+        "tres cuartos"
+      ],
       "pending": [
-        "Cotejar la división entre panel superior e inferior y el volumen del frontal desde el perfil de la CBR500R roja.",
-        "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
+        "El perfil de 2025 respalda la silueta. Las vistas oblicuas disponibles son de 2024 y solo sirven para contrastar la carrocería compartida.",
+        "Identificar y anotar referencias de la versión para: perfil izquierdo, frente, trasera, puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
       "evidence": {
@@ -3028,11 +3060,12 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "Cotejar la división entre panel superior e inferior y el volumen del frontal desde el perfil de la CBR500R roja."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "El carenado Grand Prix Red incorpora la banda azul y blanca, el recorte negro alrededor del motor, el frontal escalonado y el silenciador con protector claro.",
+        "comparisonSheet": "docs/modeling/comparativas/cbr500r-2025-grand-prix-red.webp"
       }
     },
     {
@@ -3055,13 +3088,13 @@
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "international-xr",
-      "livery": "honda-xr150l-2025-estados-unidos",
+      "geometryId": "xr150l-us-2025",
+      "livery": "white-red-blue-us",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "trail-150-model.js",
+        "export": "buildTrail150Model"
       },
       "dimensions": {
         "declared": {
@@ -3085,11 +3118,7 @@
           },
           "version": "XR150L"
         },
-        "builderCalibration": {
-          "wheelbaseMm": 1359,
-          "seatHeightMm": 833,
-          "source": "bikes-international.js"
-        },
+        "builderCalibration": null,
         "scope": "Medidas declaradas en la ficha; las fuentes se conservan en el mismo orden que en GUMO."
       },
       "references": [
@@ -3132,77 +3161,77 @@
         "integration": "constructor integrado",
         "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
       },
-      "signature": "06664879d4e501e005afb966bc6a3a1b3e08106e748075c4ca4683389b9ab638",
-      "description": "Reconstrucción 3D de la XR150L 2025 con faro trapezoidal, guardabarros alto, guardapolvos de horquilla, portaobjetos y paneles claros sobre la mecánica.",
+      "signature": "11911d145075755e50345cbbab36ca8fdd214c78643372f4b053b7a197f237e9",
+      "description": "Honda XR150L 2025 White. Geometría reconstruida sobre el perfil de American Honda. Conserva el conjunto de tapas blancas con gráficos azules y rojos, la horquilla negra, el silenciador lateral y el tambor trasero mostrados en la edición estadounidense.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#e1e1db",
-          "objects": 1
+          "color": "#202325",
+          "objects": 4
+        },
+        {
+          "id": "nose",
+          "label": "Máscara del faro",
+          "material": "MeshPhysicalMaterial",
+          "color": "#f0eeeb",
+          "objects": 5
         },
         {
           "id": "left-panel",
           "label": "Pasta lateral izquierda",
           "material": "MeshPhysicalMaterial",
-          "color": "#e1e1db",
-          "objects": 2
+          "color": "#f0eeeb",
+          "objects": 4
         },
         {
           "id": "right-panel",
           "label": "Pasta lateral derecha",
           "material": "MeshPhysicalMaterial",
-          "color": "#e1e1db",
-          "objects": 2
-        },
-        {
-          "id": "nose",
-          "label": "Frontal",
-          "material": "MeshPhysicalMaterial",
-          "color": "#e1e1db",
+          "color": "#f0eeeb",
           "objects": 4
         },
         {
           "id": "tail",
           "label": "Colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#d6d8d5",
-          "objects": 3
+          "color": "#252729",
+          "objects": 1
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#e1e1db",
-          "objects": 1
-        },
-        {
-          "id": "front-rim",
-          "label": "Rin delantero",
-          "material": "MeshPhysicalMaterial",
-          "color": "#989fa0",
-          "objects": 1
-        },
-        {
-          "id": "rear-rim",
-          "label": "Rin trasero",
-          "material": "MeshPhysicalMaterial",
-          "color": "#989fa0",
+          "color": "#f4f2ef",
           "objects": 1
         },
         {
           "id": "seat",
           "label": "Tapizado del asiento",
           "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
+          "color": "#242626",
+          "objects": 3
+        },
+        {
+          "id": "front-rim",
+          "label": "Rin delantero",
+          "material": "MeshPhysicalMaterial",
+          "color": "#aeb2b3",
+          "objects": 1
+        },
+        {
+          "id": "rear-rim",
+          "label": "Rin trasero",
+          "material": "MeshPhysicalMaterial",
+          "color": "#aeb2b3",
           "objects": 1
         },
         {
           "id": "muffler",
           "label": "Cubierta del silenciador",
           "material": "MeshPhysicalMaterial",
-          "color": "#555e63",
+          "color": "#25282a",
           "objects": 1
         }
       ],
@@ -3213,21 +3242,21 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 64220,
-        "meshes": 44,
-        "instancedMeshes": 0,
+        "triangles": 74373,
+        "meshes": 72,
+        "instancedMeshes": 4,
         "sceneExtentXYZ": [
-          3.9924,
-          2.4253,
-          1.746
+          2.0429,
+          1.3302,
+          0.923
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 2.718,
-          "observedMm": 1359,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.3589,
+          "observedMm": 1358.9,
           "manufacturerMm": 1358.9,
-          "deltaMm": 0.1
+          "deltaMm": 0
         },
         "issues": []
       },
@@ -3235,7 +3264,7 @@
       "downloadableExport": null,
       "documentedViewLabels": [],
       "pending": [
-        "Comparar los paneles blancos del depósito, adhesivos laterales, asiento y parrilla de la referencia XR150L.",
+        "El perfil oficial es la referencia principal. Quedan por cotejar la anchura de las aletas y la parrilla desde arriba.",
         "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
@@ -3250,11 +3279,11 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "Comparar los paneles blancos del depósito, adhesivos laterales, asiento y parrilla de la referencia XR150L."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "Se distinguen las tapas blancas con bandas azul y roja, la máscara separada y la parrilla detrás del asiento. El perfil sitúa el cárter y el escape bajo el asiento."
       }
     },
     {
@@ -3465,7 +3494,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -3619,7 +3648,7 @@
         "integration": "constructor integrado",
         "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "ecc746166770458866f8ccce2a0c75ed509a23b9fd80aadb07bab339fbd3cc98",
+      "signature": "b9168c0bccd8e981c5b2680a5fc92582f130e3d157d3a02b979009f7e567254f",
       "description": "Reconstrucción exterior de la Ninja 500 ABS 2025 en plata y gris. Los contornos se trazaron sobre los perfiles de Kawasaki y se ajustaron a su distancia entre ejes.",
       "paint": [
         {
@@ -3648,14 +3677,14 @@
           "label": "Frontal",
           "material": "MeshPhysicalMaterial",
           "color": "#d7dadd",
-          "objects": 18
+          "objects": 19
         },
         {
           "id": "tail",
           "label": "Colín",
           "material": "MeshPhysicalMaterial",
           "color": "#bfc3c9",
-          "objects": 9
+          "objects": 10
         },
         {
           "id": "fender",
@@ -3707,12 +3736,12 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 221249,
-        "meshes": 92,
+        "triangles": 221717,
+        "meshes": 94,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
           1.9907,
-          1.1193,
+          1.1197,
           0.7295
         ],
         "wheelbase": {
@@ -3733,7 +3762,7 @@
         "tres cuartos"
       ],
       "pending": [
-        "La referencia plata/gris muestra una óptica y abertura lateral angulosas. Contrastar también la altura de la cúpula y la unión del carenado con los primeros planos de esta variante.",
+        "Faltan secciones medidas de las cavidades ópticas. La lámina anterior cubre el conjunto exterior; las capturas comparan el último ajuste frontal.",
         "Identificar y anotar referencias de la versión para: frente, trasera, puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
@@ -3748,11 +3777,11 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "La referencia plata/gris muestra una óptica y abertura lateral angulosas. Contrastar también la altura de la cúpula y la unión del carenado con los primeros planos de esta variante.",
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "El conjunto frontal plata y gris mantiene el perfil del depósito. Los rebajes alrededor de las ópticas y los bordes de la máscara se aprecian mejor de frente que en perfil.",
         "comparisonSheet": "docs/modeling/comparativas/ninja-500-abs-2025.webp",
         "measurements": "docs/modeling/comparativas/ninja-500-abs-2025.json",
         "limitations": "Profundidades de plásticos, ópticas y cavidades del escape estimadas de fotos; sin CAD ni medición directa de la unidad. El render es exterior.",
@@ -3789,13 +3818,13 @@
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "international-ninja650",
-      "livery": "kawasaki-ninja-650-2025-estados-unidos",
+      "geometryId": "ninja-650-ex650p-2025-us",
+      "livery": "candy-steel-furnace-orange-us",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "ninja650-2025-model.js",
+        "export": "buildNinja6502025Model"
       },
       "dimensions": {
         "declared": {
@@ -3821,11 +3850,7 @@
             "Avance": "3.9 in"
           }
         },
-        "builderCalibration": {
-          "wheelbaseMm": 1410,
-          "seatHeightMm": 790,
-          "source": "bikes-international.js"
-        },
+        "builderCalibration": null,
         "scope": "Medidas declaradas en la ficha; las fuentes se conservan en el mismo orden que en GUMO."
       },
       "references": [
@@ -3848,10 +3873,28 @@
         },
         {
           "type": "foto-ficha",
-          "url": "https://kawasaki-global-admin.com/ContentStorage/CKM/Products/5529/c339cb49-2d8d-4369-a6bf-c069d827c4e9.png?w=675",
+          "file": "assets/media/estudio/kawasaki-ninja-650-2025-estados-unidos/01.webp",
           "source": "https://www.kawasaki.ca/en-ca/motorcycle/ninja/sport/ninja-650/2025-ninja-650",
-          "credit": "Kawasaki Motors Canada · Versión canadiense",
-          "file": "assets/media/catalog/kawasaki-ninja-650-2025-estados-unidos.webp"
+          "credit": "Kawasaki · Galería del acabado naranja 2025",
+          "url": "https://kawasaki-global-admin.com/ContentStorage/CKM/Products/5529/4857a451-e463-4f4c-a138-63b360622c4e.jpg"
+        },
+        {
+          "type": "serie-fotográfica",
+          "kind": "gallery",
+          "title": "Kawasaki Ninja 650 · Candy Steel Furnace Orange",
+          "source": "https://www.kawasaki.ca/en-ca/motorcycle/ninja/sport/ninja-650/2025-ninja-650",
+          "credit": "Kawasaki · Galería del acabado naranja 2025",
+          "note": "Las fotografías publicadas por Kawasaki Canadá muestran el acabado naranja, negro y púrpura que Kawasaki también ofrece en Estados Unidos.",
+          "frames": [
+            "assets/media/estudio/kawasaki-ninja-650-2025-estados-unidos/01.webp",
+            "assets/media/estudio/kawasaki-ninja-650-2025-estados-unidos/02.webp",
+            "assets/media/estudio/kawasaki-ninja-650-2025-estados-unidos/03.webp"
+          ],
+          "labels": [
+            "Tres cuartos delantero",
+            "Perfil derecho",
+            "Perfil izquierdo"
+          ]
         },
         {
           "type": "modelo-externo",
@@ -3869,85 +3912,85 @@
         "integration": "constructor integrado",
         "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
       },
-      "signature": "22d95dd377ea086276b74d162b28dffc6abce35d4bfe6a908235945abdba5c52",
-      "description": "Reconstrucción 3D de la Ninja 650 2025 con el acabado naranja y púrpura, carenado lateral gráfico, doble disco delantero y escape bajo el motor.",
+      "signature": "5c6fc758b5ae1aa565e63f69c763da57a54195bf4aa6ee6343796e215a963f03",
+      "description": "Reconstrucción exterior de la Ninja 650 ABS naranja, negra y púrpura de 2025. Geometría calibrada a la batalla estadounidense y trazada sobre las fotografías de Kawasaki del mismo acabado.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#de641b",
-          "objects": 1
-        },
-        {
-          "id": "left-panel",
-          "label": "Pasta lateral izquierda",
-          "material": "MeshPhysicalMaterial",
-          "color": "#de641b",
-          "objects": 3
-        },
-        {
-          "id": "right-panel",
-          "label": "Pasta lateral derecha",
-          "material": "MeshPhysicalMaterial",
-          "color": "#de641b",
-          "objects": 3
+          "color": "#d46c25",
+          "objects": 6
         },
         {
           "id": "nose",
           "label": "Frontal",
           "material": "MeshPhysicalMaterial",
-          "color": "#de641b",
-          "objects": 5
+          "color": "#da7026",
+          "objects": 14
+        },
+        {
+          "id": "left-panel",
+          "label": "Carenado izquierdo",
+          "material": "MeshPhysicalMaterial",
+          "color": "#d66b25",
+          "objects": 7
+        },
+        {
+          "id": "right-panel",
+          "label": "Carenado derecho",
+          "material": "MeshPhysicalMaterial",
+          "color": "#d66b25",
+          "objects": 7
         },
         {
           "id": "tail",
           "label": "Colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#53365c",
-          "objects": 1
+          "color": "#49365d",
+          "objects": 5
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#de641b",
-          "objects": 1
-        },
-        {
-          "id": "front-rim",
-          "label": "Rin delantero",
-          "material": "MeshPhysicalMaterial",
-          "color": "#292b30",
-          "objects": 1
-        },
-        {
-          "id": "rear-rim",
-          "label": "Rin trasero",
-          "material": "MeshPhysicalMaterial",
-          "color": "#292b30",
-          "objects": 1
+          "color": "#d1742e",
+          "objects": 2
         },
         {
           "id": "belly",
           "label": "Quilla",
           "material": "MeshPhysicalMaterial",
-          "color": "#302833",
+          "color": "#27282c",
           "objects": 1
         },
         {
           "id": "seat",
           "label": "Tapizado del asiento",
           "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
+          "color": "#282a2e",
           "objects": 1
         },
         {
-          "id": "muffler",
-          "label": "Cubierta del silenciador",
+          "id": "front-rim",
+          "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#949b9d",
-          "objects": 1
+          "color": "#292a2c",
+          "objects": 2
+        },
+        {
+          "id": "rear-rim",
+          "label": "Rin trasero",
+          "material": "MeshPhysicalMaterial",
+          "color": "#292a2c",
+          "objects": 2
+        },
+        {
+          "id": "muffler",
+          "label": "Protector del escape inferior",
+          "material": "MeshPhysicalMaterial",
+          "color": "#a7aaa9",
+          "objects": 4
         }
       ],
       "finishes": [
@@ -3957,30 +4000,34 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 114886,
-        "meshes": 47,
+        "triangles": 167117,
+        "meshes": 70,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
-          4.0454,
-          2.23,
-          1.546
+          2.064,
+          1.1451,
+          0.7369
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 2.82,
-          "observedMm": 1410,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.4097,
+          "observedMm": 1409.7,
           "manufacturerMm": 1409.7,
-          "deltaMm": 0.3
+          "deltaMm": 0
         },
         "issues": []
       },
       "optionalMeshes": [],
       "downloadableExport": null,
-      "documentedViewLabels": [],
+      "documentedViewLabels": [
+        "perfil izquierdo",
+        "perfil derecho",
+        "tres cuartos"
+      ],
       "pending": [
-        "La portada y la reconstrucción usan colores diferentes. Usar la referencia naranja 2025 para verificar la máscara y las entradas laterales.",
-        "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
+        "La galería canadiense del acabado naranja contrasta el exterior; el equipamiento debe verificarse para el mercado estadounidense.",
+        "Identificar y anotar referencias de la versión para: frente, trasera, puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
       "evidence": {
@@ -3994,11 +4041,11 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "La portada y la reconstrucción usan colores diferentes. Usar la referencia naranja 2025 para verificar la máscara y las entradas laterales."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "La 650 naranja incorpora las franjas del carenado, el colín morado y el escape bajo. El panel negro deja el motor visible y separa la parte superior del depósito de la quilla."
       }
     },
     {
@@ -4017,17 +4064,17 @@
         "primary": "estudio de pintura 3D",
         "external3D": null,
         "photographicSpin": null,
-        "photos": "https://www.kawasaki.com.au/en-au/motorcycle/z/supernaked/z500/2025-z500",
+        "photos": "https://www.kawasaki.co.uk/en/Motorcycles/Supernaked/Z500_2025.html/ER500ESFNN/ER500ESFNN",
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "international-z500",
-      "livery": "kawasaki-z500-abs-2025-estados-unidos",
+      "geometryId": "z500-er500e-2025-us",
+      "livery": "spark-black-matte-graphenesteel-gray-us",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "z500-2025-model.js",
+        "export": "createZ5002025StudioBike"
       },
       "dimensions": {
         "declared": {
@@ -4053,11 +4100,7 @@
             "Avance": "3.6 in"
           }
         },
-        "builderCalibration": {
-          "wheelbaseMm": 1374,
-          "seatHeightMm": 785,
-          "source": "bikes-international.js"
-        },
+        "builderCalibration": null,
         "scope": "Medidas declaradas en la ficha; las fuentes se conservan en el mismo orden que en GUMO."
       },
       "references": [
@@ -4080,89 +4123,110 @@
         },
         {
           "type": "foto-ficha",
-          "url": "https://content2.kawasaki.com/ContentStorage/KMA/Products/12234/d1ec7575-1870-449f-81c5-b40866d6e71e.png?w=675",
-          "source": "https://www.kawasaki.com.au/en-au/motorcycle/z/supernaked/z500/2025-z500",
-          "credit": "Kawasaki Motors Australia · Versión australiana",
-          "file": "assets/media/catalog/kawasaki-z500-abs-2025-estados-unidos.webp"
+          "file": "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/01.webp",
+          "source": "https://www.kawasaki.co.uk/en/Motorcycles/Supernaked/Z500_2025.html/ER500ESFNN/ER500ESFNN",
+          "credit": "Kawasaki Reino Unido · Estudio"
+        },
+        {
+          "type": "serie-fotográfica",
+          "kind": "gallery",
+          "title": "Kawasaki Z500 2025 · Negro / gris grafeno",
+          "source": "https://www.kawasaki.co.uk/en/Motorcycles/Supernaked/Z500_2025.html/ER500ESFNN/ER500ESFNN",
+          "credit": "Kawasaki Reino Unido · Estudio",
+          "note": "Serie británica 2025 en el mismo acabado de la versión estadounidense. Catadióptricos y portaplaca pueden variar por mercado.",
+          "frames": [
+            "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/01.webp",
+            "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/02.webp",
+            "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/03.webp",
+            "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/04.webp",
+            "assets/media/estudio/kawasaki-z500-abs-2025-estados-unidos/05.webp"
+          ],
+          "labels": [
+            "Tres cuartos derecho",
+            "Perfil derecho",
+            "Perfil izquierdo",
+            "Detalle del faro",
+            "Puesto de conducción"
+          ]
         }
       ],
       "state": {
         "construction": "reconstrucción por referencia",
         "integration": "constructor integrado",
-        "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
+        "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "402fc949782c1e7c5b9135dfa0519853ca2535396682ca553b208753f5c4df1d",
-      "description": "Reconstrucción 3D de la Z500 ABS 2025 con los tres elementos de su frontal Sugomi, apliques verdes sobre negro, motor expuesto y escape lateral.",
+      "signature": "56c817c4ed39ab62c80143311cf15867e5a848fe8dc5432b9c4adf28834fc6cc",
+      "description": "Reconstrucción exterior de la Z500 ABS estadounidense de 2025, en Metallic Spark Black y Metallic Matte Graphenesteel Gray. La máscara, el depósito, los deflectores y el colín siguen los perfiles de fábrica de la ER500E.",
       "paint": [
         {
           "id": "tank",
-          "label": "Depósito",
+          "label": "Depósito Metallic Spark Black",
           "material": "MeshPhysicalMaterial",
-          "color": "#373e41",
-          "objects": 1
+          "color": "#292c2f",
+          "objects": 4
         },
         {
           "id": "left-panel",
-          "label": "Pasta lateral izquierda",
+          "label": "Deflector izquierdo del depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#373e41",
-          "objects": 3
+          "color": "#24282b",
+          "objects": 4
         },
         {
           "id": "right-panel",
-          "label": "Pasta lateral derecha",
+          "label": "Deflector derecho del depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#373e41",
-          "objects": 3
+          "color": "#24282b",
+          "objects": 4
         },
         {
           "id": "nose",
-          "label": "Frontal",
+          "label": "Máscara del faro",
           "material": "MeshPhysicalMaterial",
-          "color": "#373e41",
-          "objects": 5
+          "color": "#292d30",
+          "objects": 6
         },
         {
           "id": "tail",
-          "label": "Colín",
+          "label": "Laterales del colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#373e41",
-          "objects": 1
+          "color": "#404245",
+          "objects": 5
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#373e41",
+          "color": "#26292c",
           "objects": 1
         },
         {
           "id": "front-rim",
           "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#282c2d",
+          "color": "#292b2d",
           "objects": 1
         },
         {
           "id": "rear-rim",
           "label": "Rin trasero",
           "material": "MeshPhysicalMaterial",
-          "color": "#282c2d",
+          "color": "#292b2d",
           "objects": 1
         },
         {
           "id": "seat",
           "label": "Tapizado del asiento",
           "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
+          "color": "#27282c",
           "objects": 1
         },
         {
           "id": "muffler",
-          "label": "Cubierta del silenciador",
+          "label": "Protector del silenciador",
           "material": "MeshPhysicalMaterial",
-          "color": "#a0a8ab",
-          "objects": 1
+          "color": "#babbbd",
+          "objects": 2
         }
       ],
       "finishes": [
@@ -4172,30 +4236,35 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 83850,
-        "meshes": 45,
+        "triangles": 133330,
+        "meshes": 56,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
-          3.9456,
-          2.1989,
-          1.678
+          1.9942,
+          1.2317,
+          0.6873
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 2.748,
-          "observedMm": 1374,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.375,
+          "observedMm": 1375,
           "manufacturerMm": 1374.1,
-          "deltaMm": -0.1
+          "deltaMm": 0.9
         },
         "issues": []
       },
       "optionalMeshes": [],
       "downloadableExport": null,
-      "documentedViewLabels": [],
+      "documentedViewLabels": [
+        "perfil izquierdo",
+        "perfil derecho",
+        "tres cuartos",
+        "puesto de conducción"
+      ],
       "pending": [
-        "Comprobar el contorno de los deflectores del depósito y el conjunto de faros con una vista frontal de la Z500 ABS estadounidense.",
-        "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
+        "Las fotos de Kawasaki Reino Unido documentan el exterior del modelo 2025. Falta comprobar el portaplaca, los catadióptricos estadounidenses y el relieve del motor.",
+        "Identificar y anotar referencias de la versión para: frente, trasera.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
       "evidence": {
@@ -4212,8 +4281,9 @@
         "timingRevision": "carga diferida actual"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "Comprobar el contorno de los deflectores del depósito y el conjunto de faros con una vista frontal de la Z500 ABS estadounidense."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "El depósito negro, el asiento a dos alturas y los paneles grises con la franja verde forman la silueta de la Z500. A la derecha se ve el silenciador elevado con su protector claro.",
+        "comparisonSheet": "docs/modeling/comparativas/z500-2025-grafeno.webp"
       }
     },
     {
@@ -4462,7 +4532,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -4735,7 +4805,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -5023,7 +5093,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -5297,7 +5367,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -5605,7 +5675,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Cotejo preliminar de tres cuartos con el perfil derecho de la 625X PRO negra y oro",
@@ -5903,7 +5973,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -7131,7 +7201,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -7368,7 +7438,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -7623,7 +7693,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -7883,7 +7953,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Inspección del perfil derecho final y contraste preliminar frente a la fotografía colombiana.",
@@ -8120,7 +8190,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Inspección del perfil derecho final y contraste preliminar frente a la fotografía colombiana.",
@@ -14087,7 +14157,7 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
@@ -18667,17 +18737,17 @@
         "primary": "estudio de pintura 3D",
         "external3D": null,
         "photographicSpin": null,
-        "photos": "https://www.suzuki.com.co/motocicletas/aventura/v-strom-800-de",
+        "photos": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026v-strom800de/",
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "suzuki-v-strom-800-de",
-      "livery": "suzuki-v-strom-800-de-2026-co",
+      "geometryId": "v-strom-800de-2026-standard-co",
+      "livery": "champion-yellow-co",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-suzuki.js",
-        "export": "buildSuzukiBody"
+        "module": "v-strom-800de-model.js",
+        "export": "buildVStrom800DEModel"
       },
       "dimensions": {
         "declared": {
@@ -18732,6 +18802,28 @@
           "file": "assets/media/catalog/suzuki-v-strom-800-de-2026-co.webp",
           "source": "https://www.suzuki.com.co/motocicletas/aventura/v-strom-800-de",
           "credit": "Suzuki · Colombia"
+        },
+        {
+          "type": "serie-fotográfica",
+          "kind": "gallery",
+          "title": "Suzuki V-Strom 800 DE 2026 · Champion Yellow",
+          "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026v-strom800de/",
+          "credit": "Suzuki Global · Giro de fábrica",
+          "note": "Serie mundial en color Champion Yellow para cotejar el modelo estándar colombiano.",
+          "frames": [
+            "assets/media/estudio/suzuki-v-strom-800-de-2026-co/01.webp",
+            "assets/media/estudio/suzuki-v-strom-800-de-2026-co/02.webp",
+            "assets/media/estudio/suzuki-v-strom-800-de-2026-co/03.webp",
+            "assets/media/estudio/suzuki-v-strom-800-de-2026-co/04.webp",
+            "assets/media/estudio/suzuki-v-strom-800-de-2026-co/05.webp"
+          ],
+          "labels": [
+            "Tres cuartos derecho",
+            "Frente",
+            "Perfil izquierdo",
+            "Trasera",
+            "Perfil derecho"
+          ]
         },
         {
           "type": "giro-fotográfico",
@@ -18878,79 +18970,100 @@
       "state": {
         "construction": "reconstrucción por referencia",
         "integration": "constructor integrado",
-        "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
+        "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "ab4c40eeff24455dfb69d7027aebd50afb6153adcb0825a82b2aefb062283116",
-      "description": "Reconstrucción exterior de la Suzuki V-Strom 800 DE 2026. Dos proyectores verticales, guardabarros bajo y panel estrecho sobre el radiador.",
+      "signature": "92b008a534451ee7d41897500605f99b0d487d45d946f5e36f895e95d0105ba7",
+      "description": "Reconstrucción exterior de la V-STROM 800DE 2026 de Suzuki Colombia, calibrada con la batalla de 1.570 mm y vistas de fábrica. Las medidas internas y la tornillería son aproximadas.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
+          "color": "#ffda14",
           "objects": 1
-        },
-        {
-          "id": "left-panel",
-          "label": "Pasta lateral izquierda",
-          "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
-          "objects": 2
-        },
-        {
-          "id": "right-panel",
-          "label": "Pasta lateral derecha",
-          "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
-          "objects": 2
         },
         {
           "id": "nose",
-          "label": "Frontal",
+          "label": "Pico delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
-          "objects": 1
+          "color": "#ffda14",
+          "objects": 5
         },
         {
-          "id": "tail",
-          "label": "Colín",
+          "id": "left-panel",
+          "label": "Carenado izquierdo",
           "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
-          "objects": 1
+          "color": "#ffda14",
+          "objects": 5
+        },
+        {
+          "id": "right-panel",
+          "label": "Carenado derecho",
+          "material": "MeshPhysicalMaterial",
+          "color": "#ffda14",
+          "objects": 5
+        },
+        {
+          "id": "left-tail",
+          "label": "Colín izquierdo",
+          "material": "MeshPhysicalMaterial",
+          "color": "#ffda14",
+          "objects": 2
+        },
+        {
+          "id": "right-tail",
+          "label": "Colín derecho",
+          "material": "MeshPhysicalMaterial",
+          "color": "#ffda14",
+          "objects": 2
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
+          "color": "#202325",
           "objects": 1
+        },
+        {
+          "id": "fork-guards",
+          "label": "Protectores de horquilla",
+          "material": "MeshPhysicalMaterial",
+          "color": "#ffda14",
+          "objects": 3
+        },
+        {
+          "id": "belly",
+          "label": "Protección del motor",
+          "material": "MeshPhysicalMaterial",
+          "color": "#272b2b",
+          "objects": 2
+        },
+        {
+          "id": "seat",
+          "label": "Asiento",
+          "material": "MeshPhysicalMaterial",
+          "color": "#242427",
+          "objects": 2
         },
         {
           "id": "front-rim",
           "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#30438b",
-          "objects": 1
+          "color": "#273fa4",
+          "objects": 2
         },
         {
           "id": "rear-rim",
           "label": "Rin trasero",
           "material": "MeshPhysicalMaterial",
-          "color": "#30438b",
-          "objects": 1
-        },
-        {
-          "id": "seat",
-          "label": "Tapizado del asiento",
-          "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
-          "objects": 1
+          "color": "#273fa4",
+          "objects": 2
         },
         {
           "id": "muffler",
-          "label": "Cubierta del silenciador",
+          "label": "Protector del silenciador",
           "material": "MeshPhysicalMaterial",
-          "color": "#555e63",
+          "color": "#363a3a",
           "objects": 1
         }
       ],
@@ -18961,18 +19074,18 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 89012,
-        "meshes": 44,
-        "instancedMeshes": 0,
+        "triangles": 138346,
+        "meshes": 82,
+        "instancedMeshes": 6,
         "sceneExtentXYZ": [
-          4.6287,
-          2.4753,
-          1.2937
+          2.3442,
+          1.4502,
+          0.975
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 3.14,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.57,
           "observedMm": 1570,
           "manufacturerMm": 1570,
           "deltaMm": 0
@@ -18981,10 +19094,16 @@
       },
       "optionalMeshes": [],
       "downloadableExport": null,
-      "documentedViewLabels": [],
+      "documentedViewLabels": [
+        "perfil izquierdo",
+        "perfil derecho",
+        "frente",
+        "trasera",
+        "tres cuartos"
+      ],
       "pending": [
-        "El pico y el parabrisas definen la silueta. Contrastar los carenados bajo el depósito y sus uniones con el frontal y revisar anchura del parabrisas.",
-        "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
+        "La serie fotográfica es global. Falta certificar las variantes locales de acabado y las dimensiones interiores de las protecciones.",
+        "Identificar y anotar referencias de la versión para: puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
       "evidence": {
@@ -19001,8 +19120,9 @@
         "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "El pico y el parabrisas definen la silueta. Contrastar los carenados bajo el depósito y sus uniones con el frontal y revisar anchura del parabrisas."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "El depósito amarillo sigue la caída del asiento. La torre de faros y el pico azul se leen por separado, con escape recogido y radios en los dos rines.",
+        "comparisonSheet": "docs/modeling/comparativas/v-strom-800de-2026.webp"
       }
     },
     {
@@ -19025,13 +19145,13 @@
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "suzuki-v-strom-800-de-travel",
-      "livery": "suzuki-v-strom-800-de-travel-2026-co",
+      "geometryId": "v-strom-800de-2026-travel-co",
+      "livery": "champion-yellow-co-travel",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-suzuki.js",
-        "export": "buildSuzukiBody"
+        "module": "v-strom-800de-model.js",
+        "export": "buildVStrom800DEModel"
       },
       "dimensions": {
         "declared": {
@@ -19270,101 +19390,122 @@
       "state": {
         "construction": "reconstrucción por referencia",
         "integration": "constructor integrado",
-        "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
+        "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "9a576387cfe446ad8e915ed4d4456b22b9f0d0d79a36d7464391e85a90f90695",
-      "description": "Reconstrucción exterior de la Suzuki V-Strom 800 DE TRAVEL 2026. Frontal de la 800 DE con dos maletas laterales rígidas y baúl superior.",
+      "signature": "d4c52e32b79f85d01c1857da5b25d2a5506bc478f33dc21b2f5883c59924d3f0",
+      "description": "Reconstrucción exterior de la V-STROM 800DE Travel 2026 de Suzuki Colombia, calibrada con la batalla de 1.570 mm y vistas de fábrica. Incluye tres cajuelas, sus soportes, cúpula alta y mando de los puños calefactables. Las medidas internas y la tornillería son aproximadas.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
+          "color": "#ffda14",
           "objects": 1
-        },
-        {
-          "id": "left-panel",
-          "label": "Pasta lateral izquierda",
-          "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
-          "objects": 2
-        },
-        {
-          "id": "right-panel",
-          "label": "Pasta lateral derecha",
-          "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
-          "objects": 2
         },
         {
           "id": "nose",
-          "label": "Frontal",
+          "label": "Pico delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
-          "objects": 1
+          "color": "#ffda14",
+          "objects": 5
         },
         {
-          "id": "tail",
-          "label": "Colín",
+          "id": "left-panel",
+          "label": "Carenado izquierdo",
           "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
-          "objects": 1
+          "color": "#ffda14",
+          "objects": 5
+        },
+        {
+          "id": "right-panel",
+          "label": "Carenado derecho",
+          "material": "MeshPhysicalMaterial",
+          "color": "#ffda14",
+          "objects": 5
+        },
+        {
+          "id": "left-tail",
+          "label": "Colín izquierdo",
+          "material": "MeshPhysicalMaterial",
+          "color": "#ffda14",
+          "objects": 2
+        },
+        {
+          "id": "right-tail",
+          "label": "Colín derecho",
+          "material": "MeshPhysicalMaterial",
+          "color": "#ffda14",
+          "objects": 2
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#e6ba26",
+          "color": "#202325",
           "objects": 1
+        },
+        {
+          "id": "fork-guards",
+          "label": "Protectores de horquilla",
+          "material": "MeshPhysicalMaterial",
+          "color": "#ffda14",
+          "objects": 3
+        },
+        {
+          "id": "belly",
+          "label": "Protección del motor",
+          "material": "MeshPhysicalMaterial",
+          "color": "#272b2b",
+          "objects": 2
+        },
+        {
+          "id": "seat",
+          "label": "Asiento",
+          "material": "MeshPhysicalMaterial",
+          "color": "#242427",
+          "objects": 2
         },
         {
           "id": "front-rim",
           "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#30438b",
-          "objects": 1
+          "color": "#273fa4",
+          "objects": 2
         },
         {
           "id": "rear-rim",
           "label": "Rin trasero",
           "material": "MeshPhysicalMaterial",
-          "color": "#30438b",
-          "objects": 1
-        },
-        {
-          "id": "case-left",
-          "label": "Maleta izquierda",
-          "material": "MeshPhysicalMaterial",
-          "color": "#40484b",
-          "objects": 1
-        },
-        {
-          "id": "case-right",
-          "label": "Maleta derecha",
-          "material": "MeshPhysicalMaterial",
-          "color": "#40484b",
-          "objects": 1
-        },
-        {
-          "id": "seat",
-          "label": "Tapizado del asiento",
-          "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
-          "objects": 1
+          "color": "#273fa4",
+          "objects": 2
         },
         {
           "id": "muffler",
-          "label": "Cubierta del silenciador",
+          "label": "Protector del silenciador",
           "material": "MeshPhysicalMaterial",
-          "color": "#555e63",
+          "color": "#363a3a",
           "objects": 1
         },
         {
           "id": "top-case",
-          "label": "Baúl superior",
+          "label": "Cajuela central",
           "material": "MeshPhysicalMaterial",
-          "color": "#353c40",
-          "objects": 1
+          "color": "#424a49",
+          "objects": 2
+        },
+        {
+          "id": "left-case",
+          "label": "Cajuela izquierda",
+          "material": "MeshPhysicalMaterial",
+          "color": "#424a49",
+          "objects": 3
+        },
+        {
+          "id": "right-case",
+          "label": "Cajuela derecha",
+          "material": "MeshPhysicalMaterial",
+          "color": "#424a49",
+          "objects": 3
         }
       ],
       "finishes": [
@@ -19374,18 +19515,18 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 90520,
-        "meshes": 47,
-        "instancedMeshes": 0,
+        "triangles": 145386,
+        "meshes": 91,
+        "instancedMeshes": 6,
         "sceneExtentXYZ": [
-          4.6287,
-          2.4753,
-          1.397
+          2.3677,
+          1.4502,
+          0.975
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 3.14,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.57,
           "observedMm": 1570,
           "manufacturerMm": 1570,
           "deltaMm": 0
@@ -19396,7 +19537,7 @@
       "downloadableExport": null,
       "documentedViewLabels": [],
       "pending": [
-        "El pico y el parabrisas definen la silueta. Contrastar los carenados bajo el depósito y sus uniones con el frontal y revisar anchura del parabrisas.",
+        "El perfil colombiano respalda la distribución del equipaje. No publica las cotas de los herrajes ni del cierre del baúl.",
         "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
@@ -19414,8 +19555,9 @@
         "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "El pico y el parabrisas definen la silueta. Contrastar los carenados bajo el depósito y sus uniones con el frontal y revisar anchura del parabrisas."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "La versión Travel conserva la carrocería de la DE e incorpora las dos maletas y el baúl. El perfil muestra cómo se elevan respecto al colín y al escape.",
+        "comparisonSheet": "docs/modeling/comparativas/v-strom-800de-travel-2026.webp"
       }
     },
     {
@@ -19734,17 +19876,17 @@
         "primary": "estudio de pintura 3D",
         "external3D": "https://sketchfab.com/models/5dc9fd1a7d81449e853c12f4f8858972/embed",
         "photographicSpin": null,
-        "photos": "https://www.yamaha-motor.eu/gb/en/motorcycles/hyper-naked/pdp/mt-07-2024/",
+        "photos": "https://www.yamahamotorsports.com/models/24-mt-07/specs",
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "international-mt24",
-      "livery": "yamaha-mt-07-2024-reino-unido",
+      "geometryId": "mt-07-2024-tft",
+      "livery": "midnight-cyan",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "mt07-24-25-model.js",
+        "export": "buildMT07Model"
       },
       "dimensions": {
         "declared": {
@@ -19755,11 +19897,7 @@
           "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT07A/Factsheets/2024-MT07A_en-GB.pdf"
         ],
         "verifiedFromManufacturer": null,
-        "builderCalibration": {
-          "wheelbaseMm": 1400,
-          "seatHeightMm": 805,
-          "source": "bikes-international.js"
-        },
+        "builderCalibration": null,
         "scope": "Medidas declaradas en la ficha; las fuentes se conservan en el mismo orden que en GUMO."
       },
       "references": [
@@ -19782,10 +19920,37 @@
         },
         {
           "type": "foto-ficha",
-          "url": "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT07A/2024-Yamaha-MT07A-EU-Midnight_Cyan-Action-001-03.jpg",
-          "source": "https://www.yamaha-motor.eu/gb/en/motorcycles/hyper-naked/pdp/mt-07-2024/",
-          "credit": "Yamaha Motor Europe",
-          "file": "assets/media/catalog/yamaha-mt-07-2024-reino-unido.webp"
+          "file": "assets/media/estudio/yamaha-mt-07-2024-reino-unido/01.webp",
+          "source": "https://www.yamahamotorsports.com/models/24-mt-07/specs",
+          "credit": "Yamaha Motorsports · Giro de fábrica"
+        },
+        {
+          "type": "serie-fotográfica",
+          "kind": "gallery",
+          "title": "Yamaha MT-07 2024 · Midnight Cyan",
+          "source": "https://www.yamahamotorsports.com/models/24-mt-07/specs",
+          "credit": "Yamaha Motorsports · Giro de fábrica",
+          "note": "Giro de fábrica del mismo acabado Midnight Cyan. El material estadounidense se usa para cotejar la silueta de la edición británica.",
+          "frames": [
+            "assets/media/estudio/yamaha-mt-07-2024-reino-unido/01.webp",
+            "assets/media/estudio/yamaha-mt-07-2024-reino-unido/02.webp",
+            "assets/media/estudio/yamaha-mt-07-2024-reino-unido/03.webp",
+            "assets/media/estudio/yamaha-mt-07-2024-reino-unido/04.webp",
+            "assets/media/estudio/yamaha-mt-07-2024-reino-unido/05.webp",
+            "assets/media/estudio/yamaha-mt-07-2024-reino-unido/06.webp",
+            "assets/media/estudio/yamaha-mt-07-2024-reino-unido/07.webp",
+            "assets/media/estudio/yamaha-mt-07-2024-reino-unido/08.webp"
+          ],
+          "labels": [
+            "Tres cuartos derecho",
+            "Perfil derecho",
+            "Tres cuartos trasero derecho",
+            "Trasera",
+            "Tres cuartos trasero izquierdo",
+            "Perfil izquierdo",
+            "Tres cuartos izquierdo",
+            "Frente"
+          ]
         },
         {
           "type": "modelo-externo",
@@ -19804,77 +19969,77 @@
         "integration": "constructor integrado",
         "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
       },
-      "signature": "c8cb554c73d556e3c07011fedeadb1ec48ba94b5d4497e5c971a354f7cea7100",
-      "description": "Reconstrucción 3D de la MT-07 2024 con proyector central redondo, luces de posición elevadas, horquilla convencional y rines turquesa.",
+      "signature": "c4fb68def024dfe896d5f9163a21d8f141d5e7797e2392accd5a40c4b731f0e9",
+      "description": "MT-07 2024 Midnight Cyan. Reconstrucción contrastada con el giro de fábrica de Yamaha. Horquilla convencional, proyector central, tapas con tomas de aire y rines cian.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#687075",
-          "objects": 1
+          "color": "#55585d",
+          "objects": 2
         },
         {
           "id": "left-panel",
-          "label": "Pasta lateral izquierda",
+          "label": "Cubredepósito izquierdo",
           "material": "MeshPhysicalMaterial",
-          "color": "#687075",
-          "objects": 2
+          "color": "#55585d",
+          "objects": 3
         },
         {
           "id": "right-panel",
-          "label": "Pasta lateral derecha",
+          "label": "Cubredepósito derecho",
           "material": "MeshPhysicalMaterial",
-          "color": "#687075",
-          "objects": 2
+          "color": "#55585d",
+          "objects": 3
         },
         {
           "id": "nose",
-          "label": "Frontal",
+          "label": "Máscara del faro",
           "material": "MeshPhysicalMaterial",
-          "color": "#687075",
+          "color": "#272b30",
           "objects": 5
         },
         {
           "id": "tail",
           "label": "Colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#687075",
+          "color": "#24272a",
           "objects": 1
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#687075",
+          "color": "#ffffff",
           "objects": 1
         },
         {
           "id": "front-rim",
           "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#2ab2bc",
-          "objects": 1
+          "color": "#35abc0",
+          "objects": 12
         },
         {
           "id": "rear-rim",
           "label": "Rin trasero",
           "material": "MeshPhysicalMaterial",
-          "color": "#2ab2bc",
-          "objects": 1
+          "color": "#35abc0",
+          "objects": 12
         },
         {
           "id": "seat",
           "label": "Tapizado del asiento",
           "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
+          "color": "#25272a",
           "objects": 1
         },
         {
           "id": "muffler",
-          "label": "Cubierta del silenciador",
+          "label": "Protector del silenciador",
           "material": "MeshPhysicalMaterial",
-          "color": "#555e63",
+          "color": "#989c9f",
           "objects": 1
         }
       ],
@@ -19885,18 +20050,18 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 88758,
-        "meshes": 43,
-        "instancedMeshes": 0,
+        "triangles": 116739,
+        "meshes": 105,
+        "instancedMeshes": 27,
         "sceneExtentXYZ": [
-          4.0668,
-          2.2389,
-          1.678
+          2.1147,
+          1.2947,
+          0.8727
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 2.8,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.4,
           "observedMm": 1400,
           "manufacturerMm": 1400,
           "deltaMm": 0
@@ -19905,10 +20070,16 @@
       },
       "optionalMeshes": [],
       "downloadableExport": null,
-      "documentedViewLabels": [],
+      "documentedViewLabels": [
+        "perfil izquierdo",
+        "perfil derecho",
+        "frente",
+        "trasera",
+        "tres cuartos"
+      ],
       "pending": [
-        "La referencia de portada es una foto de acción. Comparar faro, paneles del radiador y gráficos con una vista estática del mismo año.",
-        "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
+        "La serie Midnight Cyan corresponde a Estados Unidos. Conviene afinar los colectores, la textura de las tapas del motor y los detalles de la edición británica.",
+        "Identificar y anotar referencias de la versión para: puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
       "evidence": {
@@ -19922,11 +20093,11 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "línea base previa a la comprobación del cargador final"
+        "timingRevision": "carga diferida actual"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "La referencia de portada es una foto de acción. Comparar faro, paneles del radiador y gráficos con una vista estática del mismo año."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "Los rines cian, la máscara compacta y las tomas laterales distinguen la 2024. A la derecha se distinguen el basculante angular, el escape bajo y su protector."
       }
     },
     {
@@ -19945,17 +20116,17 @@
         "primary": "estudio de pintura 3D",
         "external3D": "https://sketchfab.com/models/5dc9fd1a7d81449e853c12f4f8858972/embed",
         "photographicSpin": null,
-        "photos": "https://www.yamaha-motor.eu/gb/en/motorcycles/hyper-naked/pdp/mt-07-2025/",
+        "photos": "https://www.yamaha-motor.eu/fr/fr/motorcycles/hyper-naked/pdp/mt-07-2025/",
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "international-mt25",
-      "livery": "yamaha-mt-07-2025-reino-unido",
+      "geometryId": "mt-07-2025-manual",
+      "livery": "ice-storm",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "mt07-24-25-model.js",
+        "export": "buildMT07Model"
       },
       "dimensions": {
         "declared": {
@@ -19966,11 +20137,7 @@
           "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/Factsheets/2025-MT07A_en.pdf"
         ],
         "verifiedFromManufacturer": null,
-        "builderCalibration": {
-          "wheelbaseMm": 1395,
-          "seatHeightMm": 805,
-          "source": "bikes-international.js"
-        },
+        "builderCalibration": null,
         "scope": "Medidas declaradas en la ficha; las fuentes se conservan en el mismo orden que en GUMO."
       },
       "references": [
@@ -19993,10 +20160,29 @@
         },
         {
           "type": "foto-ficha",
-          "url": "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/2025-Yamaha-MT07A-EU-Ice_Storm-Action-001-03.jpg",
-          "source": "https://www.yamaha-motor.eu/gb/en/motorcycles/hyper-naked/pdp/mt-07-2025/",
-          "credit": "Yamaha Motor Europe",
-          "file": "assets/media/catalog/yamaha-mt-07-2025-reino-unido.webp"
+          "file": "assets/media/estudio/yamaha-mt-07-2025-reino-unido/01.webp",
+          "source": "https://www.yamaha-motor.eu/fr/fr/motorcycles/hyper-naked/pdp/mt-07-2025/",
+          "credit": "Yamaha Motor Europe · Estudio"
+        },
+        {
+          "type": "serie-fotográfica",
+          "kind": "gallery",
+          "title": "Yamaha MT-07 2025 · Ice Storm",
+          "source": "https://www.yamaha-motor.eu/fr/fr/motorcycles/hyper-naked/pdp/mt-07-2025/",
+          "credit": "Yamaha Motor Europe · Estudio",
+          "note": "Serie de fábrica de la versión europea Ice Storm.",
+          "frames": [
+            "assets/media/estudio/yamaha-mt-07-2025-reino-unido/01.webp",
+            "assets/media/estudio/yamaha-mt-07-2025-reino-unido/02.webp",
+            "assets/media/estudio/yamaha-mt-07-2025-reino-unido/03.webp",
+            "assets/media/estudio/yamaha-mt-07-2025-reino-unido/04.webp"
+          ],
+          "labels": [
+            "Tres cuartos derecho",
+            "Perfil derecho",
+            "Trasera",
+            "Perfil izquierdo"
+          ]
         },
         {
           "type": "modelo-externo",
@@ -20015,77 +20201,77 @@
         "integration": "constructor integrado",
         "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
       },
-      "signature": "55a97491e30e9798e66c447ba1bba06659d0142549a7190ed9ef7e676bfe0829",
-      "description": "Reconstrucción 3D de la MT-07 2025 con frontal compacto de dos ojos, tomas del depósito rediseñadas, horquilla invertida y pintura Icon Blue.",
+      "signature": "9e2857d19d1cdd2029b8d81f7e406bf5eaa08a1e35a1873d77a16779196cde2b",
+      "description": "MT-07 2025 Ice Storm. Reconstrucción sobre los perfiles de estudio Yamaha con salida inferior, horquilla invertida y la máscara LED de la generación 2025.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#304e9a",
-          "objects": 1
+          "color": "#91989a",
+          "objects": 2
         },
         {
           "id": "left-panel",
-          "label": "Pasta lateral izquierda",
+          "label": "Cubredepósito izquierdo",
           "material": "MeshPhysicalMaterial",
-          "color": "#304e9a",
-          "objects": 2
+          "color": "#373b41",
+          "objects": 4
         },
         {
           "id": "right-panel",
-          "label": "Pasta lateral derecha",
+          "label": "Cubredepósito derecho",
           "material": "MeshPhysicalMaterial",
-          "color": "#304e9a",
-          "objects": 2
+          "color": "#373b41",
+          "objects": 4
         },
         {
           "id": "nose",
-          "label": "Frontal",
+          "label": "Máscara del faro",
           "material": "MeshPhysicalMaterial",
-          "color": "#304e9a",
+          "color": "#939b9e",
           "objects": 5
         },
         {
           "id": "tail",
           "label": "Colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#304e9a",
+          "color": "#24272a",
           "objects": 1
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#304e9a",
+          "color": "#ffffff",
           "objects": 1
         },
         {
           "id": "front-rim",
           "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#3c59ac",
-          "objects": 1
+          "color": "#2178ba",
+          "objects": 12
         },
         {
           "id": "rear-rim",
           "label": "Rin trasero",
           "material": "MeshPhysicalMaterial",
-          "color": "#3c59ac",
-          "objects": 1
+          "color": "#2178ba",
+          "objects": 12
         },
         {
           "id": "seat",
           "label": "Tapizado del asiento",
           "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
+          "color": "#25272a",
           "objects": 1
         },
         {
           "id": "muffler",
-          "label": "Cubierta del silenciador",
+          "label": "Protector del silenciador",
           "material": "MeshPhysicalMaterial",
-          "color": "#555e63",
+          "color": "#989c9f",
           "objects": 1
         }
       ],
@@ -20096,18 +20282,18 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 87758,
-        "meshes": 44,
-        "instancedMeshes": 0,
+        "triangles": 116633,
+        "meshes": 107,
+        "instancedMeshes": 27,
         "sceneExtentXYZ": [
-          4.0568,
-          2.2389,
-          1.678
+          2.1019,
+          1.2654,
+          0.8839
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 2.79,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.395,
           "observedMm": 1395,
           "manufacturerMm": 1395,
           "deltaMm": 0
@@ -20116,10 +20302,15 @@
       },
       "optionalMeshes": [],
       "downloadableExport": null,
-      "documentedViewLabels": [],
+      "documentedViewLabels": [
+        "perfil izquierdo",
+        "perfil derecho",
+        "trasera",
+        "tres cuartos"
+      ],
       "pending": [
-        "La referencia de portada es una foto de acción. Comparar faro, paneles del radiador y gráficos con una vista estática del mismo año.",
-        "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
+        "La serie europea respalda el conjunto exterior. La forma de los colectores y pequeños soportes aún admite un cotejo más cercano.",
+        "Identificar y anotar referencias de la versión para: frente, puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
       "evidence": {
@@ -20133,11 +20324,11 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "línea base previa a la comprobación del cargador final"
+        "timingRevision": "carga diferida actual"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "La referencia de portada es una foto de acción. Comparar faro, paneles del radiador y gráficos con una vista estática del mismo año."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "La tapa en grafito contrasta con el depósito Ice Storm. Frente a la 2024 cambian la máscara delantera, el relieve de las tomas, la horquilla y el acabado de las ruedas."
       }
     },
     {
@@ -20156,17 +20347,17 @@
         "primary": "estudio de pintura 3D",
         "external3D": "https://sketchfab.com/models/a7d088629b2f431684cb13894dfbc066/embed",
         "photographicSpin": null,
-        "photos": "https://tienda.yamahaumb.com/producto/nmax-155-v3/",
+        "photos": "https://www.incolmotos-yamaha.com.co/vehiculo/gpd155a/15956/",
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "international-nmax",
-      "livery": "yamaha-nmax-connected-2026-colombia",
+      "geometryId": "nmax155-connected-bub1",
+      "livery": "vrc1-rojo-colombia",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "nmax-2026-model.js",
+        "export": "createNmax2026StudioBike"
       },
       "dimensions": {
         "declared": {
@@ -20180,11 +20371,7 @@
           "https://www.incolmotos-yamaha.com.co/vehiculo/gpd155a/15956/"
         ],
         "verifiedFromManufacturer": null,
-        "builderCalibration": {
-          "wheelbaseMm": 1340,
-          "seatHeightMm": 770,
-          "source": "bikes-international.js"
-        },
+        "builderCalibration": null,
         "scope": "Medidas declaradas en la ficha; las fuentes se conservan en el mismo orden que en GUMO."
       },
       "references": [
@@ -20218,6 +20405,24 @@
           "file": "assets/media/catalog/yamaha-nmax-connected-2026-colombia.webp"
         },
         {
+          "type": "serie-fotográfica",
+          "kind": "gallery",
+          "title": "Yamaha NMAX Connected · BUB1 roja",
+          "source": "https://www.incolmotos-yamaha.com.co/vehiculo/gpd155a/15956/",
+          "credit": "Incolmotos Yamaha · Colombia",
+          "note": "La foto principal muestra la BUB1 roja. Las fotos de detalle provienen de la galería de la misma carrocería en otro acabado.",
+          "frames": [
+            "assets/media/estudio/yamaha-nmax-connected-2026-colombia/01.webp",
+            "assets/media/estudio/yamaha-nmax-connected-2026-colombia/02.webp",
+            "assets/media/estudio/yamaha-nmax-connected-2026-colombia/03.webp"
+          ],
+          "labels": [
+            "Tres cuartos delantero · BUB1 roja",
+            "Ópticas delanteras",
+            "Tres cuartos trasero · Otro acabado"
+          ]
+        },
+        {
           "type": "modelo-externo",
           "key": "incolmotos-nmax-2026",
           "year": 2026,
@@ -20233,80 +20438,87 @@
       "state": {
         "construction": "reconstrucción por referencia",
         "integration": "constructor integrado",
-        "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
+        "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "0d0a0bd9cfc2000a5d27a1adb84172dcec811d55f911599977cf7c6c809d2b9c",
-      "description": "Reconstrucción 3D de la NMAX Connected 155 colombiana con túnel central, estriberas longitudinales, doble óptica, parabrisas y cubiertas traseras con el emblema NMAX.",
+      "signature": "a652adc42ff8bc4644b45a4f9e72016c9457dea70cbde93289547d54fb3f44e9",
+      "description": "Reconstrucción exterior de la NMAX Connected colombiana GPD155-A BUB1 en rojo VRC1. Se tomaron como referencia el carenado, las luces y las ruedas de 13 pulgadas de Yamaha y la distancia entre ejes de 1.340 mm.",
       "paint": [
         {
           "id": "center",
-          "label": "Plataforma central",
+          "label": "Cubierta del túnel central",
           "material": "MeshPhysicalMaterial",
-          "color": "#343b40",
-          "objects": 1
+          "color": "#292a2f",
+          "objects": 3
         },
         {
           "id": "left-panel",
           "label": "Pasta lateral izquierda",
           "material": "MeshPhysicalMaterial",
-          "color": "#617380",
-          "objects": 2
+          "color": "#c73738",
+          "objects": 3
         },
         {
           "id": "right-panel",
           "label": "Pasta lateral derecha",
           "material": "MeshPhysicalMaterial",
-          "color": "#617380",
-          "objects": 2
+          "color": "#c73738",
+          "objects": 3
         },
         {
           "id": "nose",
-          "label": "Frontal",
+          "label": "Frontal bajo los faros",
           "material": "MeshPhysicalMaterial",
-          "color": "#617380",
-          "objects": 5
+          "color": "#272b2e",
+          "objects": 9
         },
         {
           "id": "tail",
-          "label": "Colín",
+          "label": "Pasta trasera y colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#617380",
-          "objects": 1
+          "color": "#c73738",
+          "objects": 8
         },
         {
           "id": "fender",
-          "label": "Guardabarros delantero",
+          "label": "Protectores laterales del guardabarros",
           "material": "MeshPhysicalMaterial",
-          "color": "#617380",
-          "objects": 1
+          "color": "#c73738",
+          "objects": 2
+        },
+        {
+          "id": "belly",
+          "label": "Molduras inferiores",
+          "material": "MeshPhysicalMaterial",
+          "color": "#c73738",
+          "objects": 2
         },
         {
           "id": "front-rim",
           "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#34383d",
+          "color": "#24272b",
           "objects": 1
         },
         {
           "id": "rear-rim",
           "label": "Rin trasero",
           "material": "MeshPhysicalMaterial",
-          "color": "#34383d",
+          "color": "#24272b",
           "objects": 1
         },
         {
           "id": "seat",
           "label": "Tapizado del asiento",
           "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
-          "objects": 1
+          "color": "#28292c",
+          "objects": 2
         },
         {
           "id": "muffler",
-          "label": "Cubierta del silenciador",
+          "label": "Protector del silenciador",
           "material": "MeshPhysicalMaterial",
-          "color": "#555e63",
-          "objects": 1
+          "color": "#2e3034",
+          "objects": 2
         }
       ],
       "finishes": [
@@ -20316,18 +20528,18 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 57142,
-        "meshes": 42,
+        "triangles": 85298,
+        "meshes": 54,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
-          3.7165,
-          2.1689,
-          1.678
+          1.8961,
+          1.2348,
+          0.7235
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 2.68,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.34,
           "observedMm": 1340,
           "manufacturerMm": 1340,
           "deltaMm": 0
@@ -20336,10 +20548,12 @@
       },
       "optionalMeshes": [],
       "downloadableExport": null,
-      "documentedViewLabels": [],
+      "documentedViewLabels": [
+        "tres cuartos"
+      ],
       "pending": [
-        "La foto de portada presenta escudo rojo. Revisar los recortes del escudo, el parabrisas y el color de la variante seleccionada.",
-        "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
+        "El tres cuartos corresponde al acabado rojo colombiano. Las fotos de detalles de la misma carrocería tienen otro acabado; la profundidad interior del faro sigue estimada.",
+        "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
       "evidence": {
@@ -20356,8 +20570,9 @@
         "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "La foto de portada presenta escudo rojo. Revisar los recortes del escudo, el parabrisas y el color de la variante seleccionada."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "El paso central, la plataforma, los paneles rojos, el asiento escalonado y la óptica horizontal reproducen la carrocería BUB1.",
+        "comparisonSheet": "docs/modeling/comparativas/nmax-connected-bub1.webp"
       }
     },
     {
@@ -22354,9 +22569,9 @@
       "state": {
         "construction": "reconstrucción por referencia",
         "integration": "constructor integrado",
-        "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
+        "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "64095560aba2cd9f1db42a415789652cc2ec6abcf37ab12595b58fe212f5ed18",
+      "signature": "97e1e9d4abbb99bd2b43235756d278422637914c029bb65f3755ef7688bd9ffc",
       "description": "Yamaha YZF-R6 2006 · Blanco y rojo. Reconstrucción de la familia 2C0 con carenado bicolor, cuadro de instrumentos y detalles de cadena y basculante. El filete de los rines y la cadena dorada forman parte del acabado personalizado.",
       "paint": [
         {
@@ -22444,7 +22659,7 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 290273,
+        "triangles": 302813,
         "meshes": 126,
         "instancedMeshes": 31,
         "sceneExtentXYZ": [
@@ -22466,7 +22681,7 @@
       "downloadableExport": null,
       "documentedViewLabels": [],
       "pending": [
-        "La decoración blanco/rojo y la base de las superficies se distinguen en el render. Rines y cadena pertenecen a la personalización. Cotejar además el lado opuesto y detalles del puesto de conducción.",
+        "La foto de serie y la decoración GUMO difieren en los rines y la cadena. Queda por contrastar la profundidad interior del frontal.",
         "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
@@ -22481,11 +22696,12 @@
           "trasera",
           "detalle-frontal"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Inspección preliminar de perfil y tres cuartos del estudio; la galería fotográfica externa identifica la referencia de construcción.",
-        "finding": "La decoración blanco/rojo y la base de las superficies se distinguen en el render. Rines y cadena pertenecen a la personalización. Cotejar además el lado opuesto y detalles del puesto de conducción."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "La cubierta del asiento trasero y el soporte del portaplaca se separan con claridad en el perfil. El frontal conserva las dos ópticas y los paneles blancos, rojos y negros.",
+        "comparisonSheet": "docs/modeling/comparativas/r6-2006-blanco-rojo.webp"
       }
     },
     {
@@ -26712,13 +26928,13 @@
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
-      "geometryId": "international-xtz",
-      "livery": "yamaha-xtz-150-abs-2026-colombia",
+      "geometryId": "xtz150-abs-bbl3",
+      "livery": "blanco-grafito-colombia",
       "constructor": {
         "entryModule": "motorcycle-model.js",
         "entryExport": "createPaintableBike",
-        "module": "bikes-international.js",
-        "export": "buildInternationalBody"
+        "module": "trail-150-model.js",
+        "export": "buildTrail150Model"
       },
       "dimensions": {
         "declared": {
@@ -26732,11 +26948,7 @@
           "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2019/09/BBL3-XTZ150-A-Garantia-2026.pdf#page=83"
         ],
         "verifiedFromManufacturer": null,
-        "builderCalibration": {
-          "wheelbaseMm": 1350,
-          "seatHeightMm": 830,
-          "source": "bikes-international.js"
-        },
+        "builderCalibration": null,
         "scope": "Medidas declaradas en la ficha; las fuentes se conservan en el mismo orden que en GUMO."
       },
       "references": [
@@ -26778,77 +26990,91 @@
         "integration": "constructor integrado",
         "visual": "revisión preliminar de silueta; validación de fidelidad pendiente"
       },
-      "signature": "96c1fc70babff31f18405f1c95623a2593de960ce6ca1db42a99b27d9349427f",
-      "description": "Reconstrucción 3D de la XTZ 150 ABS colombiana con máscara de faro en cuña, llantas de radios de 19 y 17 pulgadas, depósito estrecho y guardabarros elevado.",
+      "signature": "bc2d6eab6c303cace6e0b0b208c091100b4c9e632cbec56aee3a5b3de3ef04eb",
+      "description": "Yamaha XTZ150 ABS BBL3 2026 blanca. Geometría reconstruida a partir de los perfiles del manual colombiano y la foto en tres cuartos de Yamaha UMB. La rueda trasera lleva disco, el guardabarros delantero es negro y el depósito visual combina tapas blancas con laterales grafito.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#31549b",
+          "color": "#272b2c",
           "objects": 1
+        },
+        {
+          "id": "nose",
+          "label": "Máscara del faro",
+          "material": "MeshPhysicalMaterial",
+          "color": "#eeeae4",
+          "objects": 5
         },
         {
           "id": "left-panel",
           "label": "Pasta lateral izquierda",
           "material": "MeshPhysicalMaterial",
-          "color": "#31549b",
-          "objects": 2
+          "color": "#eeeae4",
+          "objects": 5
         },
         {
           "id": "right-panel",
           "label": "Pasta lateral derecha",
           "material": "MeshPhysicalMaterial",
-          "color": "#31549b",
-          "objects": 2
+          "color": "#eeeae4",
+          "objects": 5
         },
         {
-          "id": "nose",
-          "label": "Frontal",
+          "id": "left-side-cover",
+          "label": "Tapa trasera izquierda",
           "material": "MeshPhysicalMaterial",
-          "color": "#31549b",
-          "objects": 4
+          "color": "#252729",
+          "objects": 3
+        },
+        {
+          "id": "right-side-cover",
+          "label": "Tapa trasera derecha",
+          "material": "MeshPhysicalMaterial",
+          "color": "#252729",
+          "objects": 3
         },
         {
           "id": "tail",
           "label": "Colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#31549b",
+          "color": "#252729",
           "objects": 1
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#31549b",
-          "objects": 1
-        },
-        {
-          "id": "front-rim",
-          "label": "Rin delantero",
-          "material": "MeshPhysicalMaterial",
-          "color": "#858a8b",
-          "objects": 1
-        },
-        {
-          "id": "rear-rim",
-          "label": "Rin trasero",
-          "material": "MeshPhysicalMaterial",
-          "color": "#858a8b",
+          "color": "#292c30",
           "objects": 1
         },
         {
           "id": "seat",
           "label": "Tapizado del asiento",
           "material": "MeshPhysicalMaterial",
-          "color": "#24272b",
+          "color": "#262727",
+          "objects": 1
+        },
+        {
+          "id": "front-rim",
+          "label": "Rin delantero",
+          "material": "MeshPhysicalMaterial",
+          "color": "#aeb2b4",
+          "objects": 1
+        },
+        {
+          "id": "rear-rim",
+          "label": "Rin trasero",
+          "material": "MeshPhysicalMaterial",
+          "color": "#aeb2b4",
           "objects": 1
         },
         {
           "id": "muffler",
           "label": "Cubierta del silenciador",
           "material": "MeshPhysicalMaterial",
-          "color": "#555e63",
+          "color": "#272a30",
           "objects": 1
         }
       ],
@@ -26859,18 +27085,18 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 66464,
-        "meshes": 42,
-        "instancedMeshes": 0,
+        "triangles": 77307,
+        "meshes": 92,
+        "instancedMeshes": 4,
         "sceneExtentXYZ": [
-          3.9744,
-          2.4193,
-          1.746
+          2.1051,
+          1.4346,
+          0.9098
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
-          "modelUnitsPerMeter": 2,
-          "axleSpanSceneUnits": 2.7,
+          "modelUnitsPerMeter": 1,
+          "axleSpanSceneUnits": 1.35,
           "observedMm": 1350,
           "manufacturerMm": 1350,
           "deltaMm": 0
@@ -26881,7 +27107,7 @@
       "downloadableExport": null,
       "documentedViewLabels": [],
       "pending": [
-        "Contrastar el contorno de depósito y asiento y revisar la decoración de la variante colombiana frente a sus perfiles.",
+        "El contraste usa la foto del distribuidor colombiano. Las vistas superior y trasera y la forma del soporte del faro quedan pendientes de documentación.",
         "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
@@ -26899,8 +27125,8 @@
         "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
-        "scope": "Revisión preliminar de tres cuartos frente al recurso fotográfico disponible",
-        "finding": "Contrastar el contorno de depósito y asiento y revisar la decoración de la variante colombiana frente a sus perfiles."
+        "scope": "Cotejo de perfil y tres cuartos con la referencia fotográfica y con las capturas de la versión anterior.",
+        "finding": "La máscara blanca, la aleta del depósito, el guardabarros alto y el silenciador elevado distinguen la XTZ del anterior modelo de categoría."
       }
     }
   ]
