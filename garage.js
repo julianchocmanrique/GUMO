@@ -76,6 +76,7 @@ let comparison,
   tabScroll = 0,
   searchState = {},
   disposeViewer,
+  activatePaintViewer,
   viewerTicket = 0;
 try {
   saved = new Set(
@@ -1436,7 +1437,7 @@ function routeToPage() {
     const openStudio = ["3d", "360", "galeria"].includes(parts[2]);
     activeTab = openStudio ? "ficha" : parts[2] || "ficha";
     renderDetail();
-    if (openStudio) open3D();
+    if (openStudio) open3D(parts[2] === "3d" ? "paint" : "angles");
   } else {
     current = null;
     if (route === "comparar") comparison.open(query);
@@ -1456,6 +1457,7 @@ function routeToPage() {
 
 function cleanupViewer() {
   viewerTicket++;
+  activatePaintViewer = null;
   disposePhotos?.();
   disposePhotos = null;
   if (disposeViewer) {
@@ -1651,9 +1653,7 @@ function studioSwitches(m, mode, { reference, photo, turntable }) {
       "camera",
       catalogViews[m.id].kind === "orbit"
         ? "Fotos 360°"
-        : m.id === yamahaR62014
-          ? "Fotos de referencia"
-          : "Fotos de Kawasaki",
+        : "Fotos de referencia",
     ]);
   if (photo && !catalogViews[m.id])
     options.push([
@@ -1703,6 +1703,7 @@ function switchStudioView(mode) {
   disposePhotos?.();
   disposePhotos = null;
   referencePanel.replaceChildren();
+  if (mode === "paint") activatePaintViewer?.();
   if (mode === "angles" && catalogViews[current.id]) {
     mountPhotoReference(referencePanel, catalogViews[current.id]);
     return;
@@ -1828,36 +1829,44 @@ function open3D(mode = "paint") {
     ),
     ticket = viewerTicket;
   modal.classList.toggle("paint-dialog", !assembly);
-  const module = assembly
-    ? import("./assembly.js")
-    : import("./configurator.js");
-  module
-    .then((viewer) => {
-      if (ticket !== viewerTicket || !modal.open) return;
-      box.replaceChildren();
-      disposeViewer = assembly
-        ? viewer.mountAssembly(box)
-        : viewer.mountConfigurator(box, m, {
-            openReference: catalogViews[m.id]
-              ? () => switchStudioView("angles")
-              : studioPhoto(m)
-                ? () => switchStudioView("photo")
-                : undefined,
-          });
-    })
-    .catch(() => {
-      if (ticket !== viewerTicket) return;
-      box.innerHTML =
-        '<div class="dialog-body">' +
-        empty(
-          "El visor no pudo abrirse",
-          "Vuelve a cargar el modelo para iniciar el visor 3D.",
-          '<button class="btn" data-act="' +
-            (assembly ? "assembly" : "viewer") +
-            '">Volver a intentar</button>',
-        ) +
-        "</div>";
-    });
+  const mount = () => {
+    activatePaintViewer = null;
+    const module = assembly
+      ? import("./assembly.js")
+      : import("./configurator.js");
+    module
+      .then((viewer) => {
+        if (ticket !== viewerTicket || !modal.open) return;
+        box.replaceChildren();
+        disposeViewer = assembly
+          ? viewer.mountAssembly(box)
+          : viewer.mountConfigurator(box, m, {
+              openReference: catalogViews[m.id]
+                ? () => switchStudioView("angles")
+                : studioPhoto(m)
+                  ? () => switchStudioView("photo")
+                  : undefined,
+            });
+      })
+      .catch(() => {
+        if (ticket !== viewerTicket) return;
+        box.innerHTML =
+          '<div class="dialog-body">' +
+          empty(
+            "El visor no pudo abrirse",
+            "Vuelve a cargar el modelo para iniciar el visor 3D.",
+            '<button class="btn" data-act="' +
+              (assembly ? "assembly" : "viewer") +
+              '">Volver a intentar</button>',
+          ) +
+          "</div>";
+      });
+  };
+  if (assembly) mount();
+  else {
+    activatePaintViewer = mount;
+    switchStudioView(mode === "angles" && !catalogViews[m.id] ? "paint" : mode);
+  }
 }
 
 function credits() {

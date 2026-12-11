@@ -1,5 +1,4 @@
 import * as THREE from './vendor/three.module.js';
-import { GLTFLoader } from './assets/models/vendor/GLTFLoader.js';
 
 const modelsUrl = new URL('./assets/models/', import.meta.url);
 const partLabels = {
@@ -92,6 +91,7 @@ function bodyMaterial(original, asset, id) {
 export async function createLicensedBike(bike) {
   const asset = bikeAsset(bike);
   if (!asset) throw new Error('No hay una malla licenciada para esta familia.');
+  const { GLTFLoader } = await import('./assets/models/vendor/GLTFLoader.js');
   const download = new URL(asset.filename, modelsUrl).href;
   const { scene } = await new GLTFLoader().loadAsync(download);
   const root = new THREE.Group();

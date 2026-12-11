@@ -289,6 +289,10 @@ export function addRunningGear(b, p, wheels) {
     sideEquipment(b, p);
     crankcaseDetails(b, p);
   }
-  if ((!p.step || p.f === "underbone") && p.brand !== "BMW")
+  if (
+    (!p.step || p.f === "underbone") &&
+    p.brand !== "BMW" &&
+    p.finalDrive !== "belt"
+  )
     chainHardware(b, p, wheels.rt);
 }

@@ -1,18 +1,10 @@
-import { createR62014StudioBike } from "./r6-2014-model.js";
-import { yamahaR62014 } from "./paint-preview-key.js";
-import { createNinja500StudioBike } from "./ninja500-model.js";
+import {
+  ninja500Us2025,
+  yamahaR62006,
+  yamahaR62014,
+} from "./paint-preview-key.js";
 import { addRunningGear } from "./motorcycle-running-gear.js";
-import { createR6StudioBike } from "./r6-studio-model.js";
-import {
-  suzukiStudioProfile,
-  buildSuzukiBody,
-  finishSuzukiBody,
-} from "./bikes-suzuki.js";
-import {
-  getInternationalProfile,
-  buildInternationalBody,
-  finishInternationalBody,
-} from "./bikes-international.js";
+import { lengthInMillimetres, motorcycleFamily } from "./motorcycle-routing.js";
 import * as THREE from "./vendor/three.module.js";
 
 // An original, configurable exterior study. Dimensions are used when the catalogue supplies them.
@@ -32,6 +24,8 @@ const familyLabels = {
   retro: "roadster de líneas clásicas",
   adventure: "moto de aventura",
   dirt: "doble propósito",
+  enduro: "moto de enduro",
+  rally: "moto de rally",
   motard: "supermotard",
   tour: "turismo deportivo",
   scooter: "scooter de plataforma baja",
@@ -42,24 +36,11 @@ const familyLabels = {
 };
 function profile(m) {
   const name = String(m.model ?? "").toUpperCase(),
-    cat = String(m.category ?? "").toLowerCase(),
     brand = m.brand,
     s = m.specs || {};
   const r6 = /YZF.?R6|^R6\b/.test(name),
     year = Number(m.year) || 2020;
-  let f = "naked";
-  if (/HAYABUSA/.test(name)) f = "hyper";
-  else if (r6 || cat === "deportiva" || cat === "supersport") f = "sport";
-  else if (/VIVA/.test(name)) f = "underbone";
-  else if (/NMAX|BURGMAN/.test(name)) f = "maxi";
-  else if (cat === "scooter") f = "scooter";
-  else if (cat === "aventura" || /^KLR/.test(name)) f = "adventure";
-  else if (cat === "doble propósito") f = "dirt";
-  else if (cat === "supermotard") f = "motard";
-  else if (cat === "sport touring") f = "tour";
-  else if (/^GN /.test(name)) f = "cruiser";
-  else if (/AX4|NKD/.test(name)) f = "standard";
-  else if (/8TT?\b|CB650R/.test(name)) f = "retro";
+  const f = motorcycleFamily(m);
   const gen = r6
     ? year < 2003
       ? 1
@@ -72,20 +53,22 @@ function profile(m) {
   const largeScoot = f === "maxi",
     smallScoot = f === "scooter",
     step = largeScoot || smallScoot || f === "underbone";
-  const adv = f === "adventure",
-    dirt = f === "dirt" || f === "motard",
+  const adv = f === "adventure" || f === "rally",
+    dirt = ["dirt", "motard", "enduro", "rally"].includes(f),
     classic = f === "standard" || f === "cruiser",
     sport = f === "sport" || f === "hyper";
   const cc =
     Number(numbers(s.Cilindrada || s["Cilindrada nominal"])) ||
     (r6 ? 599 : 250);
   const wheelbase =
-    Number(numbers(s["Distancia entre ejes"])) ||
+    lengthInMillimetres(s["Distancia entre ejes"]) ||
     {
       adventure: 1530,
       hyper: 1480,
       tour: 1480,
       dirt: 1370,
+      enduro: 1430,
+      rally: 1490,
       motard: 1465,
       scooter: 1260,
       maxi: 1370,
@@ -96,13 +79,14 @@ function profile(m) {
       naked: 1390,
       sport: r6 ? 1380 : 1430,
     }[f];
-  let seatMM = Number(numbers(s["Altura del asiento"]));
-  if (/pulg|\bin\b/i.test(s["Altura del asiento"] || "")) seatMM *= 25.4;
+  const seatMM = lengthInMillimetres(s["Altura del asiento"]);
   const seat = clamp(
     (seatMM ||
       {
         adventure: 855,
         dirt: 875,
+        enduro: 900,
+        rally: 930,
         motard: 870,
         cruiser: 735,
         standard: 780,
@@ -866,24 +850,27 @@ function wheels(b, p) {
     b.cyl(k, x, y, 0, 0.078, w * 1.18);
     b.cyl("silver", x, y, 0, 0.031, w * 2.15, 12);
     const wire =
+      p.wireWheels ||
       p.dirt ||
       (p.adv && /TWIN|KLR|V-STROM.*DE/.test(p.name)) ||
       /NKD/.test(p.name);
-    const count = wire
-      ? 32
-      : p.gen === 1
-        ? 3
-        : p.gen === 2
-          ? 5
-          : p.gen === 3
+    const count =
+      p.spokes ??
+      (wire
+        ? 32
+        : p.gen === 1
+          ? 3
+          : p.gen === 2
             ? 5
-            : p.brand === "Ducati"
-              ? 3
-              : p.brand === "KTM"
-                ? 5
-                : p.cc < 250
+            : p.gen === 3
+              ? 5
+              : p.brand === "Ducati"
+                ? 3
+                : p.brand === "KTM"
                   ? 5
-                  : 6;
+                  : p.cc < 250
+                    ? 5
+                    : 6);
     for (let i = 0; i < count; i++) {
       const a = (i * TAU) / count,
         at = (rr, phi, z) => [
@@ -894,7 +881,7 @@ function wheels(b, p) {
       if (wire) {
         const sign = i % 2 ? 1 : -1;
         b.rod(
-          k,
+          p.wireWheels ? "silver" : k,
           at(0.07, a + sign * 0.58, sign * w * 0.45),
           at(r - 0.014, a, sign * w * 0.1),
           0.0065,
@@ -933,7 +920,7 @@ function underpinnings(b, p, { ft, rt }) {
     step = p.step,
     neck = step ? 0.84 : p.dirt ? 0.79 : 0.82,
     steerY = deck + (p.dirt || p.adv ? 0.28 : p.classic ? 0.14 : 0.18);
-  const forkX = x - 0.42,
+  const forkX = x - (p.forkOffset ?? 0.42),
     steerTop = steerY + 0.035,
     width = clamp(ft.w + 0.056, 0.15, 0.205);
   for (const sign of [-1, 1]) {
@@ -947,7 +934,12 @@ function underpinnings(b, p, { ft, rt }) {
       p.brand === "Ducati" ||
       p.brand === "KTM";
     b.rod(inverted ? "chrome" : "silver", lower, mid, inverted ? 0.036 : 0.049);
-    b.rod(inverted ? "gold" : "chrome", mid, upper, inverted ? 0.052 : 0.035);
+    b.rod(
+      p.forkUpper ?? (inverted ? "gold" : "chrome"),
+      mid,
+      upper,
+      inverted ? 0.052 : 0.035,
+    );
     b.cyl("steel", x, ft.r, z, 0.053, 0.043, 10);
     b.tube(
       "black",
@@ -1109,17 +1101,19 @@ function underpinnings(b, p, { ft, rt }) {
     );
     casing.rotation.z = -0.07;
   } else {
+    const belt = p.finalDrive === "belt";
     const z = -(rt.w + 0.067),
       ax = -0.25;
-    b.cyl("steel", rx, rt.r, z, 0.175, 0.022);
+    b.cyl(belt ? "dark" : "steel", rx, rt.r, z, 0.175, belt ? 0.058 : 0.022);
+    if (belt) b.torus("rubber", rx, rt.r, z, 0.175, 0.02);
     for (const sign of [-1, 1])
       b.rod(
-        "chain",
+        belt ? "rubber" : "chain",
         [rx, rt.r + sign * 0.174, z],
         [ax, 0.77 + sign * 0.056, z],
-        0.012,
-        0.011,
-        6,
+        belt ? 0.021 : 0.012,
+        belt ? 0.021 : 0.011,
+        belt ? 12 : 6,
       );
   }
   return { forkX, steerTop, neck };
@@ -1261,7 +1255,9 @@ function powertrain(b, p) {
   const boxer = p.brand === "BMW";
   const vee =
     !boxer &&
-    (/en v|v4/i.test(motor) || /V-STROM 1050|SV-7|PANIGALE/i.test(p.name));
+    (p.vee ||
+      /en v|v4/i.test(motor) ||
+      /V-STROM 1050|SV-7|PANIGALE/i.test(p.name));
   if (boxer) {
     for (const side of [-1, 1]) {
       b.rod(
@@ -2698,19 +2694,147 @@ function scooterClothes(b, p, steer) {
   }
   b.box("tail-light", [-1.577, h + 0.013, 0], [0.059, 0.053, tailW * 1.51]);
 }
-export function createPaintableBike(m = {}) {
-  if (m.id === yamahaR62014) return createR62014StudioBike();
-  if (m.id === "kawasaki-ninja-500-abs-2025-estados-unidos") return createNinja500StudioBike();
+export async function getPaintableBikeRoute(m) {
+  const family = motorcycleFamily(m);
+  const route = (
+    geometryId,
+    builder,
+    sourceModule,
+    livery = m.id,
+    profile = null,
+  ) => ({ family, geometryId, builder, sourceModule, livery, profile });
+  if (m.id === yamahaR62014)
+    return route(
+      "r6-13s-2cx7",
+      "createR62014StudioBike",
+      "r6-2014-model.js",
+      "team-yamaha-blue-white-us-2cx7",
+    );
+  if (m.id === ninja500Us2025)
+    return route(
+      "ninja-500-ex500-2025",
+      "createNinja500StudioBike",
+      "ninja500-model.js",
+      "metallic-matte-whitish-silver-us-2025",
+    );
+  if (m.id === "kove-450-rally-2027-co")
+    return route(
+      "kove-450-rally-regular-e5",
+      "buildKove450RallyModel",
+      "kove-450-rally-model.js",
+      "regular-edition-rojo-colombia",
+    );
+  if (m.id === "kove-800x-2027-co")
+    return route(
+      "kove-800x-pro-e5",
+      "buildKove800XModel",
+      "kove-800x-model.js",
+      "pro-gris-colombia",
+    );
+  if (m.id === "kove-625-x-2027-co")
+    return route(
+      "kove-625x-pro-581",
+      "buildKove625XModel",
+      "kove-625-x-model.js",
+      "pro-negra-oro-colombia",
+    );
+  if (m.brand === "KOVE") {
+    const { getKoveStreetProfile } = await import("./bikes-kove-street.js");
+    const kove = getKoveStreetProfile(m);
+    if (kove)
+      return route(
+        "kove-" + kove.key,
+        "buildKoveStreetBody",
+        "bikes-kove-street.js",
+        kove.livery,
+        kove,
+      );
+  }
+  if (m.brand === "QJMOTOR") {
+    const { getQJMotorProfile } = await import("./bikes-qjmotor.js");
+    const qj = getQJMotorProfile(m);
+    if (qj)
+      return route(
+        "qjmotor-" + qj.key,
+        "buildQJMotorBody",
+        "bikes-qjmotor.js",
+        qj.livery,
+        qj,
+      );
+  }
   if (
     m.brand === "Yamaha" &&
     /YZF.?R6|^R6\b/i.test(m.model || "") &&
     Number(m.year) >= 1999 &&
     Number(m.year) <= 2021
-  )
-    return createR6StudioBike(m);
-  const suzuki = suzukiStudioProfile(m);
+  ) {
+    const { r6Edition } = await import("./r6-generations.js");
+    const edition = r6Edition(Number(m.year));
+    const geometryId =
+      m.id === yamahaR62006
+        ? "r6-2c0-2006-studio"
+        : [
+            "r6",
+            edition.body,
+            edition.race && "race",
+            edition.ledTail && "led",
+            edition.conventional && "conventional",
+            edition.rotor,
+            Math.round(
+              lengthInMillimetres(m.specs?.["Distancia entre ejes"]),
+            ) || 1380,
+          ]
+            .filter(Boolean)
+            .join("-")
+            .toLowerCase();
+    return route(
+      geometryId,
+      "createR6StudioBike",
+      "r6-studio-model.js",
+      m.id === yamahaR62006 ? "gumo-white-red-monoposto" : m.id,
+    );
+  }
+  if (m.brand === "Suzuki") {
+    const { suzukiStudioProfile } = await import("./bikes-suzuki.js");
+    const suzuki = suzukiStudioProfile(m);
+    if (suzuki)
+      return route(
+        "suzuki-" + suzuki.suzukiId,
+        "buildSuzukiBody",
+        "bikes-suzuki.js",
+        m.id,
+        suzuki,
+      );
+  }
+  const { getInternationalProfile } = await import("./bikes-international.js");
   const international = getInternationalProfile(m);
-  const p = Object.assign(profile(m), suzuki || international),
+  if (international)
+    return route(
+      "international-" + international.intlId.toLowerCase(),
+      "buildInternationalBody",
+      "bikes-international.js",
+      m.id,
+      international,
+    );
+  return route(
+    "base-" + (m.id || family),
+    "createPaintableBike",
+    "motorcycle-model.js",
+  );
+}
+
+export async function createPaintableBike(m = {}) {
+  const route = await getPaintableBikeRoute(m);
+  const source =
+    route.sourceModule === "motorcycle-model.js"
+      ? null
+      : await import(new URL(route.sourceModule, import.meta.url).href);
+  if (source && !route.profile) return source[route.builder](m);
+  const suzuki = route.builder === "buildSuzukiBody";
+  const international = route.builder === "buildInternationalBody";
+  const qj = route.builder === "buildQJMotorBody";
+  const kove = route.builder === "buildKoveStreetBody";
+  const p = Object.assign(profile(m), route.profile),
     b = makeBuilder(),
     rimColor =
       p.rimColor ??
@@ -2776,8 +2900,8 @@ export function createPaintableBike(m = {}) {
     ["wall", 0x262a2b, 0.03, 0.72],
     ["rubber", 0x17191a, 0.04, 0.74],
     ["dark", 0x31383a, 0.68, 0.36],
-    ["engine", 0x444a4d, 0.74, 0.36],
-    ["headers", 0x907957, 0.78, 0.34],
+    ["engine", p.engineColor ?? 0x444a4d, 0.74, 0.36],
+    ["headers", p.headerColor ?? 0x907957, 0.78, 0.34],
     ["gold", 0xc09b53, 0.71, 0.23],
     ["caliper", 0x4c4e49, 0.57, 0.39],
     ["chain", 0x7a796b, 0.77, 0.34],
@@ -2806,20 +2930,28 @@ export function createPaintableBike(m = {}) {
     steer = underpinnings(b, p, w);
   powertrain(b, p);
   addRunningGear(b, p, w);
-  if (!suzuki && !p.intlOwnFender) frontFender(b, p, w.ft);
-  if (suzuki) buildSuzukiBody(b, p, w, steer, m);
+  if (!suzuki && !p.intlOwnFender && !p.ownFender) frontFender(b, p, w.ft);
+  if (suzuki) source.buildSuzukiBody(b, p, w, steer, m);
   else if (international)
-    buildInternationalBody(b, p, steer, { seatAndTank, scooterClothes });
+    source.buildInternationalBody(b, p, steer, { seatAndTank, scooterClothes });
+  else if (qj || kove) source[route.builder](b, p, w, steer);
   else if (p.step) scooterClothes(b, p, steer);
   else {
     seatAndTank(b, p);
     if (p.sport) sportClothes(b, p);
     else openClothes(b, p, steer);
   }
-  if (!p.intlOwnCockpit) instruments(b, p, steer);
+  if (!p.intlOwnCockpit && !p.ownCockpit) instruments(b, p, steer);
   b.finish();
-  if (international) finishInternationalBody(b, p);
-  if (suzuki) finishSuzukiBody(b, p);
+  if (qj || kove) {
+    const paintIds = new Set(b.parts.map(({ id }) => id));
+    for (const object of b.root.children) {
+      const [, owner] = object.name.match(/^mark:([^:]+):/) ?? [];
+      if (paintIds.has(owner)) object.userData.paintId = owner;
+    }
+  }
+  if (international) source.finishInternationalBody(b, p);
+  if (suzuki) source.finishSuzukiBody(b, p);
   b.root.name = `${m.brand || ""} ${m.model || ""} ${m.year || ""}`.trim();
   const description =
     p.description ||

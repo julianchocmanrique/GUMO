@@ -1,4 +1,5 @@
 import * as T from "./vendor/three.module.js";
+import { buildNinja500Instruments } from "./ninja500-instruments.js";
 
 // Right and left side elevations of the Metallic Matte Whitish Silver 2025 Ninja 500,
 // Kawasaki studio photographs. Side-view stations use the axle separation as the
@@ -26,7 +27,7 @@ const spline = (a) => {
 const p2 = (a) => a.map((v) => new T.Vector2(...v));
 
 function tools(b) {
-  function grid(key, sample, nu = 28, nv = 10, owner = key) {
+  function grid(key, sample, nu = 28, nv = 10, owner = key, reverse = false) {
     const vertices = [],
       uv = [],
       ids = [];
@@ -37,8 +38,13 @@ function tools(b) {
         vertices.push(...world(sample(u, v)));
         uv.push(u, 1 - v);
         const n = j * (nu + 1) + i;
-        if (i < nu && j < nv)
-          ids.push(n, n + 1, n + nu + 1, n + 1, n + nu + 2, n + nu + 1);
+        if (i < nu && j < nv) {
+          const a = n + 1,
+            c = n + nu + 1,
+            d = c + 1;
+          if (reverse) ids.push(n, c, a, a, c, d);
+          else ids.push(n, a, c, a, d, c);
+        }
       }
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
@@ -62,7 +68,7 @@ function tools(b) {
         w * (0.96 + 0.04 * c) * Math.sign(s) * Math.abs(s) ** exponent,
       ];
     }
-    grid(key, sample, stations.length * 5, 48, owner);
+    grid(key, sample, stations.length * 5, 40, owner, true);
     return sample;
   }
   function tube(key, path, r, owner = key) {
@@ -93,7 +99,12 @@ function tools(b) {
     return part;
   }
   function orb(key, p, r, rot = [0, 0, 0], owner = key) {
-    const part = b.add(key, new T.SphereGeometry(1, 30, 18), owner);
+    const small = Math.max(...r) < 5;
+    const part = b.add(
+      key,
+      new T.SphereGeometry(1, small ? 16 : 26, small ? 10 : 15),
+      owner,
+    );
     part.position.set(...world(p));
     part.scale.set(...r.map((v) => v * scale));
     part.rotation.set(...rot);
@@ -273,31 +284,33 @@ function seatsTankAndTail(t) {
     [0.95, 0.54],
     [1, 0],
   ];
+  // Keep the pressed crown and shoulders continuous across their measured stations.
+  const crossSection = spline(
+    sections.map(([height, width]) => [height, width, 0]),
+  );
   for (const side of [-1, 1]) {
-    function tankPoint(u, band, v, lift = 0) {
-      const [x, h, w] = tankHigh(u),
-        low = tankLow(u)[1],
-        a = sections[band],
-        c = sections[band + 1];
-      const f = lerp(a[0], c[0], v),
-        z =
-          lerp(a[1], c[1], v) * w + Math.sin(Math.PI * v) * (0.005 * w) + lift;
-      return [x, lerp(h, low, f), side * z];
+    function tankPoint(u, v, lift = 0) {
+      const [x, high, width] = tankHigh(u);
+      const [heightFraction, widthFraction] = crossSection(v);
+      return [
+        x,
+        lerp(high, tankLow(u)[1], heightFraction),
+        side * (width * widthFraction + lift),
+      ];
     }
-    for (let band = 0; band < sections.length - 1; band++)
-      t.grid("tank", (u, v) => tankPoint(u, band, v), 60, 5, "tank");
+    t.grid("tank", tankPoint, 62, 40, "tank", side > 0);
     t.grid(
       "n5-tank-mark",
       (u, v) =>
         tankPoint(
           lerp(0.565, 0.747, side > 0 ? u : 1 - u),
-          4,
-          0.02 + 0.54 * v,
+          (4.02 + 0.54 * v) / (sections.length - 1),
           0.55,
         ),
       22,
       7,
       "tank",
+      true,
     );
   }
   t.shell(
@@ -359,9 +372,9 @@ function seatsTankAndTail(t) {
       [304, 214, 226, 16],
       [319, 226, 240, 26],
       [339, 234, 251, 38],
-      [362, 238, 264, 44],
-      [388, 239, 271, 46],
-      [406, 239, 271, 44],
+      [362, 239.8, 264, 44],
+      [388, 241.4, 271, 46],
+      [406, 241.1, 271, 44],
       [418, 237, 271, 41],
       [430, 246, 269, 34],
       [443, 259, 265, 8],
@@ -526,6 +539,93 @@ function makeLettering(b, key, type) {
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -1,
   });
+}
+
+// The side panels fold back towards the radiator. These front-facing cheeks
+// carry the recessed turn signals and leave the central cooling inlet open.
+function frontCheek(t, side) {
+  const shoulder = spline(
+    [
+      [749, 249],
+      [710, 264],
+      [673, 278],
+      [657, 292],
+      [652, 310],
+      [646, 330],
+      [640, 352],
+      [633, 373],
+    ].map(([x, y]) => [x, y, upperWidth(x, y) - 1]),
+  );
+  const corner = spline([
+    [772, 251, 67],
+    [750, 264, 69],
+    [728, 278, 70],
+    [710, 292, 71],
+    [687, 310, 68],
+    [673, 330, 65],
+    [652, 352, 59],
+    [638, 373, 47],
+  ]);
+  const inner = spline([
+    [769, 251, 45],
+    [746, 264, 43],
+    [721, 278, 44],
+    [699, 292, 45],
+    [680, 310, 45],
+    [662, 330, 44],
+    [645, 352, 40],
+    [632, 373, 35],
+  ]);
+  function surface(u, v, offset = 0) {
+    const p =
+      u < 0.6
+        ? mix(inner(v), corner(v), u / 0.6)
+        : mix(corner(v), shoulder(v), (u - 0.6) / 0.4);
+    p[0] += offset;
+    p[2] = (p[2] + offset * 0.28) * side;
+    return p;
+  }
+  t.grid("n5-black", (u, v) => surface(0.6 * u, v), 7, 42, "nose", side < 0);
+  t.grid(
+    "n5-graphite",
+    (u, v) => surface(0.6 + 0.4 * u, v),
+    6,
+    42,
+    "nose",
+    side < 0,
+  );
+  // The fluted clear lens wraps around the corner of the lower cowl.
+  function lens(u, v, margin = 0, offset = 0) {
+    const a = lerp(0.02 + margin, 0.98 - margin, u),
+      h = lerp(0.02 + margin * 0.6, 0.98 - margin * 0.6, v);
+    const lower = 0.615 - 0.133 * a,
+      upper = 0.409 - 0.04 * a;
+    const width = lerp(0.11, 0.69, a) + 0.049 * h;
+    return surface(width, lerp(upper, lower, h), offset);
+  }
+  t.grid("n5-bezel", (u, v) => lens(u, v, 0, 1.3), 12, 8, "nose", side < 0);
+  t.grid(
+    "n5-reflector",
+    (u, v) => lens(u, v, 0.066, 1.91),
+    16,
+    10,
+    "nose",
+    side < 0,
+  );
+  for (let i = 1; i < 9; i++) {
+    const u = i / 9;
+    t.grid(
+      "n5-satin",
+      (a, v) => lens(u + a * 0.013, 0.05 + 0.9 * v, 0.071, 2.27),
+      1,
+      7,
+      "nose",
+      side < 0,
+    );
+  }
+  const bulb = lens(0.38, 0.53, 0.06, 2.5);
+  t.orb("n5-orange", bulb, [0.9, 2.2, 2.6], [0, 0, 0], "nose");
+  t.grid("n5-clear", (u, v) => lens(u, v, 0.053, 2.7), 12, 8, "nose", side < 0);
 }
 
 function bodyPanels(b, t) {
@@ -813,6 +913,7 @@ function bodyPanels(b, t) {
       "belly",
     );
 
+    frontCheek(t, s);
     const infill = [
       [666, 270],
       [703, 256],
@@ -1145,10 +1246,10 @@ function headAndWindscreen(t) {
         [719, 187, 54],
       ],
       upper = [
-        [673, 116, 0],
-        [672, 118, 18],
-        [670.5, 123, 30],
-        [669, 131, 39],
+        [673, 119, 0],
+        [672, 120.8, 18],
+        [670.5, 125, 30],
+        [669, 132.4, 39],
         [678, 140, 41],
       ];
     const rb = spline(base),
@@ -1309,6 +1410,13 @@ function headAndWindscreen(t) {
   );
 }
 
+// Kawasaki US quotes 28.7 in overall width and 44.1 in height. The mirror
+// bases remain on the fairing when reducing the sweep of the stalks.
+function mirrorStation([x, y, width], side) {
+  const travel = clamp((width - 57) / 90, 0, 1);
+  return [x, y + 9 * travel, side * (57 + (width - 57) * 0.861)];
+}
+
 function mirrorsAndControls(t) {
   for (const s of [-1, 1]) {
     t.orb(
@@ -1326,7 +1434,7 @@ function mirrorsAndControls(t) {
         [733, 162, 83],
         [738, 145, 104],
         [739, 139, 108],
-      ].map((p) => sidePt(p, s)),
+      ].map((p) => mirrorStation(p, s)),
       2.7,
       "nose",
     );
@@ -1337,7 +1445,7 @@ function mirrorsAndControls(t) {
         [733, 172, 69],
         [736, 160, 82],
         [739, 148, 99],
-      ].map((p) => sidePt(p, s)),
+      ].map((p) => mirrorStation(p, s)),
       1.05,
       "nose",
     );
@@ -1357,7 +1465,7 @@ function mirrorsAndControls(t) {
         [, rx, ry] = radii(u),
         ca = Math.cos(a),
         sa = Math.sin(a);
-      return sidePt(
+      return mirrorStation(
         [
           x + rx * Math.sign(ca) * Math.abs(ca) ** 0.7,
           y + ry * Math.sign(sa) * Math.abs(sa) ** 0.71,
@@ -1471,37 +1579,6 @@ function mirrorsAndControls(t) {
   }
   t.orb("n5-black", [633, 157, 58], [8.2, 9, 6], [0.15, 0, -0.14]);
   t.orb("n5-metal", [633, 150.6, 58], [7.3, 3, 6], [0.1, 0, -0.14]);
-  t.shell(
-    "n5-black",
-    [
-      [637, 191, 194, 7],
-      [656, 174, 194, 29],
-      [672, 171, 188, 34],
-      [689, 163, 186, 31],
-      [697, 167, 179, 22],
-      [701, 177, 179, 1],
-    ],
-    0.51,
-  );
-  t.grid(
-    "n5-clock",
-    (u, v) => [
-      lerp(653, 678, v) + 1.7 * Math.abs(2 * u - 1),
-      lerp(183, 172, v),
-      lerp(-24, 24, u) * (1 - 0.08 * v),
-    ],
-    20,
-    8,
-  );
-  for (let j = 0; j < 7; j++)
-    t.rod(
-      "n5-line",
-      [660 + j * 2, 180 - j * 0.75, -19],
-      [660 + j * 2, 180 - j * 0.75, -15 + j * 0.6],
-      0.45,
-      0.42,
-      8,
-    );
 }
 
 function rearHanger(t) {
@@ -1596,5 +1673,6 @@ export function buildNinja500Body(b) {
   bodyPanels(b, t);
   headAndWindscreen(t);
   mirrorsAndControls(t);
+  buildNinja500Instruments(b, t, world);
   rearHanger(t);
 }

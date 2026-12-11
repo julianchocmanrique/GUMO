@@ -1498,21 +1498,43 @@ function muffler(d) {
       ];
     };
     d.grid(key, Math.max(12, rows.length * 4), 40, fn);
-    for (const u of [0, 1])
-      d.grid(key, 1, 40, (a, v) => {
-        const p = fn(u, v),
-          r = rows[u ? rows.length - 1 : 0];
-        const cx = (r[0] + r[2]) * 0.5,
-          cy = (r[1] + r[3]) * 0.5;
-        return [
-          cx + (p[0] - cx) * a,
-          cy + (p[1] - cy) * a,
-          r[4] + (p[2] - r[4]) * a,
-        ];
-      });
+    return fn;
   }
-  sleeve("n5c-satincan", sections, 0.51);
-  sleeve(
+  function endFace(key, ring, reverse) {
+    const points = Array.from({ length: 40 }, (_, i) => at(ring(i / 40)));
+    const center = points
+      .reduce((sum, p) => sum.add(p), new THREE.Vector3())
+      .multiplyScalar(1 / 40);
+    const vertices = [
+      ...center.toArray(),
+      ...points.flatMap((p) => p.toArray()),
+    ];
+    const uv = [0.5, 0.5],
+      indices = [];
+    points.forEach((p, i) => {
+      const a = 1 + i,
+        b = 1 + ((i + 1) % points.length);
+      if (reverse) indices.push(0, b, a);
+      else indices.push(0, a, b);
+      uv.push(
+        0.5 + 0.5 * Math.cos((i * TAU) / 40),
+        0.5 + 0.5 * Math.sin((i * TAU) / 40),
+      );
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+    geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    d.add(key, geo);
+  }
+  function joinRings(key, edge, next) {
+    d.grid(key, 1, 40, (u, v) =>
+      edge(v).map((x, i) => THREE.MathUtils.lerp(x, next(v)[i], u)),
+    );
+  }
+  const barrel = sleeve("n5c-satincan", sections, 0.51);
+  const rolled = sleeve(
     "n5c-cap",
     [
       [218, 295, 190, 345, 66, 17.2],
@@ -1521,23 +1543,35 @@ function muffler(d) {
     ],
     0.57,
   );
-  // Rolled inward stainless rim surrounding the actual dark tailpipe mouth.
-  sleeve(
+  const rim = sleeve(
     "n5c-oxide",
     [
-      [214.8, 299.8, 193.1, 339.8, 66, 13.1],
-      [216.4, 300.9, 194.8, 341, 66, 13.1],
+      [215.1, 300, 193.6, 340.1, 66, 13.3],
+      [217, 301.6, 195.3, 341.4, 66, 13.1],
     ],
     0.62,
   );
-  sleeve(
+  const bore = sleeve(
     "n5c-recess",
     [
-      [213.2, 301.7, 195.2, 337.8, 66, 10.5],
-      [214.4, 302.5, 196.4, 338.4, 66, 10.4],
+      [215.7, 301.8, 195.9, 338.1, 66, 10.8],
+      [219.7, 304.6, 199.9, 340.9, 66, 10.2],
+      [228.7, 310.5, 208.9, 346.8, 65.5, 9.8],
     ],
-    0.7,
+    0.71,
   );
+  joinRings(
+    "n5c-cap",
+    (v) => rolled(0, v),
+    (v) => rim(0, v),
+  );
+  joinRings(
+    "n5c-oxide",
+    (v) => rim(0, v),
+    (v) => bore(0, v),
+  );
+  endFace("n5c-recess", (v) => bore(1, v), false);
+  endFace("n5c-satincan", (v) => barrel(1, v), true);
   const shield = [
     [
       [246, 310, 72],

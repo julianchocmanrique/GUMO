@@ -10,6 +10,7 @@ import { makeR6Wheel } from "./r6-studio-wheels.js";
 import { applyR62006Livery } from "./r6-2006-livery.js";
 import { applyR62006RunningDetails } from "./r6-2006-running-details.js";
 import { addR62006Cockpit } from "./r6-2006-cockpit.js";
+import { lengthInMillimetres } from "./motorcycle-routing.js";
 
 // Longitudinal stations are proportional to the 1,380 mm wheelbase. The drawing plane is X/Y; +Z is the rider's right.
 const UNIT = 1.38 / 590,
@@ -467,7 +468,7 @@ function resources(b, e) {
   b.decal("yamahaInk", "YAMAHA", "bold 135px Arial");
   b.decal("r6Ink", "R6", "italic bold 139px Arial");
 }
-function addWheels(b, e) {
+function addWheels(b, e, along) {
   for (const [front, x, y, r, w] of [
     [false, 168, 515 - 0.315 / UNIT, 0.315 / UNIT, 0.18],
     [true, 758, 515 - 0.3 / UNIT, 0.3 / UNIT, 0.12],
@@ -481,6 +482,7 @@ function addWheels(b, e) {
       frontRotor: e.rotor,
     });
     wheel.position.copy(V(x, y, 0));
+    wheel.scale.x = 1 / along;
     b.root.add(wheel);
   }
 }
@@ -2203,10 +2205,12 @@ export function createR6StudioBike(m) {
   const b = studioBuilder();
   const e = r6Edition(Number(m.year));
   const detailed2006 = Number(m.year) === 2006;
+  const mm = lengthInMillimetres(m.specs?.["Distancia entre ejes"]);
+  const along = mm >= 1300 && mm <= 1450 ? mm / 1380 : 1;
   resources(b, e);
   b.material("steelHose", 0x454749, 0.51, 0.46);
   b.material("reservoir", 0xc4baa0, 0.09, 0.43);
-  addWheels(b, e);
+  addWheels(b, e, along);
   chassis(b, detailed2006);
   engineAndExhaust(b, e);
   suspension(b, e);
@@ -2226,20 +2230,11 @@ export function createR6StudioBike(m) {
     applyR62006Livery(b);
   }
   b.finish();
-  const specBase = m.specs?.["Distancia entre ejes"];
-  const mm =
-    specBase &&
-    Number(
-      String(specBase)
-        .replace(/[.,](?=\d{3})/g, "")
-        .match(/\d{4}/)?.[0],
-    );
-  if (mm >= 1300 && mm <= 1450) b.root.scale.x = mm / 1380;
+  b.root.scale.x = along;
   b.root.name = `Yamaha YZF-R6 ${m.year} · ${e.name}`;
   return {
     root: b.root,
     parts: b.parts,
-    turntable: detailed2006,
     studioLighting: detailed2006 ? "neutral" : undefined,
     description: detailed2006
       ? "Yamaha YZF-R6 2006 · Blanco y rojo. Reconstrucción de la familia 2C0 con carenado bicolor, cuadro de instrumentos y detalles de cadena y basculante. El filete de los rines y la cadena dorada forman parte del acabado personalizado."

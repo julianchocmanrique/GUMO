@@ -367,22 +367,35 @@ function containDistance(root, target, direction, camera) {
     rightEdge = 0,
     top = 0,
     bottom = 0;
+  function includePoint(matrix) {
+    point.applyMatrix4(matrix).sub(target);
+    const depth = point.dot(direction);
+    const horizontal = point.dot(right) / (tan * camera.aspect);
+    const vertical = point.dot(up) / tan;
+    rightEdge = Math.max(rightEdge, depth + horizontal);
+    left = Math.max(left, depth - horizontal);
+    top = Math.max(top, depth + vertical);
+    bottom = Math.max(bottom, depth - vertical);
+  }
   // Frame actual surfaces: a whole-bike bounding box overestimates empty air around the wheels.
   root.traverse((obj) => {
     const vertices = obj.isMesh && obj.geometry?.attributes.position;
     if (!vertices || !obj.visible) return;
+    if (obj.isInstancedMesh) {
+      // The unit mesh used by each instance can be much larger than its mounted shape.
+      if (!obj.boundingBox) obj.computeBoundingBox();
+      const { min, max } = obj.boundingBox;
+      for (const x of [min.x, max.x])
+        for (const y of [min.y, max.y])
+          for (const z of [min.z, max.z]) {
+            point.set(x, y, z);
+            includePoint(obj.matrixWorld);
+          }
+      return;
+    }
     for (let i = 0; i < vertices.count; i++) {
-      point
-        .fromBufferAttribute(vertices, i)
-        .applyMatrix4(obj.matrixWorld)
-        .sub(target);
-      const depth = point.dot(direction);
-      const horizontal = point.dot(right) / (tan * camera.aspect);
-      const vertical = point.dot(up) / tan;
-      rightEdge = Math.max(rightEdge, depth + horizontal);
-      left = Math.max(left, depth - horizontal);
-      top = Math.max(top, depth + vertical);
-      bottom = Math.max(bottom, depth - vertical);
+      point.fromBufferAttribute(vertices, i);
+      includePoint(obj.matrixWorld);
     }
   });
   const distance = Math.max(left, rightEdge, top, bottom) * 1.095;
@@ -409,6 +422,14 @@ function createWebGLStudioRenderer() {
   ]) {
     const canvas = document.createElement("canvas");
     let context;
+    let reason;
+    canvas.addEventListener(
+      "webglcontextcreationerror",
+      (event) => {
+        reason = event.statusMessage;
+      },
+      { once: true },
+    );
     try {
       context = canvas.getContext("webgl2", {
         alpha: true,
@@ -422,9 +443,15 @@ function createWebGLStudioRenderer() {
           alpha: true,
           antialias,
         });
-    } catch {
+    } catch (error) {
       context?.getExtension("WEBGL_lose_context")?.loseContext();
+      reason = error.message;
     }
+    console.info("GUMO: no se pudo iniciar WebGL2", {
+      powerPreference,
+      antialias,
+      reason,
+    });
   }
   return null;
 }
@@ -439,7 +466,7 @@ function startStudio(
   preparedBike,
   paintSuffix,
 ) {
-  if (preparedBike) resources.push(() => preparedBike.dispose());
+  resources.push(() => preparedBike.dispose());
   const listen = new AbortController();
   resources.push(() => listen.abort());
   const on = (target, type, handler) =>
@@ -502,10 +529,9 @@ function startStudio(
       software ? 2 : softwareGpu ? 1 : 1.8,
     ),
   );
-  const bike = preparedBike || createPaintableBike(moto);
+  const bike = preparedBike;
   const neutralStudio = bike.studioLighting === "neutral";
   stage.classList.toggle("gpaint-neutral", neutralStudio);
-  if (!preparedBike) resources.push(() => bike.dispose());
   scene.add(bike.root);
   const parts = new Map(bike.parts.map((part) => [part.id, part]));
   if (!parts.size) throw Error("El modelo carece de piezas pintables.");
@@ -701,7 +727,8 @@ function startStudio(
     const wheelCount = [0, 0];
     const vertex = new THREE.Vector3();
     bike.root.traverse((obj) => {
-      const verts = obj.isMesh && obj.geometry?.attributes.position;
+      const verts =
+        obj.isMesh && !obj.isInstancedMesh && obj.geometry?.attributes.position;
       if (!verts) return;
       for (let i = 0; i < verts.count; i++) {
         vertex.fromBufferAttribute(verts, i).applyMatrix4(obj.matrixWorld);
@@ -863,26 +890,19 @@ function startStudio(
           : new THREE.Vector3(0.55, 0.235, 1);
   const presets = [
     ["Tres cuartos", "3/4", threeQuarter.normalize()],
-    ["Vista de perfil", "Perfil", new THREE.Vector3(0, 0.095, 1).normalize()],
-    ["Frontal", "Frente", new THREE.Vector3(1, 0.115, 0.002).normalize()],
     [
-      "Vista trasera",
-      "Trasera",
-      new THREE.Vector3(-0.925, 0.21, -0.37).normalize(),
-    ],
-  ];
-  if (isNinja500 || isR62006 || isR62014) {
-    presets[1] = [
-      "Perfil derecho · Escape",
+      "Perfil derecho",
       "Perfil der.",
       new THREE.Vector3(0, 0.026, 1).normalize(),
-    ];
-    presets.splice(2, 0, [
-      "Perfil izquierdo · Cadena",
+    ],
+    [
+      "Perfil izquierdo",
       "Perfil izq.",
       new THREE.Vector3(0, 0.026, -1).normalize(),
-    ]);
-  }
+    ],
+    ["Frontal", "Frente", new THREE.Vector3(1, 0.115, 0.002).normalize()],
+    ["Vista trasera", "Trasera", new THREE.Vector3(-1, 0.115, 0).normalize()],
+  ];
   const openingView = presets[0][2];
   let currentPreset = 0,
     referenceDistance = 0;
@@ -933,15 +953,17 @@ function startStudio(
   function resize() {
     const width = Math.round(stage.clientWidth),
       height = Math.round(stage.clientHeight);
+    if (!width || !height) {
+      stopSpin();
+      return;
+    }
     const scale = software
       ? Math.min(window.devicePixelRatio || 1, 2)
       : renderer.getPixelRatio();
     if (
-      !width ||
-      !height ||
-      (width === previousWidth &&
-        height === previousHeight &&
-        scale === previousScale)
+      width === previousWidth &&
+      height === previousHeight &&
+      scale === previousScale
     )
       return;
     previousWidth = width;
@@ -1052,7 +1074,7 @@ function startStudio(
     cameraBar.append(b);
     on(b, "click", action);
   }
-  if (bike.turntable) {
+  if (bike.turntable !== false) {
     spinButton = iconButton(
       "Giro automático 360°",
       "play",
@@ -1431,7 +1453,7 @@ function startStudio(
   if (!software)
     on(canvas, "webglcontextlost", (e) => {
       e.preventDefault();
-      renderFailed();
+      renderFailed(new Error("Contexto WebGL2 perdido"));
     });
   refreshColors();
   resize();
@@ -1511,10 +1533,15 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
     }
     host.replaceChildren();
   }
-  function fallback(error) {
+  function fallback(error, loadingModel = false) {
     if (closed) return;
     if (error)
-      console.warn("GUMO: el visor compatible no pudo dibujar la moto.", error);
+      console.warn(
+        loadingModel
+          ? "GUMO: falló la carga de la geometría"
+          : "GUMO: falló el visor compatible",
+        error,
+      );
     clear();
     const box = element("div", "gpaint-fallback");
     const preview = element("div", "gpaint-fallback-preview");
@@ -1523,7 +1550,9 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
     const detail = element(
       "p",
       "",
-      "En Chrome puedes activar la aceleración gráfica en Configuración → Sistema y reiniciar el navegador.",
+      loadingModel
+        ? "La geometría de esta edición no pudo cargarse. Puedes volver a intentar o abrir las fotografías disponibles."
+        : "En Chrome puedes activar la aceleración gráfica en Configuración → Sistema y reiniciar el navegador.",
     );
     const actions = element("div", "gpaint-fallback-actions");
     const retry = element("button", "gpaint-retry", "Volver a intentar");
@@ -1570,6 +1599,18 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
       prepared?.dispose();
       return;
     }
+    const optionalWasChosen = variant?.value === "previous";
+    const useOptional = optionalWasChosen && Boolean(prepared);
+    try {
+      prepared ??= await createPaintableBike(moto);
+    } catch (error) {
+      if (token === sequence) fallback(error, true);
+      return;
+    }
+    if (closed || token !== sequence) {
+      prepared.dispose();
+      return;
+    }
     let renderer;
     let software = forceSoftware;
     try {
@@ -1594,12 +1635,14 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
     const handleFailure = (error) => {
       if (closed || token !== sequence) return;
       if (software) fallback(error);
-      else start(true);
+      else {
+        console.info("GUMO: se activa el modo compatible", error);
+        start(true);
+      }
     };
     loading.remove();
     try {
-      const attemptedOptional = variant?.value === "previous";
-      if (attemptedOptional && !prepared) variant.value = "current";
+      if (optionalWasChosen && !useOptional) variant.value = "current";
       startStudio(
         host,
         moto,
@@ -1608,9 +1651,9 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
         software,
         handleFailure,
         prepared,
-        attemptedOptional && prepared ? ":previous" : "",
+        useOptional ? ":previous" : "",
       );
-      if (attemptedOptional && !prepared)
+      if (optionalWasChosen && !useOptional)
         host.querySelector(".gpaint-live").textContent =
           "Se abrió la reconstrucción de " +
           moto.year +
