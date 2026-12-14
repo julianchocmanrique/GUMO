@@ -299,7 +299,7 @@ function chain(b, rear) {
   }
 }
 
-export function applyR62006RunningDetails(b) {
+export function applyR62006RunningDetails(b, { stock = false } = {}) {
   for (const [id, col, metal, rough] of [
     ["r06Graphite", 0x3a3c40, 0.62, 0.43],
     ["r06Weld", 0x505254, 0.55, 0.44],
@@ -313,6 +313,10 @@ export function applyR62006RunningDetails(b) {
   const rear = b.root.getObjectByName("Rueda trasera YZF-R6");
   const front = b.root.getObjectByName("Rueda delantera YZF-R6");
   if (rear) chain(b, rear);
+  if (stock) {
+    b.mats.r06ChainGold.color.setHex(0x77766d);
+    return;
+  }
   for (const [wheel, halfWidth, id] of [
     [rear, 0.0702, "rear-rim"],
     [front, 0.0462, "front-rim"],

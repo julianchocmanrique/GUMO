@@ -60,7 +60,7 @@ function revolve(profile, segments = 112) {
   return geometry;
 }
 
-function tyreRubber(front) {
+function tyreRubber(front, marking) {
   if (typeof document === "undefined") return metal(0x35373a, 0.66, 0.02);
   const canvas = document.createElement("canvas");
   canvas.width = 2048;
@@ -142,9 +142,7 @@ function tyreRubber(front) {
     for (let k = 0; k < 3; k++) {
       const word =
         k === 0
-          ? front
-            ? "120/70  ZR 17  M/C"
-            : "180/55  ZR 17  M/C"
+          ? (marking ?? (front ? "120/70  ZR 17  M/C" : "180/55  ZR 17  M/C"))
           : k === 1
             ? "RADIAL  ·  TUBELESS"
             : "ROTATION   ›";
@@ -244,7 +242,16 @@ function radialPoses(count, radius, z, offset = 0) {
   });
 }
 
-function castWheel(group, front, bead, width, paint, spokes, spokeWidth) {
+function castWheel(
+  group,
+  front,
+  bead,
+  width,
+  paint,
+  spokes,
+  spokeWidth,
+  spokeLayout,
+) {
   const id = front ? "front-rim" : "rear-rim";
   const half = width * (front ? 0.385 : 0.39);
   const profile = [
@@ -279,26 +286,52 @@ function castWheel(group, front, bead, width, paint, spokes, spokeWidth) {
     [bead - 0.027, 0.135, 0.013, 0.01],
     [bead - 0.015, 0.15, 0.02, 0.006],
   ];
+  const arms =
+    spokeLayout === "split"
+      ? [
+          stations.slice(0, 3),
+          [
+            [0.085, 0, 0.01, 0.014],
+            [0.143, 0.15, 0.008, 0.013],
+            [bead - 0.015, 0.245, 0.012, 0.006],
+          ],
+          [
+            [0.085, 0, 0.01, 0.014],
+            [0.143, -0.12, 0.008, 0.013],
+            [bead - 0.015, -0.195, 0.012, 0.006],
+          ],
+        ]
+      : [
+          stations.map(([r, tilt, w, depth]) => [
+            r,
+            spokeLayout === "tangential" ? tilt * 2.65 : tilt,
+            w,
+            depth,
+          ]),
+        ];
   for (let i = 0; i < spokes; i++) {
     const points = [],
       indices = [],
       startAngle = (i * TAU) / spokes + 0.07;
-    for (let j = 0; j < stations.length; j++) {
-      const [r, tilt, halfWidth, depth] = stations[j];
-      const a = startAngle + tilt,
-        x = Math.cos(a),
-        y = Math.sin(a);
-      const faces = 8;
-      for (let k = 0; k < faces; k++) {
-        const phi = (k / faces) * TAU;
-        const along =
-          Math.cos(phi) * halfWidth * spokeWidth * (spokes === 3 ? 1.6 : 1);
-        const z = Math.sin(phi) * (depth + (front ? 0.004 : 0.006));
-        points.push(r * x - along * y, r * y + along * x, z);
-        if (!j) continue;
-        const a0 = (j - 1) * faces + k,
-          b = (j - 1) * faces + ((k + 1) % faces);
-        indices.push(a0, b, a0 + faces, b, b + faces, a0 + faces);
+    for (const arm of arms) {
+      const offset = points.length / 3;
+      for (let j = 0; j < arm.length; j++) {
+        const [r, tilt, halfWidth, depth] = arm[j];
+        const a = startAngle + tilt,
+          x = Math.cos(a),
+          y = Math.sin(a);
+        const faces = 8;
+        for (let k = 0; k < faces; k++) {
+          const phi = (k / faces) * TAU;
+          const along =
+            Math.cos(phi) * halfWidth * spokeWidth * (spokes === 3 ? 1.6 : 1);
+          const z = Math.sin(phi) * (depth + (front ? 0.004 : 0.006));
+          points.push(r * x - along * y, r * y + along * x, z);
+          if (!j) continue;
+          const a0 = offset + (j - 1) * faces + k,
+            b = offset + (j - 1) * faces + ((k + 1) % faces);
+          indices.push(a0, b, a0 + faces, b, b + faces, a0 + faces);
+        }
       }
     }
     const geometry = new THREE.BufferGeometry();
@@ -639,11 +672,15 @@ export function makeR6Wheel({
   spokeWidth = 1,
   frontRotor = 0.155,
   rearRotor = 0.11,
+  frontRotorSides = [1, -1],
+  tyreMarking,
+  spokeLayout = "single",
+  bead = 0.2159,
+  finalDrive = "chain",
 }) {
   const group = new THREE.Group();
   group.name = front ? "Rueda delantera YZF-R6" : "Rueda trasera YZF-R6";
-  const bead = 0.2159,
-    half = width / 2,
+  const half = width / 2,
     height = radius - bead;
   const side = [
     [0.78, 0],
@@ -670,10 +707,10 @@ export function makeR6Wheel({
   surface(
     group,
     revolve(profile, 144),
-    tyreRubber(front),
+    tyreRubber(front, tyreMarking),
     "Neumático radial con surcos y flancos",
   );
-  castWheel(group, front, bead, width, paint, spokes, spokeWidth);
+  castWheel(group, front, bead, width, paint, spokes, spokeWidth, spokeLayout);
 
   const mat = {
     track: brushedTrack(front ? frontRotor : rearRotor),
@@ -687,11 +724,11 @@ export function makeR6Wheel({
     sprocket: metal(0x787a78, 0.47, 0.72),
   };
   if (front) {
-    brake(group, true, 1, 0.067, mat, frontRotor);
-    brake(group, true, -1, 0.067, mat, frontRotor);
+    for (const side of frontRotorSides)
+      brake(group, true, side, 0.067, mat, frontRotor);
   } else {
     brake(group, false, 1, width * 0.48, mat, rearRotor);
-    sprocket(group, width, mat);
+    if (finalDrive === "chain") sprocket(group, width, mat);
   }
   return group;
 }

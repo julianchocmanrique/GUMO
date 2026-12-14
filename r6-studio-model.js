@@ -450,7 +450,7 @@ function resources(b, e) {
   b.material("intake", 0x111822, 0.16, 0.49);
   b.material("projector", 0x435362, 0.43, 0.19);
   const optical = b.material("opticsPhoto", 0x526477, 0.24, 0.31);
-  if (e.body !== "BN6") b.reflectorPhoto(optical);
+  if (e.body !== "BN6" && !e.periodBody) b.reflectorPhoto(optical);
   if (e.body !== "2C0") {
     b.material("editionStripe", e.ink, 0.27, 0.32);
     b.material("tailLens", 0x9a1a28, 0.14, 0.22);
@@ -471,7 +471,13 @@ function resources(b, e) {
 function addWheels(b, e, along) {
   for (const [front, x, y, r, w] of [
     [false, 168, 515 - 0.315 / UNIT, 0.315 / UNIT, 0.18],
-    [true, 758, 515 - 0.3 / UNIT, 0.3 / UNIT, 0.12],
+    [
+      true,
+      758,
+      515 - (e.frontRadius || 0.3) / UNIT,
+      (e.frontRadius || 0.3) / UNIT,
+      0.12,
+    ],
   ]) {
     const wheel = makeR6Wheel({
       front,
@@ -479,8 +485,14 @@ function addWheels(b, e, along) {
       width: w,
       paint: b.mats[front ? "front-rim" : "rear-rim"],
       spokes: e.spokes,
+      tyreMarking: front ? e.frontMarking : undefined,
       frontRotor: e.rotor,
     });
+    if (front && e.pistonCap)
+      wheel.traverse((node) => {
+        if (node.name === "Tapa de pistón")
+          node.material.color.setHex(e.pistonCap);
+      });
     wheel.position.copy(V(x, y, 0));
     wheel.scale.x = 1 / along;
     b.root.add(wheel);
@@ -750,7 +762,7 @@ function tankAndTail(b) {
     0.7,
   );
 }
-function fairings(b) {
+function fairings(b, e) {
   // Dark inner moldings close the lower cowling. A solid undertray sits above both exterior returns.
   b.loft(
     "innerCowl",
@@ -1013,26 +1025,64 @@ function fairings(b) {
       34,
       4,
     );
-    // Four diagonal graphic strips follow the actual curved fairing instead of a flat billboard.
-    for (const [u0, u1, v0, v1, ink, lean] of [
-      [0.356, 0.412, 0.012, 0.965, "silverInk", 0.085],
-      [0.416, 0.463, 0.025, 0.975, "white", 0.095],
-      [0.477, 0.503, 0.092, 0.92, "white", 0.08],
-      [0.51, 0.529, 0.15, 0.86, "white", 0.065],
-    ]) {
+    if (e?.stock2C0) {
+      // The 2007 blue side blade carries a single long silver flash with a narrow lower keyline.
       b.grid(
-        ink,
+        "silverInk",
         (u, v) => {
-          const pos = blade(u0 + (u1 - u0) * u + lean * v, v0 + (v1 - v0) * v);
-          pos.z += s * 0.47 * UNIT;
-          return pos;
+          const start = 0.19 + 0.68 * u,
+            mid = 0.29 + 0.13 * u + 0.13 * (1 - u) * (1 - u);
+          const point = blade(
+            start,
+            mid + (v - 0.5) * (0.47 * Math.sin(Math.PI * u) ** 0.72 + 0.012),
+          );
+          point.z += s * 0.0016;
+          return point;
         },
-        12,
-        14,
+        44,
+        8,
         { owner: k },
       );
-    }
-    b.overlay("r6Ink", blade, 0.635, 0.83, 0.47, 0.89, s, k, 0.58);
+      b.grid(
+        "white",
+        (u, v) => {
+          const point = blade(
+            0.33 + 0.56 * u,
+            0.65 - 0.13 * u + v * (0.028 + 0.04 * Math.sin(Math.PI * u)),
+          );
+          point.z += s * 0.0017;
+          return point;
+        },
+        27,
+        3,
+        { owner: k },
+      );
+    } else
+      // Four diagonal graphic strips follow the actual curved fairing instead of a flat billboard.
+      for (const [u0, u1, v0, v1, ink, lean] of [
+        [0.356, 0.412, 0.012, 0.965, "silverInk", 0.085],
+        [0.416, 0.463, 0.025, 0.975, "white", 0.095],
+        [0.477, 0.503, 0.092, 0.92, "white", 0.08],
+        [0.51, 0.529, 0.15, 0.86, "white", 0.065],
+      ]) {
+        b.grid(
+          ink,
+          (u, v) => {
+            const pos = blade(
+              u0 + (u1 - u0) * u + lean * v,
+              v0 + (v1 - v0) * v,
+            );
+            pos.z += s * 0.47 * UNIT;
+            return pos;
+          },
+          12,
+          14,
+          { owner: k },
+        );
+      }
+    if (e?.stock2C0)
+      b.overlay("r6Ink", blade, 0.3, 0.48, 0.42, 0.87, s, k, 0.58);
+    else b.overlay("r6Ink", blade, 0.635, 0.83, 0.47, 0.89, s, k, 0.58);
     b.grid(
       "white",
       (u, v) => {
@@ -1892,7 +1942,8 @@ function engineAndExhaust(b, e) {
     10,
     21,
   );
-  if (e.body !== "2C0") generationMuffler(b, e);
+  if (e.mufflerBody) e.mufflerBody(b, e);
+  else if (e.body !== "2C0") generationMuffler(b, e);
   else {
     b.rod("blackGloss", [389, 405, 54], [323, 376, 64], 14, 24, 36);
     b.rod("muffler", [323, 377, 62], [208, 342, 59], 23.0, 23.0, 48);
@@ -1963,12 +2014,15 @@ function suspension(b, e) {
       1.6,
       26,
     );
-    b.box("amber", [733, 344, s * 47], [6.2, 19, 2.8], 0.39);
-    b.box("black", [731.5, 344, s * 44], [8.8, 21, 2.4], 0.39);
+    if (!e.periodBody || !e.race) {
+      b.box("amber", [733, 344, s * 47], [6.2, 19, 2.8], 0.39);
+      b.box("black", [731.5, 344, s * 44], [8.8, 21, 2.4], 0.39);
+    }
   }
   b.box("frameDark", [667, 195, 0], [21, 13, 88], 0.43);
   b.box("frame", [643, 143, 0], [23, 9.5, 91], 0.43);
   b.rod("chrome", [758, 387, -48], [758, 387, 48], 4.1, 4.1, 24);
+  const zinc = e.frontRadius ? (0.3 - e.frontRadius) / UNIT : 0;
   // Deep front fender: crown, painted side flares, and the separate matte rear extension.
   b.grid(
     "fender",
@@ -1978,7 +2032,7 @@ function suspension(b, e) {
         rad = 132.4 + 6.8 * Math.sqrt(Math.max(0, 1 - z * z));
       return V(
         758 + Math.cos(a) * rad,
-        387 - Math.sin(a) * rad,
+        387 + zinc * 1.35 - Math.sin(a) * rad,
         29.6 * z * (0.89 + 0.11 * Math.sin(u * PI)),
       );
     },
@@ -2055,7 +2109,11 @@ function suspension(b, e) {
       const a = 2.26 + u * 0.67,
         z = (v - 0.5) * 2,
         rad = 133 + 5 * (1 - z * z);
-      return V(758 + Math.cos(a) * rad, 387 - Math.sin(a) * rad, z * 30);
+      return V(
+        758 + Math.cos(a) * rad,
+        387 + zinc * 1.35 - Math.sin(a) * rad,
+        z * 30,
+      );
     },
     18,
     8,
@@ -2106,7 +2164,7 @@ function controlsAndEquipment(b, e, detailed2006) {
   b.rod("reservoir", [647, 100, 65], [647, 82, 65], 7.8, 8.7, 24);
   b.rod("black", [647, 83, 65], [647, 79, 65], 9.0, 9, 28);
   if (detailed2006) addR62006Cockpit(b);
-  else {
+  else if (!e.periodBody) {
     b.box("black", [677, 134, 0], [20, 24, 62], -0.46);
     b.ball("black", [673, 126, 7], [11, 15, 27], [0, 0, 0.3]);
     b.ball("display", [667, 122, 7], [6.3, 9.9, 21], [0, 0, 0.3]);
@@ -2138,7 +2196,7 @@ function controlsAndEquipment(b, e, detailed2006) {
     29,
     12,
   );
-  if (!e.race) {
+  if (!e.race && !e.periodBody) {
     for (const s of [-1, 1]) {
       b.tube(
         "alu",
@@ -2176,6 +2234,7 @@ function controlsAndEquipment(b, e, detailed2006) {
   b.rod("silverInk", [469, 366, 62], [449, 369, 65], 1.5);
   b.rod("reservoir", [380, 273, 35], [380, 255, 35], 5, 6.8, 24);
   b.rod("black", [380, 256, 35], [380, 253, 35], 7.0, 7.0, 24);
+  if (e.periodBody) return;
   // Tank badges follow the curved flank. Their small raised rings and three tuning forks catch the studio light.
   for (const s of [-1, 1]) {
     const x = 497,
@@ -2201,22 +2260,25 @@ function controlsAndEquipment(b, e, detailed2006) {
     }
   }
 }
-export function createR6StudioBike(m) {
+export function createR6StudioBike(m, study) {
   const b = studioBuilder();
-  const e = r6Edition(Number(m.year));
+  const e = { ...r6Edition(Number(m.year)), ...study };
   const detailed2006 = Number(m.year) === 2006;
-  const mm = lengthInMillimetres(m.specs?.["Distancia entre ejes"]);
+  const mm =
+    e.wheelbase || lengthInMillimetres(m.specs?.["Distancia entre ejes"]);
   const along = mm >= 1300 && mm <= 1450 ? mm / 1380 : 1;
   resources(b, e);
   b.material("steelHose", 0x454749, 0.51, 0.46);
   b.material("reservoir", 0xc4baa0, 0.09, 0.43);
+  if (e.configure) e.configure(b, e);
   addWheels(b, e, along);
-  chassis(b, detailed2006);
+  chassis(b, detailed2006 || e.stock2C0);
   engineAndExhaust(b, e);
   suspension(b, e);
-  if (e.body === "2C0") {
+  if (e.periodBody) e.periodBody(b, e);
+  else if (e.body === "2C0") {
     tankAndTail(b);
-    fairings(b);
+    fairings(b, e);
     face(b);
   } else {
     generationTailAndTank(b, e);
@@ -2224,11 +2286,13 @@ export function createR6StudioBike(m) {
     if (e.body === "13S") face(b);
     else generationFace(b, e, screenAndMirrors);
   }
-  controlsAndEquipment(b, e, detailed2006);
+  controlsAndEquipment(b, e, detailed2006 || e.stock2C0);
+  if (e.stock2C0) applyR62006RunningDetails(b, { stock: true });
   if (detailed2006) {
     applyR62006RunningDetails(b);
     applyR62006Livery(b);
   }
+  if (e.finalize) e.finalize(b, e);
   b.finish();
   b.root.scale.x = along;
   b.root.name = `Yamaha YZF-R6 ${m.year} · ${e.name}`;

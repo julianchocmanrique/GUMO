@@ -68,6 +68,7 @@ let comparison,
   library,
   photos = {},
   catalogViews = {},
+  posterRevisions = {},
   disposePhotos,
   saved = new Set(),
   current,
@@ -198,7 +199,12 @@ function related() {
 const studioPoster = (m) =>
   m.visualMode === "documentary"
     ? currentPhoto(m)
-    : "assets/studio/catalog/" + encodeURIComponent(m.id) + ".webp";
+    : "assets/studio/catalog/" +
+      encodeURIComponent(m.id) +
+      ".webp" +
+      (posterRevisions[m.id]
+        ? "?rev=" + encodeURIComponent(posterRevisions[m.id])
+        : "");
 function currentPhoto(m) {
   return photos[m.id]?.file || m.image || photos[m.id]?.url || "";
 }
@@ -2145,9 +2151,10 @@ async function start() {
       getJson("reportes-r6.json"),
       getJson("assets/media/catalog-views.json"),
     ]);
-  try {
-    photos = await getJson("assets/media/catalog-photos.json");
-  } catch {}
+  [photos, posterRevisions] = await Promise.all([
+    getJson("assets/media/catalog-photos.json").catch(() => ({})),
+    getJson("assets/studio/catalog-revisions.json").catch(() => ({})),
+  ]);
   const editions = r6Years().map(buildR6),
     front = editions.find((m) => m.id === defaultId);
   const opening = [

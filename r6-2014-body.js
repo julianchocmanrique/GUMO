@@ -1,6 +1,7 @@
 // Yamaha 2014 Team Yamaha Blue/White. Coordinates are stations on the 800 px right
 // elevation; cross-sections and the face are registered to the front and rear views.
 import * as T from "./vendor/three.module.js";
+import { draw13SFinish } from "./r6-13s-finish.js";
 
 const unit = 1.375 / 509;
 const W = ([x, y, z = 0]) =>
@@ -47,7 +48,7 @@ function station(rows, x, column = 1) {
   );
 }
 
-function drafts(b) {
+export function r6PanelDrafts(b, projectPoint = W, componentScale = unit) {
   function mesh(key, pos, norm, uv, indices, owner) {
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
@@ -65,7 +66,7 @@ function drafts(b) {
       for (let i = 0; i <= nu; i++) {
         const u = i / nu,
           v = j / nv;
-        pos.push(...W(sample(u, v)).toArray());
+        pos.push(...projectPoint(sample(u, v)).toArray());
         uv.push(u, 1 - v);
         if (i < nu && j < nv) {
           const a = j * (nu + 1) + i,
@@ -97,9 +98,13 @@ function drafts(b) {
     function vertex([x, y]) {
       const hash = Math.round(x * 20000) + "," + Math.round(y * 20000);
       if (vertices.has(hash)) return vertices.get(hash);
-      const p = W(project(x, y));
-      const dx = W(project(x + 0.035, y)).sub(W(project(x - 0.035, y)));
-      const dy = W(project(x, y + 0.035)).sub(W(project(x, y - 0.035)));
+      const p = projectPoint(project(x, y));
+      const dx = projectPoint(project(x + 0.035, y)).sub(
+        projectPoint(project(x - 0.035, y)),
+      );
+      const dy = projectPoint(project(x, y + 0.035)).sub(
+        projectPoint(project(x, y - 0.035)),
+      );
       const n = dx.cross(dy).normalize();
       if (flip) n.negate();
       const id = pos.length / 3;
@@ -210,12 +215,17 @@ function drafts(b) {
     return sample;
   }
   function rod(key, a, z, r, r2 = r, owner = key, seg = 16) {
-    const start = W(a),
-      end = W(z),
+    const start = projectPoint(a),
+      end = projectPoint(z),
       v = end.clone().sub(start);
     const m = b.add(
       key,
-      new T.CylinderGeometry(r2 * unit, r * unit, v.length(), seg),
+      new T.CylinderGeometry(
+        r2 * componentScale,
+        r * componentScale,
+        v.length(),
+        seg,
+      ),
       owner,
     );
     m.position.copy(start).lerp(end, 0.5);
@@ -226,9 +236,9 @@ function drafts(b) {
     return b.add(
       key,
       new T.TubeGeometry(
-        new T.CatmullRomCurve3(p.map(W)),
+        new T.CatmullRomCurve3(p.map(projectPoint)),
         Math.max(9, p.length * 5),
-        r * unit,
+        r * componentScale,
         8,
         false,
       ),
@@ -237,8 +247,8 @@ function drafts(b) {
   }
   function orb(key, p, r, rot = [0, 0, 0], owner = key) {
     const m = b.add(key, new T.SphereGeometry(1, 28, 18), owner);
-    m.position.copy(W(p));
-    m.scale.set(...r.map((v) => v * unit));
+    m.position.copy(projectPoint(p));
+    m.scale.set(...r.map((v) => v * componentScale));
     m.rotation.set(...rot);
     return m;
   }
@@ -1083,7 +1093,7 @@ function fairings(b, d) {
   return { fairWidth, lower, sideWing };
 }
 
-function addGraphics(b, d, tank, lower) {
+function addGraphics(b, d, tank, lower, annual) {
   if (typeof document === "undefined") return;
   function ink(name, width, height, render) {
     const canvas = document.createElement("canvas");
@@ -1105,7 +1115,7 @@ function addGraphics(b, d, tank, lower) {
     });
   }
   ink("wordmark", 768, 148, (c, w, h) => {
-    c.fillStyle = "#f7f7f5";
+    c.fillStyle = annual?.letters || "#f7f7f5";
     c.font = "900 139px Arial";
     c.textAlign = "center";
     c.textBaseline = "middle";
@@ -2059,12 +2069,34 @@ function rearLights(b, d) {
   });
 }
 
-export function buildR62014Body(b) {
+// The annual bodies keep the physical mouldings. The small islands below belong
+// to the 2014 US graphics package and are replaced by the artwork of each market.
+function yearDrafts(base) {
+  const livery = new Set(["r14-blue", "r14-pearl", "r14-navy", "r14-stripe"]);
+  return {
+    ...base,
+    panel(key, side, outline, width, options) {
+      if (!livery.has(key))
+        return base.panel(key, side, outline, width, options);
+      if (key === "r14-blue" && options?.owner === "tail" && options.depth)
+        return base.panel("tail", side, outline, width, options);
+    },
+    trim(key, ...args) {
+      if (!livery.has(key)) return base.trim(key, ...args);
+    },
+    tube(key, ...args) {
+      if (key !== "r14-stripe") return base.tube(key, ...args);
+    },
+  };
+}
+export function buildR62014Body(b, annual) {
   materials(b);
-  const d = drafts(b);
+  const raw = r6PanelDrafts(b);
+  const d = annual ? yearDrafts(raw) : raw;
   const tank = tankAndSeats(b, d);
-  const { lower } = fairings(b, d);
-  addGraphics(b, d, tank, lower);
+  const maps = fairings(b, d);
+  if (annual) draw13SFinish(b, raw, annual, tank, maps);
+  addGraphics(b, d, tank, maps.lower, annual);
   frontCowl(b, d);
   cockpit(b, d);
   rearLights(b, d);

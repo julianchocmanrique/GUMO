@@ -201,7 +201,11 @@ export function makeKoveWheel(
   width,
   bead,
   adventure = false,
-  { frontDisc = 0.16, rearDisc = 0.12 } = {},
+  {
+    frontDisc = adventure ? 0.16 : 0.15,
+    rearDisc = 0.12,
+    streetTread = false,
+  } = {},
 ) {
   const group = new THREE.Group();
   group.name = front
@@ -213,7 +217,7 @@ export function makeKoveWheel(
     return m;
   };
   // Elliptical radial tire section around a 21/18-inch bead seat.
-  const baseRadius = radius - (adventure ? 0.004 : 0.011),
+  const baseRadius = radius - (streetTread ? 0.001 : adventure ? 0.004 : 0.011),
     side = width / 2;
   const section = [
     [-0.76, 0],
@@ -241,7 +245,7 @@ export function makeKoveWheel(
   mesh("rallyRubber", tireG).name = "Carcasa del neumático";
   // Alternating crown and shoulder blocks: broad truncated, chamfered lugs
   // follow the radial profile; the narrow front uses a different tread pitch.
-  const rows = adventure ? 48 : front ? 43 : 37,
+  const rows = streetTread ? 0 : adventure ? 48 : front ? 43 : 37,
     cols = front ? 3 : 5;
   const lug = new THREE.CylinderGeometry(1, adventure ? 1.04 : 1.17, 1, 4, 1);
   lug.rotateY(Math.PI / 4);
@@ -267,7 +271,8 @@ export function makeKoveWheel(
     }
   tread.name = "Tacos alternos de campo";
   tread.instanceMatrix.needsUpdate = true;
-  group.add(tread);
+  if (rows) group.add(tread);
+  else lug.dispose();
   const rim = front ? "front-rim" : "rear-rim",
     rimWidth = front ? 0.023 : 0.039;
   const rolled = new THREE.LatheGeometry(
@@ -413,32 +418,38 @@ export function makeKoveWheel(
   } else if (front) {
     perforated(
       "rallyDisc",
-      0.15,
+      frontDisc,
       0.035,
       -0.049,
       [
         [0.083, 0.021, 0],
         [0.127, 0.0045, 0.25],
         [0.134, 0.004, 0.68],
-      ],
+      ].map(([radius, drill, phase]) => [
+        radius * (frontDisc / 0.15),
+        drill * (frontDisc / 0.15),
+        phase,
+      ]),
       12,
       0.007,
     );
     axis("rallyAxle", 0.023, 0.023, 0.126, 0);
   } else {
-    perforated(
-      "rallyDisc",
-      rearDisc,
-      0.035,
-      0.069,
-      [
-        [0.065, 0.013, 0],
-        [0.094, 0.004, 0.3],
-        [0.108, 0.0035, 0.63],
-      ],
-      12,
-      0.004,
-    );
+    if (rearDisc)
+      perforated(
+        "rallyDisc",
+        rearDisc,
+        0.035,
+        0.069,
+        [
+          [0.065, 0.013, 0],
+          [0.094, 0.004, 0.3],
+          [0.108, 0.0035, 0.63],
+        ],
+        12,
+        0.004,
+      );
+    else axis("rallyCast", 0.071, 0.071, 0.066, 0.022);
     perforated(
       "rallySprocket",
       0.114,

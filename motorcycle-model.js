@@ -2696,6 +2696,283 @@ function scooterClothes(b, p, steer) {
 }
 const dedicatedRoutes = new Map([
   [
+    "bmw-r-1300-gs-2024-estados-unidos",
+    [
+      "r-1300-gs-2024-us",
+      "buildBmwR1300Gs2024Model",
+      "bmw-r1300gs-2024-model.js",
+      "light-white-us",
+    ],
+  ],
+  ...[
+    ["v-strom-1050-de", "champion-yellow"],
+    ["v-strom-250-sx", "amarillo-negro"],
+    ["v-strom-160", "amarillo-azul"],
+    ["sv-7gx", "blanco-azul"],
+  ].map(([edition, color]) => [
+    `suzuki-${edition}-2027-co`,
+    [
+      `${edition}-2027-co`,
+      "buildSuzukiAdventure2027Model",
+      "suzuki-adventure-2027-model.js",
+      `${color}-co`,
+    ],
+  ]),
+  ...[
+    ["suzuki-ax4-abs-2027-co", "ax4-abs-2027-co", "negro"],
+    ["suzuki-gn-125-abs-2027-co", "gn125-abs-2027-co", "naranja"],
+    ["suzuki-gn-160-2027-co", "gn160-2027-co", "rojo"],
+    ["akt-nkd-125-2027-colombia", "nkd125-2027-co", "gris-niquel"],
+    ["suzuki-dr-150-abs-2027-co", "dr150-abs-2027-co", "gris-verde"],
+    ["suzuki-dr-160x-2027-co", "dr160x-2027-co", "azul-negro"],
+  ].map(([id, geometry, color]) => [
+    id,
+    [
+      geometry,
+      "buildCommuter125160Model",
+      "commuter-125-160-model.js",
+      `${color}-co`,
+    ],
+  ]),
+  ...[
+    ["gixxer-fi-150-abs", "grafito-rojo"],
+    ["gixxer-sf-fi-150-abs", "azul-blanco"],
+    ["gixxer-250", "grafito-azul-rojo"],
+    ["gixxer-sf-250", "negro-rojo"],
+    ["gsx-r150-abs", "azul-blanco"],
+    ["gsx-s150-abs", "azul-negro"],
+  ].map(([edition, color]) => [
+    `suzuki-${edition}-2027-co`,
+    [
+      `${edition}-2027-co`,
+      "buildSuzukiSmallSportModel",
+      "suzuki-small-sport-model.js",
+      `${color}-co`,
+    ],
+  ]),
+  ...[
+    ["8r", "plata-azul"],
+    ["8s", "cian-negro"],
+    ["8t", "verde-plata"],
+    ["8tt", "negro-rojo"],
+  ].map(([edition, color]) => [
+    `suzuki-gsx-${edition}-2026-co`,
+    [
+      `gsx-${edition}-2026-co`,
+      "buildSuzukiGsx8Model",
+      "suzuki-gsx8-model.js",
+      `${color}-co`,
+    ],
+  ]),
+  ...[
+    ["gsx-r-1000r", "2027", "azul-plata"],
+    ["gsx-s1000", "2026", "azul"],
+    ["gsx-s1000gx", "2027", "azul-plata"],
+  ].map(([edition, year, color]) => [
+    `suzuki-${edition}-${year}-co`,
+    [
+      `${edition}-${year}-co`,
+      "buildSuzuki1000Model",
+      "suzuki-1000-model.js",
+      `${color}-co`,
+    ],
+  ]),
+  [
+    "suzuki-hayabusa-2026-co",
+    [
+      "hayabusa-2026-co",
+      "buildSuzukiHayabusaModel",
+      "suzuki-hayabusa-model.js",
+      "negro-co",
+    ],
+  ],
+  ...[
+    ["address-nm", "negro"],
+    ["avenis", "negro-rojo"],
+    ["burgman-15", "plata"],
+    ["burgman-street-125", "azul"],
+    ["viva-fi-abs", "negro-verde"],
+  ].map(([edition, color]) => [
+    `suzuki-${edition}-2027-co`,
+    [
+      `${edition}-2027-co`,
+      "buildSuzukiUrban2027Model",
+      "suzuki-urban-2027-model.js",
+      `${color}-co`,
+    ],
+  ]),
+  [
+    "qjmotor-atr-200-2027-co",
+    [
+      "atr200-2027-co",
+      "createQjStudioBike",
+      "qjmotor-studio-model.js",
+      "gris-verde-co",
+    ],
+  ],
+  [
+    "qjmotor-srt-600-sx-2027-co",
+    [
+      "srt600sx-2027-co",
+      "createQjStudioBike",
+      "qjmotor-studio-model.js",
+      "rojo-co",
+    ],
+  ],
+  [
+    "qjmotor-srt-800-rx-2027-co",
+    [
+      "srt800rx-2027-co",
+      "createQjStudioBike",
+      "qjmotor-studio-model.js",
+      "plata-rojo-co",
+    ],
+  ],
+  [
+    "ducati-panigale-v4-2025-europa",
+    [
+      "panigale-v4-my25-showa",
+      "buildDucatiPanigaleV42025Model",
+      "ducati-panigale-v4-2025-model.js",
+      "ducati-red-eu",
+    ],
+  ],
+  [
+    "ducati-panigale-v4-s-2025-europa",
+    [
+      "panigale-v4s-my25-ohlins",
+      "buildDucatiPanigaleV42025Model",
+      "ducati-panigale-v4-2025-model.js",
+      "ducati-red-eu-s",
+    ],
+  ],
+  [
+    "kove-350r-2027-co",
+    [
+      "kove-350r-344-street-co",
+      "createKoveStreetStudioBike",
+      "kove-street-studio-model.js",
+      "gris-rojo-co",
+    ],
+  ],
+  [
+    "kove-350rr-2027-co",
+    [
+      "kove-350rr-344-street-co",
+      "createKoveStreetStudioBike",
+      "kove-street-studio-model.js",
+      "blanco-rojo-co",
+    ],
+  ],
+  [
+    "kove-450rr-2027-co",
+    [
+      "kove-450rr-443-street-co",
+      "createKoveStreetStudioBike",
+      "kove-street-studio-model.js",
+      "blanco-rojo-co",
+    ],
+  ],
+  [
+    "qjmotor-srv-300-2027-co",
+    [
+      "srv300-2027-chain-co",
+      "createQjStudioBike",
+      "qjmotor-studio-model.js",
+      "crema-co",
+    ],
+  ],
+  [
+    "qjmotor-srv-300-a-2027-co",
+    [
+      "srv300a-2027-belt-co",
+      "createQjStudioBike",
+      "qjmotor-studio-model.js",
+      "rojo-co-a",
+    ],
+  ],
+  [
+    "qjmotor-srk-500s-2027-co",
+    [
+      "srk500s-2027-co",
+      "createQjStudioBike",
+      "qjmotor-studio-model.js",
+      "rojo-co",
+    ],
+  ],
+  [
+    "kawasaki-klr650-2025-estados-unidos",
+    [
+      "klr650-2025-standard",
+      "buildKlr6502025Model",
+      "kawasaki-klr650-2025-model.js",
+      "old-school-green",
+    ],
+  ],
+  [
+    "qjmotor-cov-125-2027-co",
+    [
+      "cov-125-2027-motard-co",
+      "createQjStudioBike",
+      "qjmotor-studio-model.js",
+      "blanco-rojo-motard-co",
+    ],
+  ],
+  [
+    "qjmotor-cov-125-x-2027-co",
+    [
+      "cov-125-x-2027-enduro-co",
+      "createQjStudioBike",
+      "qjmotor-studio-model.js",
+      "rojo-negro-enduro-co",
+    ],
+  ],
+  [
+    "qjmotor-srk-450-rr-2027-co",
+    [
+      "srk-450rr-2027-co",
+      "createQjStudioBike",
+      "qjmotor-studio-model.js",
+      "gris-rojo-co",
+    ],
+  ],
+  [
+    "qjmotor-srt500rx-2027-co",
+    [
+      "srt500rx-2027-co",
+      "createQjStudioBike",
+      "qjmotor-studio-model.js",
+      "rojo-negro-rines-dorados-co",
+    ],
+  ],
+  [
+    "ktm-390-duke-2025-australia",
+    [
+      "duke-390-2025-au",
+      "buildKtm390Duke2025Model",
+      "ktm-390-duke-2025-model.js",
+      "electronic-orange-au",
+    ],
+  ],
+  [
+    "suzuki-dr-z4s-2026-co",
+    [
+      "dr-z4s-2026-co",
+      "buildSuzukiDrz4Model",
+      "suzuki-drz4-model.js",
+      "champion-yellow-special-white",
+    ],
+  ],
+  [
+    "suzuki-dr-z4sm-2026-co",
+    [
+      "dr-z4sm-2026-co",
+      "buildSuzukiDrz4Model",
+      "suzuki-drz4-model.js",
+      "sky-gray",
+    ],
+  ],
+  [
     yamahaR62014,
     [
       "r6-13s-2cx7",
@@ -2886,6 +3163,14 @@ export async function getPaintableBikeRoute(m) {
     Number(m.year) >= 1999 &&
     Number(m.year) <= 2021
   ) {
+    const year = Number(m.year);
+    if (year !== 2006 && year !== 2014)
+      return route(
+        "r6-annual-" + year,
+        "createR6AnnualStudioBike",
+        "r6-annual-model.js",
+        m.id,
+      );
     const { r6Edition } = await import("./r6-generations.js");
     const edition = r6Edition(Number(m.year));
     const geometryId =

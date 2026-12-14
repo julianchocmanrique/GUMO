@@ -736,5 +736,636 @@
       "Detalle del faro",
       "Puesto de conducción"
     ]
+  },
+  "suzuki-dr-z4s-2026-co": {
+    "kind": "gallery",
+    "title": "Suzuki DR-Z4S 2026 · Champion Yellow / Special White",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026dr-z4s/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Giro de fábrica 2026 en el mismo acabado de la motocicleta del catálogo.",
+    "frames": [
+      "assets/media/estudio/suzuki-dr-z4s-2026-co/01.webp",
+      "assets/media/estudio/suzuki-dr-z4s-2026-co/02.webp",
+      "assets/media/estudio/suzuki-dr-z4s-2026-co/03.webp",
+      "assets/media/estudio/suzuki-dr-z4s-2026-co/04.webp",
+      "assets/media/estudio/suzuki-dr-z4s-2026-co/05.webp",
+      "assets/media/estudio/suzuki-dr-z4s-2026-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Casi frontal",
+      "Perfil izquierdo",
+      "Vista trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "suzuki-dr-z4sm-2026-co": {
+    "kind": "gallery",
+    "title": "Suzuki DR-Z4SM 2026 · Sky Gray",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026dr-z4sm/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Giro de fábrica 2026 en el mismo acabado de la motocicleta del catálogo.",
+    "frames": [
+      "assets/media/estudio/suzuki-dr-z4sm-2026-co/01.webp",
+      "assets/media/estudio/suzuki-dr-z4sm-2026-co/02.webp",
+      "assets/media/estudio/suzuki-dr-z4sm-2026-co/03.webp",
+      "assets/media/estudio/suzuki-dr-z4sm-2026-co/04.webp",
+      "assets/media/estudio/suzuki-dr-z4sm-2026-co/05.webp",
+      "assets/media/estudio/suzuki-dr-z4sm-2026-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Casi frontal",
+      "Perfil izquierdo",
+      "Vista trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "ktm-390-duke-2025-australia": {
+    "kind": "gallery",
+    "title": "KTM 390 Duke 2025 · Electronic Orange",
+    "source": "https://www.ktm.com/en-au/models/naked-bike/2025-ktm-390-duke.html",
+    "credit": "KTM Australia · Estudio",
+    "note": "Acabado Electronic Orange de la ficha australiana.",
+    "frames": [
+      "assets/media/estudio/ktm-390-duke-2025-australia/01.webp",
+      "assets/media/estudio/ktm-390-duke-2025-australia/02.webp",
+      "assets/media/estudio/ktm-390-duke-2025-australia/03.webp",
+      "assets/media/estudio/ktm-390-duke-2025-australia/04.webp",
+      "assets/media/estudio/ktm-390-duke-2025-australia/05.webp",
+      "assets/media/estudio/ktm-390-duke-2025-australia/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Perfil izquierdo",
+      "Tres cuartos izquierdo",
+      "Tres cuartos trasero izquierdo",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "kawasaki-klr650-2025-estados-unidos": {
+    "kind": "gallery",
+    "title": "Kawasaki KLR650 2025 · Metallic Matte Old School Green",
+    "source": "https://www.kawasaki.ca/en-ca/motorcycle/klr/on-off-road/klr650/2025-klr650",
+    "credit": "Kawasaki Motors Canada · Estudio",
+    "note": "Motocicleta estándar 2025. La serie canadiense en el mismo acabado se usa para cotejar la edición estadounidense.",
+    "frames": [
+      "assets/media/estudio/kawasaki-klr650-2025-estados-unidos/01.webp",
+      "assets/media/estudio/kawasaki-klr650-2025-estados-unidos/02.webp",
+      "assets/media/estudio/kawasaki-klr650-2025-estados-unidos/03.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Perfil izquierdo"
+    ]
+  },
+  "ducati-panigale-v4-s-2025-europa": {
+    "kind": "gallery",
+    "title": "Ducati Panigale V4 S 2025 · Ducati Red",
+    "source": "https://mediahouse.ducati.com/new-panigale-v4-my25/?lang=oci",
+    "credit": "Ducati Media House · Gama MY25",
+    "note": "Fotografías de presentación de la versión S con horquilla Öhlins. El caballete pertenece a la sesión de fotos.",
+    "frames": [
+      "assets/media/estudio/ducati-panigale-v4-s-2025-europa/01.webp",
+      "assets/media/estudio/ducati-panigale-v4-s-2025-europa/02.webp",
+      "assets/media/estudio/ducati-panigale-v4-s-2025-europa/03.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Tres cuartos izquierdo"
+    ]
+  },
+  "bmw-r-1300-gs-2024-estados-unidos": {
+    "kind": "gallery",
+    "title": "BMW R 1300 GS 2024 · Light White",
+    "source": "https://newsroom.bmwgroup.com/americas/the-new-2024-bmw-r-1300-gs/",
+    "credit": "BMW Group · Archivo de prensa",
+    "note": "Serie de estudio Light White. La óptica y el bóxer se ilustran también con fotografías de detalle.",
+    "frames": [
+      "assets/media/estudio/bmw-r-1300-gs-2024-estados-unidos/01.webp",
+      "assets/media/estudio/bmw-r-1300-gs-2024-estados-unidos/02.webp",
+      "assets/media/estudio/bmw-r-1300-gs-2024-estados-unidos/03.webp",
+      "assets/media/estudio/bmw-r-1300-gs-2024-estados-unidos/04.webp",
+      "assets/media/estudio/bmw-r-1300-gs-2024-estados-unidos/05.webp",
+      "assets/media/estudio/bmw-r-1300-gs-2024-estados-unidos/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos izquierdo",
+      "Perfil izquierdo",
+      "Puesto de conducción",
+      "Faro en X",
+      "Detalle del motor"
+    ]
+  },
+  "suzuki-v-strom-1050-de-2027-co": {
+    "kind": "gallery",
+    "title": "Suzuki V-Strom 1050 DE · Champion Yellow",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026v-strom1050de/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Giro global de la edición 2026. Se usa para comprobar la carrocería Champion Yellow compartida con la ficha colombiana 2027.",
+    "frames": [
+      "assets/media/estudio/suzuki-v-strom-1050-de-2027-co/01.webp",
+      "assets/media/estudio/suzuki-v-strom-1050-de-2027-co/02.webp",
+      "assets/media/estudio/suzuki-v-strom-1050-de-2027-co/03.webp",
+      "assets/media/estudio/suzuki-v-strom-1050-de-2027-co/04.webp",
+      "assets/media/estudio/suzuki-v-strom-1050-de-2027-co/05.webp",
+      "assets/media/estudio/suzuki-v-strom-1050-de-2027-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "suzuki-sv-7gx-2027-co": {
+    "kind": "gallery",
+    "title": "Suzuki SV-7GX 2027 · White / Triton Blue",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2027sv-7gx/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Giro global de fábrica del mismo acabado blanco y azul.",
+    "frames": [
+      "assets/media/estudio/suzuki-sv-7gx-2027-co/01.webp",
+      "assets/media/estudio/suzuki-sv-7gx-2027-co/02.webp",
+      "assets/media/estudio/suzuki-sv-7gx-2027-co/03.webp",
+      "assets/media/estudio/suzuki-sv-7gx-2027-co/04.webp",
+      "assets/media/estudio/suzuki-sv-7gx-2027-co/05.webp",
+      "assets/media/estudio/suzuki-sv-7gx-2027-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "suzuki-gsx-8r-2026-co": {
+    "kind": "gallery",
+    "title": "Suzuki GSX-8R 2026",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026gsx-8r/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Mismo carenado y acabado plata y azul de la ficha.",
+    "frames": [
+      "assets/media/estudio/suzuki-gsx-8r-2026-co/01.webp",
+      "assets/media/estudio/suzuki-gsx-8r-2026-co/02.webp",
+      "assets/media/estudio/suzuki-gsx-8r-2026-co/03.webp",
+      "assets/media/estudio/suzuki-gsx-8r-2026-co/04.webp",
+      "assets/media/estudio/suzuki-gsx-8r-2026-co/05.webp",
+      "assets/media/estudio/suzuki-gsx-8r-2026-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "suzuki-gsx-8s-2026-co": {
+    "kind": "gallery",
+    "title": "Suzuki GSX-8S 2026",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026gsx-8s/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Serie global para cotejar el frontal y los carenados de la 8S.",
+    "frames": [
+      "assets/media/estudio/suzuki-gsx-8s-2026-co/01.webp",
+      "assets/media/estudio/suzuki-gsx-8s-2026-co/02.webp",
+      "assets/media/estudio/suzuki-gsx-8s-2026-co/03.webp",
+      "assets/media/estudio/suzuki-gsx-8s-2026-co/04.webp",
+      "assets/media/estudio/suzuki-gsx-8s-2026-co/05.webp",
+      "assets/media/estudio/suzuki-gsx-8s-2026-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "suzuki-gsx-8t-2026-co": {
+    "kind": "gallery",
+    "title": "Suzuki GSX-8T 2026",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026gsx-8t/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Serie de la variante verde con óptica redonda y sin semicarena.",
+    "frames": [
+      "assets/media/estudio/suzuki-gsx-8t-2026-co/01.webp",
+      "assets/media/estudio/suzuki-gsx-8t-2026-co/02.webp",
+      "assets/media/estudio/suzuki-gsx-8t-2026-co/03.webp",
+      "assets/media/estudio/suzuki-gsx-8t-2026-co/04.webp",
+      "assets/media/estudio/suzuki-gsx-8t-2026-co/05.webp",
+      "assets/media/estudio/suzuki-gsx-8t-2026-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "suzuki-gsx-8tt-2026-co": {
+    "kind": "gallery",
+    "title": "Suzuki GSX-8TT 2026",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026gsx-8tt/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Serie de fábrica de la variante con semicarenado y rines rojos.",
+    "frames": [
+      "assets/media/estudio/suzuki-gsx-8tt-2026-co/01.webp",
+      "assets/media/estudio/suzuki-gsx-8tt-2026-co/02.webp",
+      "assets/media/estudio/suzuki-gsx-8tt-2026-co/03.webp",
+      "assets/media/estudio/suzuki-gsx-8tt-2026-co/04.webp",
+      "assets/media/estudio/suzuki-gsx-8tt-2026-co/05.webp",
+      "assets/media/estudio/suzuki-gsx-8tt-2026-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "suzuki-hayabusa-2026-co": {
+    "kind": "gallery",
+    "title": "Suzuki Hayabusa · Tercera generación",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2025hayabusa/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Serie global 2025 con carrocería de tercera generación compartida. Contrasta forma y escape.",
+    "frames": [
+      "assets/media/estudio/suzuki-hayabusa-2026-co/01.webp",
+      "assets/media/estudio/suzuki-hayabusa-2026-co/02.webp",
+      "assets/media/estudio/suzuki-hayabusa-2026-co/03.webp",
+      "assets/media/estudio/suzuki-hayabusa-2026-co/04.webp",
+      "assets/media/estudio/suzuki-hayabusa-2026-co/05.webp",
+      "assets/media/estudio/suzuki-hayabusa-2026-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "suzuki-gsx-r-1000r-2027-co": {
+    "kind": "gallery",
+    "title": "Suzuki GSX-R1000R",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2026gsx-r1000r/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Serie global 2026 para cotejar las formas compartidas con la referencia colombiana.",
+    "frames": [
+      "assets/media/estudio/suzuki-gsx-r-1000r-2027-co/01.webp",
+      "assets/media/estudio/suzuki-gsx-r-1000r-2027-co/02.webp",
+      "assets/media/estudio/suzuki-gsx-r-1000r-2027-co/03.webp",
+      "assets/media/estudio/suzuki-gsx-r-1000r-2027-co/04.webp",
+      "assets/media/estudio/suzuki-gsx-r-1000r-2027-co/05.webp",
+      "assets/media/estudio/suzuki-gsx-r-1000r-2027-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "suzuki-gsx-s1000-2026-co": {
+    "kind": "gallery",
+    "title": "Suzuki GSX-S1000",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2025gsx-s1000/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Serie global 2025 para cotejar la carrocería y la óptica de la generación compartida.",
+    "frames": [
+      "assets/media/estudio/suzuki-gsx-s1000-2026-co/01.webp",
+      "assets/media/estudio/suzuki-gsx-s1000-2026-co/02.webp",
+      "assets/media/estudio/suzuki-gsx-s1000-2026-co/03.webp",
+      "assets/media/estudio/suzuki-gsx-s1000-2026-co/04.webp",
+      "assets/media/estudio/suzuki-gsx-s1000-2026-co/05.webp",
+      "assets/media/estudio/suzuki-gsx-s1000-2026-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "suzuki-gsx-s1000gx-2027-co": {
+    "kind": "gallery",
+    "title": "Suzuki GSX-S1000GX",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2025gsx-s1000gx/",
+    "credit": "Suzuki Global · Estudio",
+    "note": "Serie global 2025 para cotejar las superficies externas de la generación compartida.",
+    "frames": [
+      "assets/media/estudio/suzuki-gsx-s1000gx-2027-co/01.webp",
+      "assets/media/estudio/suzuki-gsx-s1000gx-2027-co/02.webp",
+      "assets/media/estudio/suzuki-gsx-s1000gx-2027-co/03.webp",
+      "assets/media/estudio/suzuki-gsx-s1000gx-2027-co/04.webp",
+      "assets/media/estudio/suzuki-gsx-s1000gx-2027-co/05.webp",
+      "assets/media/estudio/suzuki-gsx-s1000gx-2027-co/06.webp"
+    ],
+    "labels": [
+      "Perfil derecho",
+      "Tres cuartos derecho",
+      "Frente",
+      "Perfil izquierdo",
+      "Trasera",
+      "Tres cuartos trasero derecho"
+    ]
+  },
+  "yamaha-r6-2008": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2008",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2008/YZF600R6/Factsheets/2008-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2008/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2009": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2009",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2009/YZF600R6/Factsheets/2009-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2009/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2010": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2010",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2010/YZF600R6/Factsheets/2010-YZF600R6_en-GB.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2010/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2011": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2011",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2011/YZF600R6/Factsheets/2011-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2011/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2012": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2012",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2012/YZF600R6/Factsheets/2012-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2012/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2013": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2013",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2013/YZF600R6/Factsheets/2013-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2013/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2015": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2015",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2015/YZF600R6/Factsheets/2015-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2015/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2016": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2016",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2016/YZF600R6/Factsheets/2016-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2016/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2017": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2017",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2017/YZF600R6/Factsheets/2017-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2017/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2018": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2018",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2018/YZF600R6/Factsheets/2018-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2018/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2019": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2019",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2019/YZF600R6/Factsheets/2019-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2019/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2020": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2020",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2020/YZF600R6/Factsheets/2020-YZF600R6_es-ES.pdf",
+    "credit": "Yamaha Motor Europe · Ficha anual",
+    "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2020/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-1999": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 1999",
+    "source": "https://global.yamaha-motor.com/news/1998/0826/yzf-r6.html",
+    "credit": "Yamaha · Archivo de la generación",
+    "note": "Foto de época conservada como referencia de forma y equipamiento visible.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-1999/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2001": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2001",
+    "source": "https://global.yamaha-motor.com/news/2000/0913/intermot.html",
+    "credit": "Yamaha · Archivo de la generación",
+    "note": "Foto de época conservada como referencia de forma y equipamiento visible.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2001/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2003": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2003",
+    "source": "https://global.yamaha-motor.com/news/2002/0911/yzf-r6.html",
+    "credit": "Yamaha · Archivo de la generación",
+    "note": "Foto de época conservada como referencia de forma y equipamiento visible.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2003/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2005": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2005",
+    "source": "https://global.yamaha-motor.com/news/2004/0915/r6.html",
+    "credit": "Yamaha · Archivo de la generación",
+    "note": "Foto de época conservada como referencia de forma y equipamiento visible.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2005/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2000": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2000",
+    "source": "https://www.motoplanete.com/yamaha/millesimes/YZF-R6/2000_1.webp",
+    "credit": "Archivo de Motoplanete · Fotografía de la edición",
+    "note": "Imagen de archivo. El despiece y el dibujo de Yamaha del mismo año complementan este ángulo.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2000/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2002": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2002",
+    "source": "https://www.motoplanete.com/yamaha/millesimes/YZF-R6/2002_1.webp",
+    "credit": "Archivo de Motoplanete · Fotografía de la edición",
+    "note": "Imagen de archivo. El despiece y el dibujo de Yamaha del mismo año complementan este ángulo.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2002/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2004": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2004",
+    "source": "https://www.motoplanete.com/yamaha/millesimes/YZF-R6/2004_3.webp",
+    "credit": "Archivo de Motoplanete · Fotografía de la edición",
+    "note": "Imagen de archivo. El despiece y el dibujo de Yamaha del mismo año complementan este ángulo.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2004/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2007": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 2007",
+    "source": "https://www.motoplanete.com/yamaha/millesimes/YZF-R6/2007_2.webp",
+    "credit": "Archivo de Motoplanete · Fotografía de la edición",
+    "note": "Imagen de archivo. El despiece y el dibujo de Yamaha del mismo año complementan este ángulo.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2007/01.webp"
+    ],
+    "labels": [
+      "Referencia documentada"
+    ]
+  },
+  "yamaha-r6-2021": {
+    "kind": "gallery",
+    "title": "Yamaha YZF-R6 RACE 2021 · Icon Blue",
+    "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2021/YZFR6RACE/Factsheets/2021-YZFR6RACE_en.pdf",
+    "credit": "Yamaha Motor Europe · Ficha RACE 2021",
+    "note": "La foto de la edición 2021 muestra el equipamiento de pista y las ópticas de la generación. El caballete es de la sesión.",
+    "frames": [
+      "assets/media/estudio/yamaha-r6-2021/01.webp",
+      "assets/media/estudio/yamaha-r6-2021/02.webp"
+    ],
+    "labels": [
+      "Tres cuartos derecho de la edición RACE",
+      "Frontal izquierdo en pista"
+    ]
   }
 }

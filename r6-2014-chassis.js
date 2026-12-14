@@ -982,7 +982,7 @@ function engine(d) {
   d.rod("r14Alloy", [325, 404, -48], [294, 410, -48], 1.5, 1.5);
 }
 
-function exhaust(d) {
+function exhaust(d, shortCan = false) {
   // Variable-section titanium can. The exit is raked and opens aft on the
   // rider's right; its rolled lip surrounds a recessed, open black bore.
   // Each ring has a different center, two radii and a slash-cut value.
@@ -997,13 +997,18 @@ function exhaust(d) {
     [157, 361.5, 80, 16.4, 14.2, -0.59],
   ];
   // Tangent/normal in the side elevation preserve the elliptical silhouette.
+  // The 2010 update added 100 mm of tail-pipe length. The 2008/09 silencer
+  // terminates farther forward; its inlet, shield and header mount remain fixed.
+  const pipePoint = (x, y) =>
+    shortCan ? [315 + (x - 315) * 0.77, 413 + (y - 413) * 0.77] : [x, y];
   const radial = (row, a, s = 1) => {
     const [x, y, z, ry, rz, slash] = row;
     const dr = ry * Math.cos(a) * s,
       dx = slash * dr;
+    const [cx, cy] = pipePoint(x, y);
     return [
-      x - 0.338 * dr + dx,
-      y + 0.941 * dr + 0.34 * dx,
+      cx - 0.338 * dr + dx,
+      cy + 0.941 * dr + 0.34 * dx,
       z + rz * Math.sin(a) * s,
     ];
   };
@@ -1087,7 +1092,7 @@ function exhaust(d) {
   d.bolt(281, 378, 60, 2.6);
 }
 
-export function buildR62014Chassis(b) {
+export function buildR62014Chassis(b, annual) {
   palette(b);
   const d = tools(b);
   wheels(b);
@@ -1095,5 +1100,5 @@ export function buildR62014Chassis(b) {
   rearEnd(d);
   engine(d);
   frontEnd(d);
-  exhaust(d);
+  exhaust(d, annual?.shortCan);
 }
