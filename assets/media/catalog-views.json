@@ -693,11 +693,7 @@
       "assets/media/estudio/honda-africa-twin-2025-estados-unidos/02.webp",
       "assets/media/estudio/honda-africa-twin-2025-estados-unidos/03.webp"
     ],
-    "labels": [
-      "Perfil derecho",
-      "Tres cuartos derecho",
-      "Puesto de conducción"
-    ]
+    "labels": ["Perfil derecho", "Tres cuartos derecho", "Puesto de conducción"]
   },
   "kawasaki-ninja-650-2025-estados-unidos": {
     "kind": "gallery",
@@ -710,11 +706,7 @@
       "assets/media/estudio/kawasaki-ninja-650-2025-estados-unidos/02.webp",
       "assets/media/estudio/kawasaki-ninja-650-2025-estados-unidos/03.webp"
     ],
-    "labels": [
-      "Tres cuartos delantero",
-      "Perfil derecho",
-      "Perfil izquierdo"
-    ]
+    "labels": ["Tres cuartos delantero", "Perfil derecho", "Perfil izquierdo"]
   },
   "kawasaki-z500-abs-2025-estados-unidos": {
     "kind": "gallery",
@@ -817,11 +809,7 @@
       "assets/media/estudio/kawasaki-klr650-2025-estados-unidos/02.webp",
       "assets/media/estudio/kawasaki-klr650-2025-estados-unidos/03.webp"
     ],
-    "labels": [
-      "Perfil derecho",
-      "Tres cuartos derecho",
-      "Perfil izquierdo"
-    ]
+    "labels": ["Perfil derecho", "Tres cuartos derecho", "Perfil izquierdo"]
   },
   "ducati-panigale-v4-s-2025-europa": {
     "kind": "gallery",
@@ -1099,12 +1087,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2008/YZF600R6/Factsheets/2008-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2008/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2008/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2009": {
     "kind": "gallery",
@@ -1112,12 +1096,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2009/YZF600R6/Factsheets/2009-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2009/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2009/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2010": {
     "kind": "gallery",
@@ -1125,12 +1105,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2010/YZF600R6/Factsheets/2010-YZF600R6_en-GB.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2010/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2010/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2011": {
     "kind": "gallery",
@@ -1138,12 +1114,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2011/YZF600R6/Factsheets/2011-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2011/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2011/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2012": {
     "kind": "gallery",
@@ -1151,12 +1123,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2012/YZF600R6/Factsheets/2012-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2012/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2012/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2013": {
     "kind": "gallery",
@@ -1164,12 +1132,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2013/YZF600R6/Factsheets/2013-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2013/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2013/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2015": {
     "kind": "gallery",
@@ -1177,12 +1141,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2015/YZF600R6/Factsheets/2015-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2015/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2015/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2016": {
     "kind": "gallery",
@@ -1190,12 +1150,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2016/YZF600R6/Factsheets/2016-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2016/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2016/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2017": {
     "kind": "gallery",
@@ -1203,12 +1159,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2017/YZF600R6/Factsheets/2017-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2017/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2017/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2018": {
     "kind": "gallery",
@@ -1216,12 +1168,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2018/YZF600R6/Factsheets/2018-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2018/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2018/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2019": {
     "kind": "gallery",
@@ -1229,12 +1177,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2019/YZF600R6/Factsheets/2019-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2019/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2019/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2020": {
     "kind": "gallery",
@@ -1242,12 +1186,8 @@
     "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2020/YZF600R6/Factsheets/2020-YZF600R6_es-ES.pdf",
     "credit": "Yamaha Motor Europe · Ficha anual",
     "note": "Imagen de la ficha anual europea. Los acercamientos sirven para cotejar las piezas visibles.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2020/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2020/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-1999": {
     "kind": "gallery",
@@ -1255,12 +1195,8 @@
     "source": "https://global.yamaha-motor.com/news/1998/0826/yzf-r6.html",
     "credit": "Yamaha · Archivo de la generación",
     "note": "Foto de época conservada como referencia de forma y equipamiento visible.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-1999/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-1999/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2001": {
     "kind": "gallery",
@@ -1268,12 +1204,8 @@
     "source": "https://global.yamaha-motor.com/news/2000/0913/intermot.html",
     "credit": "Yamaha · Archivo de la generación",
     "note": "Foto de época conservada como referencia de forma y equipamiento visible.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2001/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2001/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2003": {
     "kind": "gallery",
@@ -1281,12 +1213,8 @@
     "source": "https://global.yamaha-motor.com/news/2002/0911/yzf-r6.html",
     "credit": "Yamaha · Archivo de la generación",
     "note": "Foto de época conservada como referencia de forma y equipamiento visible.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2003/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2003/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2005": {
     "kind": "gallery",
@@ -1294,12 +1222,8 @@
     "source": "https://global.yamaha-motor.com/news/2004/0915/r6.html",
     "credit": "Yamaha · Archivo de la generación",
     "note": "Foto de época conservada como referencia de forma y equipamiento visible.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2005/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2005/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2000": {
     "kind": "gallery",
@@ -1307,12 +1231,8 @@
     "source": "https://www.motoplanete.com/yamaha/millesimes/YZF-R6/2000_1.webp",
     "credit": "Archivo de Motoplanete · Fotografía de la edición",
     "note": "Imagen de archivo. El despiece y el dibujo de Yamaha del mismo año complementan este ángulo.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2000/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2000/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2002": {
     "kind": "gallery",
@@ -1320,12 +1240,8 @@
     "source": "https://www.motoplanete.com/yamaha/millesimes/YZF-R6/2002_1.webp",
     "credit": "Archivo de Motoplanete · Fotografía de la edición",
     "note": "Imagen de archivo. El despiece y el dibujo de Yamaha del mismo año complementan este ángulo.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2002/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2002/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2004": {
     "kind": "gallery",
@@ -1333,12 +1249,8 @@
     "source": "https://www.motoplanete.com/yamaha/millesimes/YZF-R6/2004_3.webp",
     "credit": "Archivo de Motoplanete · Fotografía de la edición",
     "note": "Imagen de archivo. El despiece y el dibujo de Yamaha del mismo año complementan este ángulo.",
-    "frames": [
-      "assets/media/estudio/yamaha-r6-2004/01.webp"
-    ],
-    "labels": [
-      "Referencia documentada"
-    ]
+    "frames": ["assets/media/estudio/yamaha-r6-2004/01.webp"],
+    "labels": ["Referencia documentada"]
   },
   "yamaha-r6-2007": {
     "kind": "gallery",
@@ -1346,11 +1258,28 @@
     "source": "https://www.motoplanete.com/yamaha/millesimes/YZF-R6/2007_2.webp",
     "credit": "Archivo de Motoplanete · Fotografía de la edición",
     "note": "Imagen de archivo. El despiece y el dibujo de Yamaha del mismo año complementan este ángulo.",
+    "frames": ["assets/media/estudio/yamaha-r6-2007/01.webp"],
+    "labels": ["Referencia documentada"]
+  },
+  "suzuki-burgman-street-125-2027-co": {
+    "kind": "gallery",
+    "title": "Suzuki Burgman Street 125 · Azul Stellar",
+    "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2027burgman-street-125/",
+    "credit": "Suzuki Motor Corporation · Serie de fábrica YUA",
+    "note": "Carrocería y acabado cotejados con la foto de Suzuki Colombia. La galería mundial documenta las formas exteriores y puede mostrar accesorios de otro mercado.",
     "frames": [
-      "assets/media/estudio/yamaha-r6-2007/01.webp"
+      "assets/media/estudio/suzuki-burgman-street-125-2027-co/01.webp",
+      "assets/media/estudio/suzuki-burgman-street-125-2027-co/02.webp",
+      "assets/media/estudio/suzuki-burgman-street-125-2027-co/03.webp",
+      "assets/media/estudio/suzuki-burgman-street-125-2027-co/04.webp",
+      "assets/media/estudio/suzuki-burgman-street-125-2027-co/05.webp"
     ],
     "labels": [
-      "Referencia documentada"
+      "Perfil derecho",
+      "Frente",
+      "Tres cuartos derecho",
+      "Trasera",
+      "Perfil izquierdo"
     ]
   },
   "yamaha-r6-2021": {

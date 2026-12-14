@@ -1432,6 +1432,10 @@
       "connectedAs": "variante opcional"
     },
     {
+      "asset": "assets/models/suzuki-burgman-street-125-2027-body.glb",
+      "connectedAs": "carrocería integrada en el visor"
+    },
+    {
       "asset": "assets/models/yamaha-r6-2005.glb",
       "connectedAs": "variante opcional"
     },
@@ -10395,12 +10399,12 @@
       "variant": "Burgman STREET 125",
       "family": "maxi",
       "studioRoute": "#/moto/suzuki-burgman-street-125-2027-co/3d",
-      "poster": "assets/studio/catalog/suzuki-burgman-street-125-2027-co.webp?rev=c74a7ec946024c29",
+      "poster": "assets/studio/catalog/suzuki-burgman-street-125-2027-co.webp?rev=f5588bd9ecf6db70",
       "modes": {
         "primary": "estudio de pintura 3D",
         "external3D": null,
         "photographicSpin": null,
-        "photos": "https://www.suzuki.com.co/motocicletas/automaticas/burgman-street-125",
+        "photos": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2027burgman-street-125/",
         "optionalPaint": null,
         "educationalAssembly": "assembly.js#mountAssembly"
       },
@@ -10465,6 +10469,28 @@
           "file": "assets/media/catalog/suzuki-burgman-street-125-2027-co.webp",
           "source": "https://www.suzuki.com.co/motocicletas/automaticas/burgman-street-125",
           "credit": "Suzuki · Colombia"
+        },
+        {
+          "type": "serie-fotográfica",
+          "kind": "gallery",
+          "title": "Suzuki Burgman Street 125 · Azul Stellar",
+          "source": "https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2027burgman-street-125/",
+          "credit": "Suzuki Motor Corporation · Serie de fábrica YUA",
+          "note": "Carrocería y acabado cotejados con la foto de Suzuki Colombia. La galería mundial documenta las formas exteriores y puede mostrar accesorios de otro mercado.",
+          "frames": [
+            "assets/media/estudio/suzuki-burgman-street-125-2027-co/01.webp",
+            "assets/media/estudio/suzuki-burgman-street-125-2027-co/02.webp",
+            "assets/media/estudio/suzuki-burgman-street-125-2027-co/03.webp",
+            "assets/media/estudio/suzuki-burgman-street-125-2027-co/04.webp",
+            "assets/media/estudio/suzuki-burgman-street-125-2027-co/05.webp"
+          ],
+          "labels": [
+            "Perfil derecho",
+            "Frente",
+            "Tres cuartos derecho",
+            "Trasera",
+            "Perfil izquierdo"
+          ]
         },
         {
           "type": "giro-fotográfico",
@@ -10623,11 +10649,11 @@
         "construction": "reconstrucción por referencia",
         "integration": "constructor integrado",
         "functional": "constructor y zonas comprobados",
-        "reference": "referencia fotográfica parcial",
+        "reference": "vistas documentadas",
         "visual": "cotejo visual documentado; fidelidad integral pendiente"
       },
-      "signature": "7f8ce86618fc0653548ecfd03646f95a0a3cc3a6683efa53723b97860642791d",
-      "description": "Suzuki Burgman STREET 125 2027 · Colombia. Perfil, ópticas y posición de los conjuntos contrastados con la foto colombiana. Batalla de 1285 mm, ruedas 12/12 pulgadas y conjunto CVT bajo la carrocería. Los volúmenes ocultos se estiman.",
+      "signature": "11662d18d909b6af6f220606c40a0d7a0d4faf722ad85130a42bcc0e6016ee9b",
+      "description": "Suzuki Burgman STREET 125 2027 · Colombia. Carrocería modelada en Blender a partir de vistas de fábrica comparadas con la edición colombiana. Batalla de 1285 mm, ruedas 12/12 pulgadas y conjunto CVT bajo la carrocería. Los volúmenes ocultos se estiman.",
       "paint": [
         {
           "id": "center",
@@ -10640,35 +10666,35 @@
           "id": "left-panel",
           "label": "Pasta izquierda",
           "material": "MeshPhysicalMaterial",
-          "color": "#15394a",
-          "objects": 3
+          "color": "#1b314c",
+          "objects": 1
         },
         {
           "id": "right-panel",
           "label": "Pasta derecha",
           "material": "MeshPhysicalMaterial",
-          "color": "#15394a",
-          "objects": 3
+          "color": "#1b314c",
+          "objects": 1
         },
         {
           "id": "nose",
           "label": "Frontal",
           "material": "MeshPhysicalMaterial",
-          "color": "#15394a",
-          "objects": 6
+          "color": "#1b314c",
+          "objects": 7
         },
         {
           "id": "tail",
           "label": "Colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#15394a",
-          "objects": 3
+          "color": "#1b314c",
+          "objects": 4
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#15394a",
+          "color": "#1b314c",
           "objects": 1
         },
         {
@@ -10707,8 +10733,8 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 55148,
-        "meshes": 39,
+        "triangles": 74612,
+        "meshes": 36,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
           1.9003,
@@ -10727,10 +10753,17 @@
       },
       "optionalMeshes": [],
       "downloadableExport": null,
-      "documentedViewLabels": [],
+      "bodyAsset": "assets/models/suzuki-burgman-street-125-2027-body.glb",
+      "documentedViewLabels": [
+        "perfil izquierdo",
+        "perfil derecho",
+        "frente",
+        "trasera",
+        "tres cuartos"
+      ],
       "pending": [
-        "El perfil de catálogo permite comprobar la silueta, pero faltan tomas frontales y traseras ortogonales de esta edición y cotas de ancho por pieza.",
-        "Identificar y anotar referencias de la versión para: perfil izquierdo, perfil derecho, frente, trasera, tres cuartos, puesto de conducción.",
+        "El ancho de las ópticas y la forma del asiento y del protector CVT todavía difieren de la foto. La serie de fábrica muestra una versión mundial y falta verificar el equipo local menor.",
+        "Identificar y anotar referencias de la versión para: puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
       "evidence": {
@@ -10748,9 +10781,9 @@
         "timingRevision": "carga diferida actual"
       },
       "visualReview": {
-        "diagnosis": "La carrocería y las dimensiones se parecían a las de otros scooters.",
-        "finding": "Escudo azul con cúpula anclada, plataforma baja, bloques laterales más cortos y rueda trasera con tambor.",
-        "limitation": "El perfil de catálogo permite comprobar la silueta, pero faltan tomas frontales y traseras ortogonales de esta edición y cotas de ancho por pieza."
+        "diagnosis": "Los paneles lisos, la máscara azul continua y las ópticas rectangulares le quitaban el relieve del scooter de serie.",
+        "finding": "El GLB de Blender se cotejó en perfil, frente, trasera y tres cuartos. Incorpora molduras y estribos separados, ópticas en V, máscara negra y una luz trasera envolvente.",
+        "limitation": "El ancho de las ópticas y la forma del asiento y del protector CVT todavía difieren de la foto. La serie de fábrica muestra una versión mundial y falta verificar el equipo local menor."
       }
     },
     {
@@ -18553,7 +18586,7 @@
       "variant": "V-Strom 1050 DE",
       "family": "adventure",
       "studioRoute": "#/moto/suzuki-v-strom-1050-de-2027-co/3d",
-      "poster": "assets/studio/catalog/suzuki-v-strom-1050-de-2027-co.webp?rev=ffdb6c3c13668c86",
+      "poster": "assets/studio/catalog/suzuki-v-strom-1050-de-2027-co.webp?rev=cb29f2e3630bd55b",
       "modes": {
         "primary": "estudio de pintura 3D",
         "external3D": null,
@@ -18797,36 +18830,36 @@
         "reference": "vistas documentadas",
         "visual": "cotejo visual documentado; fidelidad integral pendiente"
       },
-      "signature": "bbe758d026692a0c571d25fc90bb0108ef8a7c4704a256da68e2ba371c3b7133",
+      "signature": "2cd1fb0bece23a0b5c7bccf6326e9002a0e5741083fd761d5a8a21d0e4d3521e",
       "description": "Suzuki V-Strom 1050 DE 2027 · Colombia. Carrocería, ópticas y escape de la referencia de catálogo. Geometría exterior con motor bicilíndrico en V y batalla de 1595 mm. Los volúmenes ocultos se estiman.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#e7d22a",
+          "color": "#22272a",
           "objects": 1
         },
         {
           "id": "left-panel",
           "label": "Pasta izquierda",
           "material": "MeshPhysicalMaterial",
-          "color": "#e5ca25",
-          "objects": 4
+          "color": "#f2d227",
+          "objects": 6
         },
         {
           "id": "right-panel",
           "label": "Pasta derecha",
           "material": "MeshPhysicalMaterial",
-          "color": "#e5ca25",
-          "objects": 4
+          "color": "#f2d227",
+          "objects": 6
         },
         {
           "id": "nose",
           "label": "Pico y máscara",
           "material": "MeshPhysicalMaterial",
-          "color": "#e7d22a",
-          "objects": 4
+          "color": "#f2d227",
+          "objects": 6
         },
         {
           "id": "tail",
@@ -18839,7 +18872,7 @@
           "id": "seat",
           "label": "Asientos",
           "material": "MeshPhysicalMaterial",
-          "color": "#24282b",
+          "color": "#202d58",
           "objects": 1
         },
         {
@@ -18885,8 +18918,8 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 76220,
-        "meshes": 57,
+        "triangles": 81114,
+        "meshes": 64,
         "instancedMeshes": 6,
         "sceneExtentXYZ": [
           2.4205,
@@ -18913,7 +18946,7 @@
         "tres cuartos"
       ],
       "pending": [
-        "Falta confirmar espesores, profundidades y anclajes ocultos con medidas o fotografía adicional de taller.",
+        "El escalonamiento del depósito, las piezas de la transmisión y los detalles de las tapas aún se ven más simples que en la foto. Falta cotejar medidas exteriores de los anclajes colombianos.",
         "Identificar y anotar referencias de la versión para: puesto de conducción.",
         "Contrastar contornos, ópticas, puesto de conducción, escape y decoración con fotografías equivalentes de la versión; documentar el dictamen."
       ],
@@ -18932,9 +18965,9 @@
         "timingRevision": "carga diferida actual"
       },
       "visualReview": {
-        "diagnosis": "Depósito y frontal derivados de la familia V-Strom sin la mecánica en V ni el escape alto de la 1050.",
-        "finding": "La 1050 DE incorpora el pico amarillo, dos cilindros en V, escape alto, horquilla dorada y aros azules de radios 21/17.",
-        "limitation": "Falta confirmar espesores, profundidades y anclajes ocultos con medidas o fotografía adicional de taller."
+        "diagnosis": "La torre amarilla, el depósito liso y las tapas redondas diluían los rasgos de la 1050 DE.",
+        "finding": "Ópticas dobles en la torre negra, paneles amarillos y azules, asiento azul, botellas protegidas y superficies nuevas en las tapas laterales del motor.",
+        "limitation": "El escalonamiento del depósito, las piezas de la transmisión y los detalles de las tapas aún se ven más simples que en la foto. Falta cotejar medidas exteriores de los anclajes colombianos."
       }
     },
     {

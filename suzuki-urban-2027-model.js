@@ -2,6 +2,9 @@ import { studioBuilder } from "./r6-studio-model.js";
 import { tau } from "./kove-450-rally-geometry.js";
 import { studioProfile, studioSideLettering } from "./studio-profile-tools.js";
 import { studioCompactWheel } from "./studio-compact-wheel.js";
+import { mountStudioBody } from "./studio-body-asset.js";
+
+const streetBody = "assets/models/suzuki-burgman-street-125-2027-body.glb";
 
 // Suzuki Colombia cutout elevations, measured separately for each reference.
 // Widths and axle heights use the tires from the Colombian catalog.
@@ -354,7 +357,7 @@ const street = {
   ],
   discs: [0, 0.19],
   spokes: 5,
-  color: 0x15394a,
+  color: 0x1b314c,
   seat: [
     [68, 115, 125, 16],
     [107, 114, 137, 40],
@@ -450,8 +453,8 @@ const street = {
   ],
   screen: [
     [5, 50, 355],
-    [23, 74, 366],
-    [33, 106, 374],
+    [25, 74, 366],
+    [32, 106, 374],
   ],
   lamp: [0.44, 0.72, 0.76],
   logo: [91, 153, "BURGMAN"],
@@ -594,9 +597,9 @@ function materials(b, e) {
     ["muffler", "Protector del escape", e === burgman15 ? 0x8e969e : 0x515658],
   ])
     b.paint(id, label, color, {
-      roughness: id === "seat" ? 0.8 : 0.32,
+      roughness: id === "seat" ? 0.8 : e === street ? 0.39 : 0.32,
       metalness: id.includes("rim") ? 0.5 : 0.14,
-      clearcoat: id === "seat" ? 0 : 0.43,
+      clearcoat: id === "seat" ? 0 : e === street ? 0.29 : 0.43,
     });
   for (const [id, c, m, r] of [
     ["black", 0x1e2325, 0.12, 0.65],
@@ -625,15 +628,15 @@ function materials(b, e) {
     ],
   ])
     b.material(id, c, m, r);
-  b.material("glass", 0x7d9aaa, 0.12, 0.27, {
-    opacity: 0.49,
+  b.material("glass", e === street ? 0x37434f : 0x7d9aaa, 0.12, 0.27, {
+    opacity: e === street ? 0.72 : 0.49,
     transparent: true,
     depthWrite: false,
   });
   b.grain(b.mats.seat, 7, 4, 0.00014);
 }
 
-function exterior(b, d, e) {
+function exterior(b, d, e, sculpted) {
   const flank = (x, y) =>
     35 +
     14 * Math.exp(-((x - 170) ** 2 + (y - 172) ** 2) / 10100) -
@@ -661,6 +664,44 @@ function exterior(b, d, e) {
     ],
     0.5,
   );
+  if (sculpted) {
+    for (const s of [-1, 1]) {
+      d.skin(
+        "inner",
+        e.inner,
+        s,
+        (x, y) => 24 + 7 * Math.exp(-((x - 325) ** 2 + (y - 188) ** 2) / 5000),
+        { n: 7, thickness: 6, owner: "center" },
+      );
+      d.oval("orange", [366, 186, s * 42], [6, 6, 1.55], [0, 0, 0], "nose");
+      d.tube(
+        "black",
+        [
+          [24, 110, s * 23],
+          [48, 108, s * 36],
+          [83, 118, s * 42],
+          [117, 138, s * 44],
+        ],
+        3.1,
+        24,
+        "tail",
+      );
+      d.rod("black", [142, 216, s * 40], [169, 228, s * 43], 4.4, 4.3, 12);
+      d.rod("hardware", [145, 216, s * 42], [167, 225, s * 45], 2.1, 1.9, 12);
+      for (let i = 0; i < 8; i++)
+        d.rod(
+          "rubber",
+          [251 + i * 9, 243, s * 27],
+          [250 + i * 9, 248, s * 39],
+          0.77,
+          0.64,
+          9,
+          "center",
+        );
+    }
+    windscreen(d, e);
+    return;
+  }
   for (const s of [-1, 1]) {
     const side = s === 1 ? "right-panel" : "left-panel";
     d.skin(side, e.flank, s, flank, { n: 8, thickness: 6.7 });
@@ -778,6 +819,10 @@ function exterior(b, d, e) {
       "nose",
     );
   }
+  windscreen(d, e);
+}
+
+function windscreen(d, e) {
   if (e.screen) {
     d.grid(
       "glass",
@@ -1056,12 +1101,25 @@ function assembly(b, d, e) {
   );
 }
 
-export function buildSuzukiUrban2027Model(model) {
+export async function buildSuzukiUrban2027Model(model) {
   const e = editions[model.id];
   const b = studioBuilder(),
     d = studioProfile(b, e);
   materials(b, e);
-  exterior(b, d, e);
+  let sculpted = false;
+  if (e === street) {
+    try {
+      const url = new URL(streetBody, import.meta.url);
+      await mountStudioBody(b, url.href, ["left-panel", "right-panel", "nose"]);
+      sculpted = true;
+    } catch (error) {
+      console.warn(
+        "El exterior detallado de la Burgman Street no pudo cargarse",
+        error,
+      );
+    }
+  }
+  exterior(b, d, e, sculpted);
   assembly(b, d, e);
   b.finish();
   b.root.name = `Suzuki ${model.model} 2027 · Colombia`;
@@ -1070,6 +1128,7 @@ export function buildSuzukiUrban2027Model(model) {
     parts: b.parts,
     dispose: b.dispose,
     studioLighting: "neutral",
-    description: `${b.root.name}. Perfil, ópticas y posición de los conjuntos contrastados con la foto colombiana. Batalla de ${Math.round(e.wheelbase * 1000)} mm, ruedas ${e.rims[1]}/${e.rims[0]} pulgadas y ${e.chain ? "transmisión por cadena" : "conjunto CVT bajo la carrocería"}. Los volúmenes ocultos se estiman.`,
+    bodyAsset: sculpted ? streetBody : null,
+    description: `${b.root.name}. ${sculpted ? "Carrocería modelada en Blender a partir de vistas de fábrica comparadas con la edición colombiana." : "Perfil, ópticas y posición de los conjuntos contrastados con la foto colombiana."} Batalla de ${Math.round(e.wheelbase * 1000)} mm, ruedas ${e.rims[1]}/${e.rims[0]} pulgadas y ${e.chain ? "transmisión por cadena" : "conjunto CVT bajo la carrocería"}. Los volúmenes ocultos se estiman.`,
   };
 }

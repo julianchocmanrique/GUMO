@@ -18,8 +18,8 @@ const editions = {
     twin: true,
     wire: true,
     tour: "1050",
-    color: 0xe7d22a,
-    side: 0xe5ca25,
+    color: 0x22272a,
+    side: 0xf2d227,
     rim: 0x254ead,
     accent: 0x234799,
     fork: 0xbb8a47,
@@ -95,7 +95,7 @@ const editions = {
       [99, 248],
       [233, 298],
     ],
-    badge: [365, 128],
+    badge: [362, 134],
   },
   "suzuki-v-strom-250-sx-2027-co": {
     rear: [116, 295],
@@ -369,9 +369,13 @@ function declare(b, e) {
     ["tank", "Depósito", e.color],
     ["left-panel", "Pasta izquierda", e.side],
     ["right-panel", "Pasta derecha", e.side],
-    ["nose", e.tour === "sv" ? "Máscara frontal" : "Pico y máscara", e.color],
+    [
+      "nose",
+      e.tour === "sv" ? "Máscara frontal" : "Pico y máscara",
+      e.tour === "1050" ? e.side : e.color,
+    ],
     ["tail", "Colín", 0x282f33],
-    ["seat", "Asientos", 0x24282b],
+    ["seat", "Asientos", e.tour === "1050" ? 0x202d58 : 0x24282b],
     ["fender", "Guardabarros delantero", 0x272d32],
     ["front-rim", "Rin delantero", e.rim],
     ["rear-rim", "Rin trasero", e.rim],
@@ -402,7 +406,7 @@ function declare(b, e) {
     ["graphic", e.accent, 0.25, 0.48],
     ["blue", 0x285bb0, 0.38, 0.4],
     ["rallyDisc", 0xa7aeb0, 0.69, 0.37],
-    ["tail-marking", e.color, 0.15, 0.42],
+    ["tail-marking", e.tour === "1050" ? e.side : e.color, 0.15, 0.42],
   ])
     b.material(id, c, m, r);
   for (const [id, name] of Object.entries({
@@ -415,9 +419,9 @@ function declare(b, e) {
     rallySprocket: "case",
   }))
     b.mats[id] = b.mats[name];
-  b.material("screen", 0xa8c4d4, 0.07, 0.22, {
+  b.material("screen", e.tour === "1050" ? 0x57646b : 0xa8c4d4, 0.07, 0.22, {
     transparent: true,
-    opacity: 0.38,
+    opacity: e.tour === "1050" ? 0.59 : 0.38,
     depthWrite: false,
   });
   b.grain(b.mats.seat, 7, 4, 0.00018);
@@ -469,6 +473,51 @@ function body(b, d, e) {
             [bx - 5, by + 23],
           ];
     d.skin("graphic", slash, s, field, { offset: 0.58, n: 5, owner: id });
+    if (e.tour === "1050") {
+      d.skin(
+        "black",
+        [
+          [317, 158],
+          [361, 177],
+          [412, 173],
+          [441, 164],
+          [422, 188],
+          [393, 200],
+          [350, 183],
+        ],
+        s,
+        field,
+        { offset: 1.15, n: 8, owner: id },
+      );
+      d.skin(
+        "blue",
+        [
+          [347, 184],
+          [399, 203],
+          [423, 195],
+          [411, 210],
+          [399, 214],
+          [374, 208],
+        ],
+        s,
+        field,
+        { offset: 1.18, n: 7, owner: id },
+      );
+      d.skin(
+        "black",
+        [
+          [388, 139],
+          [418, 138],
+          [485, 154],
+          [491, 158],
+          [461, 154],
+          [416, 146],
+        ],
+        s,
+        field,
+        { offset: 1.2, n: 7, owner: id },
+      );
+    }
     studioSideLettering(b, d, {
       id: "brand",
       text: "SUZUKI",
@@ -651,8 +700,39 @@ function running(b, d, e) {
         );
   }
   for (const s of sides) {
-    d.oval("cover", [x + 8, y + 12, s * 43], [25, 27, 8]);
-    d.oval("case", [x + 9, y + 12, s * 49], [18, 20, 6]);
+    if (e.tour === "1050") {
+      d.skin(
+        "case",
+        [
+          [269, 263],
+          [287, 253],
+          [318, 248],
+          [346, 255],
+          [362, 271],
+          [355, 296],
+          [334, 316],
+          [306, 316],
+          [278, 301],
+          [267, 288],
+        ],
+        s,
+        (x, y) => 41 + 6 * Math.exp(-((x - 315) ** 2 + (y - 285) ** 2) / 1200),
+        { n: 9, thickness: 7 },
+      );
+      d.disc("cover", x + 3, y + 12, s * 50, 20, 6, 33);
+      d.disc("case", x + 3, y + 12, s * 54, 16.2, 3, 32);
+      d.disc("black", x + 5, y + 11, s * 56, 5.4, 1.4, 32);
+      for (const [cx, cy] of [
+        [285, 281],
+        [344, 275],
+        [336, 313],
+        [294, 302],
+      ])
+        d.disc("silver", cx, cy, s * 49, 2.3, 2.5, 9);
+    } else {
+      d.oval("cover", [x + 8, y + 12, s * 43], [25, 27, 8]);
+      d.oval("case", [x + 9, y + 12, s * 49], [18, 20, 6]);
+    }
     for (let j = 0; j < 7; j++) {
       const a = (j * tau) / 7;
       d.disc(
@@ -715,6 +795,47 @@ function running(b, d, e) {
     d.rod("case", fork(0.01), fork(0.4), 8.1, 8.0, 21);
     d.rod("chrome", fork(0.26), fork(0.83), 5.1, 5.3, 24);
     d.rod("Fork", fork(e.wire ? 0.49 : 0.69), fork(1.06), 8.3, 7.6, 23);
+    if (e.tour === "1050") {
+      const guardTop = fork(0.45),
+        guardBase = fork(0.025);
+      d.skin(
+        "nose",
+        [
+          [guardTop[0] - 9, guardTop[1]],
+          [guardTop[0] + 9, guardTop[1] - 3],
+          [guardBase[0] + 12, guardBase[1] - 11],
+          [guardBase[0] + 5, guardBase[1] + 3],
+          [guardBase[0] - 7, guardBase[1] - 4],
+        ],
+        s,
+        () => w + 6,
+        { n: 7, thickness: 3 },
+      );
+      d.skin(
+        "blue",
+        [
+          [guardTop[0] - 5, guardTop[1] + 4],
+          [guardTop[0] + 7, guardTop[1] + 2],
+          [guardTop[0] + 10, guardTop[1] + 23],
+          [guardTop[0] - 1, guardTop[1] + 26],
+        ],
+        s,
+        () => w + 7.1,
+        { n: 5 },
+      );
+      d.tube(
+        "frame",
+        [
+          [x + 36, y - 48, s * 31],
+          [x + 68, y - 37, s * 57],
+          [x + 64, y - 10, s * 64],
+          [x + 28, y + 7, s * 62],
+          [x + 12, y - 11, s * 35],
+        ],
+        3.4,
+        21,
+      );
+    }
     d.oval(
       "amber",
       fork(0.21).map((p, i) => (i === 2 ? p + s * 8 : p)),
@@ -829,9 +950,60 @@ function front(b, d, e) {
     return [x + (1 - u * u) * 7 + lift, y + (u * u - 1) * 2, w * u];
   };
   d.grid("black", 24, 25, (u, v) => shape(2 * u - 1, v, -10), "nose");
-  d.grid("nose", 28, 25, (u, v) => shape(2 * u - 1, v));
-  for (const s of sides) d.grid("nose", 4, 22, (u, v) => shape(s, v, -10 * u));
-  if (e.tour === "sv" || e.tour === "1050") {
+  d.grid(
+    e.tour === "1050" ? "black" : "nose",
+    28,
+    25,
+    (u, v) => shape(2 * u - 1, v),
+    "nose",
+  );
+  for (const s of sides)
+    d.grid(
+      e.tour === "1050" ? "black" : "nose",
+      4,
+      22,
+      (u, v) => shape(s, v, -10 * u),
+      "nose",
+    );
+  if (e.tour === "1050") {
+    d.grid(
+      "case",
+      28,
+      25,
+      (u, v) => shape((2 * u - 1) * 0.84, 0.31 + v * 0.65, 2.0),
+      "nose",
+    );
+    for (const [v, span] of [
+      [0.49, 0.72],
+      [0.73, 0.64],
+    ]) {
+      d.grid(
+        "black",
+        22,
+        11,
+        (u, t) => shape((2 * u - 1) * span, v + 0.17 * t, 3.7),
+        "nose",
+      );
+      for (const s of sides) {
+        d.grid(
+          "lens",
+          12,
+          9,
+          (u, t) =>
+            shape(s * span * (0.11 + 0.82 * u), v + 0.015 + 0.12 * t, 5.3),
+          "nose",
+        );
+        d.grid(
+          "light",
+          11,
+          2,
+          (u, t) =>
+            shape(s * span * (0.15 + 0.72 * u), v + 0.027 + 0.018 * t, 5.8),
+          "nose",
+        );
+      }
+    }
+  } else if (e.tour === "sv") {
     for (const [v, scale] of [
       [0.53, 0.69],
       [0.76, 0.57],

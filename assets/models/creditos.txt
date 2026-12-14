@@ -26,6 +26,11 @@ https://huggingface.co/datasets/allenai/objaverse/blob/main/glbs/000-083/47f87e3
 El derivado de GUMO, ducati-panigale-v4.glb, se distribuye bajo CC BY 4.0. GUMO simplificó la geometría y separó las zonas de pintura.
 https://creativecommons.org/licenses/by/4.0/
 
+Suzuki Burgman Street 125 2027
+Carrocería exterior de GUMO modelada en Blender por piezas. Las fotografías de referencia y la serie YUA son de Suzuki Motor Corporation y Suzuki Motor de Colombia.
+https://www.globalsuzuki.com/motorcycle/smgs/products/360viewer/2027burgman-street-125/
+https://www.suzuki.com.co/motocicletas/automaticas/burgman-street-125
+
 El cargador GLTFLoader y BufferGeometryUtils provienen de Three.js r160, bajo licencia MIT. Véase ../../vendor/three-LICENSE.txt.
 
 Iluminación del estudio de pintura
