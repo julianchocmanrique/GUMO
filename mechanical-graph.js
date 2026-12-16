@@ -12,6 +12,7 @@ const definitions = {
   "right-panel": ["Carenado derecho", "body", "pasta derecha lateral derecho"],
   nose: ["Frontal", "body", "máscara careta pico"],
   windscreen: ["Cúpula", "nose", "parabrisas pantalla"],
+  headlights: ["Ópticas delanteras", "nose", "faros focos luces reflectores"],
   tail: ["Colín", "body", "cola carenado trasero"],
   belly: ["Quilla", "body", "faldón inferior protector inferior"],
   seat: ["Asiento", "body", "sillín tapizado"],
@@ -48,7 +49,38 @@ const definitions = {
   "left-radiator": ["Radiador izquierdo", "cooling", "radiador izquierdo"],
   "right-radiator": ["Radiador derecho", "cooling", "radiador derecho"],
   "oil-cooler": ["Enfriador de aceite", "cooling", "radiador de aceite"],
+  "cooling-fan": [
+    "Electroventilador",
+    "cooling",
+    "ventilador ventiladores soplador",
+  ],
+  "left-cooling-fan": [
+    "Electroventilador izquierdo",
+    "cooling-fan",
+    "ventilador izquierdo",
+  ],
+  "right-cooling-fan": [
+    "Electroventilador derecho",
+    "cooling-fan",
+    "ventilador derecho",
+  ],
+  "mechanical-fan": [
+    "Ventilador de refrigeración",
+    "cooling",
+    "ventilador rotor aspas",
+  ],
+  "radiator-cover": [
+    "Cubierta del radiador",
+    "cooling",
+    "rejilla protector radiador",
+  ],
+  "coolant-hoses": [
+    "Mangueras del radiador",
+    "cooling",
+    "manguera manguitos conductos refrigerante",
+  ],
   exhaust: ["Escape", null, "sistema de escape tubo de escape colector"],
+  headers: ["Colectores de escape", "exhaust", "colector tubos cabeceras"],
   muffler: ["Silenciador", "exhaust", "mofle protector de escape exosto"],
   "front-suspension": [
     "Suspensión delantera",
@@ -133,6 +165,7 @@ const internal = [
   ["valves", "Válvulas", "válvula valvula válvulas de admisión"],
 ];
 const graphByRoot = new WeakMap();
+const fans = ["cooling-fan", "left-cooling-fan", "right-cooling-fan"];
 
 function formGroups(root) {
   const groups = new Map(),
@@ -240,7 +273,11 @@ function makeRecipes(groups, moto, width) {
       ) {
         recipe = { ...engine };
         if (nmax && ["engine", "engine-cover"].includes(id))
-          recipe.radiator = [width * 0.24, width * 0.4, away];
+          Object.assign(recipe, {
+            radiator: [width * 0.24, width * 0.4, away],
+            "radiator-cover": [width * 0.26, up, away * 1.15],
+            "mechanical-fan": [width * 0.18, up, away * 0.86],
+          });
         if (id === "engine-head" || id === "intake")
           recipe.tank = [0, up * 1.75, -away];
       } else if (
@@ -251,8 +288,24 @@ function makeRecipes(groups, moto, width) {
           "right-radiator",
           "oil-cooler",
         ].includes(id)
-      )
-        recipe = radiator;
+      ) {
+        recipe = { ...radiator };
+        if (nmax && id === "radiator") recipe["radiator-cover"] = [0, up, away];
+      } else if (fans.includes(id))
+        recipe = { ...sides, radiator: [width * 0.7, up * 1.1, -away * 0.5] };
+      else if (id === "mechanical-fan" && nmax)
+        recipe = {
+          ...engine,
+          radiator: [0, up, away],
+          "radiator-cover": [width * 0.32, up * 1.25, away * 1.28],
+        };
+      else if (id === "coolant-hoses" || id === "headers")
+        recipe = { ...sides, belly: [0, -up, -away] };
+      else if (id === "headlights")
+        recipe = {
+          nose: [width * 0.36, up * 1.6, -away * 0.8],
+          windscreen: [0, up * 2.5, -away],
+        };
       else if (id === "fuel-cap")
         recipe = { tail: [-width * 0.32, up * 1.4, 0] };
       else if (id === "frame")
@@ -270,10 +323,22 @@ function makeRecipes(groups, moto, width) {
     view(id) {
       if (id === "left-radiator" || id === "right-radiator")
         return new Vector3(0.55, 0.28, id === "left-radiator" ? -1 : 1);
+      if (fans.includes(id))
+        return new Vector3(0.65, 0.42, id === "left-cooling-fan" ? -1 : 1);
+      if (id === "headlights") return new Vector3(1, 0.21, 0.38);
       if (/^front-(?:disc|caliper)-(?:left|right)$/.test(id))
         return new Vector3(0.3, 0.24, id.endsWith("left") ? -1 : 1);
-      if (nmax && ["engine", "radiator", "cooling"].includes(id))
-        return new Vector3(0.72, 0.31, 1);
+      if (
+        nmax &&
+        [
+          "engine",
+          "radiator",
+          "cooling",
+          "mechanical-fan",
+          "radiator-cover",
+        ].includes(id)
+      )
+        return new Vector3(0.32, 0.29, 1);
       if (
         scooter &&
         ["engine", "engine-cover", "engine-head", "intake"].includes(id)

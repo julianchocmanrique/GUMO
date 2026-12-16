@@ -1,6 +1,7 @@
 import { componentTools } from "./mechanical-tags.js";
 // Section coordinates refer to the right elevation used in nmax-2026-model.
 import * as THREE from "./vendor/three.module.js";
+import { coolingFan, coolingMaterials, radiatorCore } from "./studio-cooling.js";
 
 const turn = 2 * Math.PI;
 
@@ -143,22 +144,35 @@ export function buildNmaxRunning(b,d,at,unit) {
   }
   fork.rod("cast",[448,201,-23],[448,201,23],4);
   drivetrain(b,d);
-  radiator(b,d);
+  radiator(b,d,at);
 }
 
 
 // BUB1 uses a right-side radiator mounted next to the unit-swing engine.
-function radiator(b, drawing) {
+function radiator(b, drawing, at) {
+  coolingMaterials(b);
+  const core = (depth, down, width) => [213 + width, 276 + down, 37 + depth];
+  b.mechanic("radiator", () => radiatorCore(b, {
+    at: (q, y, w) => at(core(q, y, w)), width: 47, height: 35, depth: 6, rows: 19,
+  }));
   const d = componentTools(b, drawing, "radiator");
-  const outline = [[182,267],[187,256],[211,251],[234,255],[244,265],[245,293],[239,300],[190,298],[182,291]];
-  d.skin("polymer", outline, 1, () => 37, { n: 6, thickness: 5 });
-  d.grid("engine", 12, 10, (u,v) => [190 + 45*u, 259 + 34*v, 40.3]);
-  for (let i=0; i<15; i++) {
-    const y=260 + 2.2*i;
-    d.rod("cast", [191,y,40.7], [234,y,40.7], 0.42, 0.42, 7);
-  }
-  for (const x of [191,235]) d.rod("carrier", [x,259,41], [x,293,41], 1.35, 1.35, 12);
-  for (const x of [185,241]) for (const y of [266,288]) d.disc("hardware",x,y,40,1.55,1.2,9);
-  d.tube("polymer", [[236,257,37],[231,247,30],[238,242,22],[252,254,17]], 2.8, 18);
-  d.tube("inner", [[190,294,36],[191,302,26],[209,302,17],[226,284,15]], 2.5, 18);
+  for (const x of [188,238]) d.rod("cool-rail", [x,256,37], [x,296,37], 3.2, 3.4, 14);
+  d.rod("cast", [232,257,36], [232,252,36], 3.4, 4.1, 12);
+  d.rod("hardware", [232,252,36], [232,250,36], 4.4, 4.2, 14);
+  const cover = componentTools(b, drawing, "radiator-cover");
+  for (const x of [186,240]) cover.rod("polymer", [x,256,41.6], [x,297,41.6], 2.1, 1.9, 12);
+  for (const y of [255,264,274,284,296])
+    cover.rod("polymer", [186,y,41.6], [240,y,41.6], 1.35, 1.45, 10);
+  for (const x of [185,241]) for (const y of [266,288]) cover.disc("hardware",x,y,42,1.55,1.2,9);
+  b.mechanic("mechanical-fan", () => {
+    const fan = (q,y,w) => core(q-6,y,w);
+    coolingFan(b, {
+      at: (q,y,w) => at(fan(q,y,w)),
+      rod: (key,a,end,r) => drawing.rod(key,fan(...a),fan(...end),r,r,12),
+      radius: 17.5, blades: 7, motor: false,
+    });
+  });
+  const hoses = componentTools(b, drawing, "coolant-hoses");
+  hoses.tube("polymer", [[236,257,37],[231,247,30],[238,242,22],[252,254,17]], 2.8, 18);
+  hoses.tube("inner", [[190,294,36],[191,302,26],[209,302,17],[226,284,15]], 2.5, 18);
 }

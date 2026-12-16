@@ -2,12 +2,19 @@ import { studioBuilder } from "./r6-studio-model.js";
 import { buildNinja500Body } from "./ninja500-body.js";
 import { buildNinja500Chassis } from "./ninja500-chassis.js";
 
+const parts = (id, label) => ({
+  label,
+  url: `https://www.kawasaki.com/en-us/owner-center/parts/${id}/2025/EX500GSFNL`,
+});
+const radiator = parts(347296, "Kawasaki · Diagrama del radiador");
+const muffler = parts(347274, "Kawasaki · Diagrama del escape");
+
 export function createNinja500StudioBike() {
   const b = studioBuilder();
   const silver = {
     metalness: 0.46,
     roughness: 0.42,
-    clearcoat: 0.30,
+    clearcoat: 0.3,
     clearcoatRoughness: 0.26,
   };
   const pieces = [
@@ -41,6 +48,17 @@ export function createNinja500StudioBike() {
   return {
     root: b.root,
     parts: b.parts,
+    mechanicalSources: {
+      radiator,
+      cooling: radiator,
+      "cooling-fan": {
+        ...radiator,
+        label: "Kawasaki · Electroventilador 59502-0646",
+      },
+      exhaust: muffler,
+      headers: { ...muffler, label: "Kawasaki · Colector 39178-0469" },
+      muffler,
+    },
     dispose: b.dispose,
     description:
       "Reconstrucción exterior de la Ninja 500 ABS 2025 en plata y gris. Los contornos se trazaron sobre los perfiles de Kawasaki y se ajustaron a su distancia entre ejes.",

@@ -1,5 +1,10 @@
 import { componentTools } from "./mechanical-tags.js";
 import * as T from "./vendor/three.module.js";
+import {
+  coolingFan,
+  coolingMaterials,
+  radiatorCore,
+} from "./studio-cooling.js";
 const tau = 2 * Math.PI;
 function revolved(points, sections = 104) {
   const g = new T.LatheGeometry(
@@ -290,80 +295,81 @@ function wheel(b, d, project, scale, front, radius) {
     return wheelSurface(k, g, z);
   }
   b.mechanic(front ? "front-disc" : "rear-disc", () => {
-  for (const s of front ? [-1, 1] : [1]) {
-    const ro = front ? 0.148 : 0.12,
-      ri = front ? 0.109 : 0.069,
-      z = (front ? 0.06 : 0.075) * s;
-    const swept = ring(ro, ri);
-    polarCut(swept, ro - 0.008, 0.0028, 20, 0.25);
-    polarCut(swept, ro - 0.02, 0.0027, 20, 0.64);
-    metalPlate("hcMetal", swept, z, 0.0045);
-    const carrier = ring(ri + 0.004, 0.028);
-    for (let j = 0; j < 5; j++) {
-      const hole = new T.Path(),
-        a = (tau * (j + 0.23)) / 5;
-      const wedge = front
-        ? [
-            [0.056, -0.17],
-            [0.058, 0.12],
-            [0.084, 0.27],
-            [0.099, 0.29],
-            [0.104, 0.18],
-            [0.101, -0.19],
-            [0.096, -0.25],
-            [0.07, -0.25],
-          ]
-        : [
-            [0.034, -0.17],
-            [0.034, 0.17],
-            [0.05, 0.27],
-            [0.059, 0.25],
-            [0.063, 0.15],
-            [0.061, -0.2],
-            [0.054, -0.25],
-            [0.045, -0.26],
-          ];
-      wedge.forEach(([r, p], k) => {
-        const x = r * Math.cos(a + p),
-          y = r * Math.sin(a + p);
-        if (k) hole.lineTo(x, y);
-        else hole.moveTo(x, y);
-      });
-      hole.closePath();
-      carrier.holes.push(hole);
-    }
+    for (const s of front ? [-1, 1] : [1]) {
+      const ro = front ? 0.148 : 0.12,
+        ri = front ? 0.109 : 0.069,
+        z = (front ? 0.06 : 0.075) * s;
+      const swept = ring(ro, ri);
+      polarCut(swept, ro - 0.008, 0.0028, 20, 0.25);
+      polarCut(swept, ro - 0.02, 0.0027, 20, 0.64);
+      metalPlate("hcMetal", swept, z, 0.0045);
+      const carrier = ring(ri + 0.004, 0.028);
+      for (let j = 0; j < 5; j++) {
+        const hole = new T.Path(),
+          a = (tau * (j + 0.23)) / 5;
+        const wedge = front
+          ? [
+              [0.056, -0.17],
+              [0.058, 0.12],
+              [0.084, 0.27],
+              [0.099, 0.29],
+              [0.104, 0.18],
+              [0.101, -0.19],
+              [0.096, -0.25],
+              [0.07, -0.25],
+            ]
+          : [
+              [0.034, -0.17],
+              [0.034, 0.17],
+              [0.05, 0.27],
+              [0.059, 0.25],
+              [0.063, 0.15],
+              [0.061, -0.2],
+              [0.054, -0.25],
+              [0.045, -0.26],
+            ];
+        wedge.forEach(([r, p], k) => {
+          const x = r * Math.cos(a + p),
+            y = r * Math.sin(a + p);
+          if (k) hole.lineTo(x, y);
+          else hole.moveTo(x, y);
+        });
+        hole.closePath();
+        carrier.holes.push(hole);
+      }
 
-    metalPlate("hcDie", carrier, z + 0.0003 * s, 0.0042);
-    for (let j = 0; j < 5; j++) {
-      const a = (tau * j) / 5 + 0.32,
-        rr = front ? 0.048 : 0.039;
-      d.disc(
-        "hcBolt",
-        x + (Math.cos(a) * rr) / scale,
-        y - (Math.sin(a) * rr) / scale,
-        (z + 0.003 * s) / scale,
-        1.9,
-        1.0,
-        6,
-      );
+      metalPlate("hcDie", carrier, z + 0.0003 * s, 0.0042);
+      for (let j = 0; j < 5; j++) {
+        const a = (tau * j) / 5 + 0.32,
+          rr = front ? 0.048 : 0.039;
+        d.disc(
+          "hcBolt",
+          x + (Math.cos(a) * rr) / scale,
+          y - (Math.sin(a) * rr) / scale,
+          (z + 0.003 * s) / scale,
+          1.9,
+          1.0,
+          6,
+        );
+      }
+      if (front) {
+        const sensor = ring(0.067, 0.054);
+        polarCut(sensor, 0.061, 0.0033, 26);
+        metalPlate("hcBlack", sensor, z - 0.0033 * s, 0.0015);
+      }
     }
-    if (front) {
-      const sensor = ring(0.067, 0.054);
-      polarCut(sensor, 0.061, 0.0033, 26);
-      metalPlate("hcBlack", sensor, z - 0.0033 * s, 0.0015);
-    }
-  }
   });
-  if (!front) b.mechanic("drivetrain", () => {
-    const cog = ring(0.107, 0.032, 41);
-    polarCut(cog, 0.069, 0.016, 5, 0.54);
-    metalPlate("hcDie", cog, -0.084, 0.005);
-  });
+  if (!front)
+    b.mechanic("drivetrain", () => {
+      const cog = ring(0.107, 0.032, 41);
+      polarCut(cog, 0.069, 0.016, 5, 0.54);
+      metalPlate("hcDie", cog, -0.084, 0.005);
+    });
   d.disc("hcDie", x, y, 0, 7.0, (front ? 0.146 : 0.197) / scale, 21);
   for (const s of [-1, 1])
     d.disc("hcBolt", x, y, (front ? 25 : 31) * s, 3.3, 1.8, 8);
 }
-function engine(b, drawing) {
+function engine(b, drawing, project) {
   let d = componentTools(b, drawing, "engine");
   d.loft(
     "hcEngine",
@@ -400,7 +406,7 @@ function engine(b, drawing) {
     0.63,
   );
   const cover = componentTools(b, drawing, "engine-cover");
-  const exhaust = componentTools(b, drawing, "exhaust");
+  const exhaust = componentTools(b, drawing, "headers");
   for (const s of [-1, 1]) {
     for (const [x, y, r, z] of [
       [465, 417, 33, 47],
@@ -497,32 +503,44 @@ function engine(b, drawing) {
     0.63,
   );
   d = componentTools(b, drawing, "radiator");
-  d.loft(
-    "hcUnder",
-    [
-      [554, 362, 439, 28],
-      [562, 358, 450, 43],
-      [573, 356, 447, 43],
-      [581, 359, 439, 35],
-    ],
-    0.65,
+  const core = (depth, down, side) => [
+    577 + depth - 0.115 * down,
+    402 + down,
+    side,
+  ];
+  b.mechanic("radiator", () =>
+    radiatorCore(b, {
+      at: (q, y, z) => project(core(q, y, z)),
+      width: 81,
+      height: 89,
+      rows: 33,
+      depth: 8,
+    }),
   );
-  d.grid("hcBlack", 8, 15, (u, v) => [
-    584 - 10 * v,
-    358 + 91 * v,
-    (u - 0.5) * 81,
-  ]);
-  for (let i = 0; i < 24; i++)
-    d.rod(
-      "hcDie",
-      [585 - 0.43 * i, 359 + i * 3.8, -39],
-      [585 - 0.43 * i, 359 + i * 3.8, 39],
-      0.6,
-      0.6,
-      7,
+  for (const side of [-1, 1]) {
+    const z = side * 41.8;
+    d.rod("cool-rail", core(-1.3, -43, z), core(-1, 43, z), 4.1, 3.6, 14);
+    d.rod("hcDie", core(-2, -34, z), core(-2, -34, z + side * 6), 2.2, 1.9, 10);
+  }
+  d.rod("cool-rail", core(0, -43, 36), core(0, -49, 36), 4.4);
+  d.rod("hcDie", core(0, -49, 36), core(0, -51, 36), 4.9, 4.6, 14);
+  b.mechanic("cooling-fan", () => {
+    const fan = (q, y, z) => core(q - 7, y - 8, z - 5);
+    coolingFan(b, {
+      at: (q, y, z) => project(fan(q, y, z)),
+      rod: (key, a, end, r) =>
+        drawing.rod(key, fan(...a), fan(...end), r, r, 12),
+      radius: 27,
+      blades: 5,
+    });
+    drawing.tube(
+      "hcHose",
+      [fan(-8, 0, 0), fan(-10, 8, -17), fan(-14, 16, -28)],
+      0.62,
+      11,
     );
-  for (const z of [-36, -25, -12, 0, 12, 25, 36])
-    d.rod("hcUnder", [585.4, 359, z], [575.3, 448, z], 0.68, 0.68, 6);
+  });
+  d = componentTools(b, drawing, "coolant-hoses");
   d.tube(
     "hcHose",
     [
@@ -988,10 +1006,15 @@ export function buildCbrRunningGear(
   frontRadius,
   rearRadius,
 ) {
-  b.mechanic("front-wheel", () => wheel(b, d, project, scale, true, frontRadius));
-  b.mechanic("rear-wheel", () => wheel(b, d, project, scale, false, rearRadius));
+  coolingMaterials(b);
+  b.mechanic("front-wheel", () =>
+    wheel(b, d, project, scale, true, frontRadius),
+  );
+  b.mechanic("rear-wheel", () =>
+    wheel(b, d, project, scale, false, rearRadius),
+  );
   suspension(b, d);
-  engine(b, d);
+  engine(b, d, project);
   b.mechanic("exhaust", () => muffler(d));
   undertail(d);
 }

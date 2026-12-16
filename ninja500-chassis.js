@@ -1,5 +1,10 @@
 import { componentTools } from "./mechanical-tags.js";
 import * as THREE from "./vendor/three.module.js";
+import {
+  coolingFan,
+  coolingMaterials,
+  radiatorCore,
+} from "./studio-cooling.js";
 
 // The 960-pixel right elevation has axles (233,418) and (740,422).
 // One drawing unit is a pixel in that photograph; positive Z is the exhaust side.
@@ -679,35 +684,35 @@ function forkAndGuard(b, d) {
   }
   const zc = 20.9;
   b.mechanic("front-caliper", () => {
-  d.plate(
-    "n5c-iron",
-    [
-      [691, 376],
-      [696, 373],
-      [702, 375],
-      [704, 385],
-      [699, 393],
-      [695, 407],
-      [689, 410],
-      [683, 406],
-      [685, 397],
-      [680, 398],
-      [680, 391],
-      [686, 382],
-    ],
-    zc,
-    8.8,
-    { bevel: 1.15 },
-  );
-  for (const [x, y] of [
-    [690, 384],
-    [686, 399],
-  ]) {
-    d.shaft("n5c-case", x, y, zc + 4.5, 3.62, 2.5, 22);
-    d.shaft("n5c-oxide", x, y, zc + 5.8, 2.83, 0.8, 12);
-  }
-  d.bolt(700, 379, 27.6, 1.62);
-  d.bolt(683, 403, 27.6, 1.51);
+    d.plate(
+      "n5c-iron",
+      [
+        [691, 376],
+        [696, 373],
+        [702, 375],
+        [704, 385],
+        [699, 393],
+        [695, 407],
+        [689, 410],
+        [683, 406],
+        [685, 397],
+        [680, 398],
+        [680, 391],
+        [686, 382],
+      ],
+      zc,
+      8.8,
+      { bevel: 1.15 },
+    );
+    for (const [x, y] of [
+      [690, 384],
+      [686, 399],
+    ]) {
+      d.shaft("n5c-case", x, y, zc + 4.5, 3.62, 2.5, 22);
+      d.shaft("n5c-oxide", x, y, zc + 5.8, 2.83, 0.8, 12);
+    }
+    d.bolt(700, 379, 27.6, 1.62);
+    d.bolt(683, 403, 27.6, 1.51);
   });
   d.tube(
     "n5c-rubber",
@@ -1328,32 +1333,51 @@ function engine(b, drawing) {
     d.rod("n5c-hardware", [509, 307, 31.5 * s], [507, 313, 31.5 * s], 1.55);
   }
   d = componentTools(b, drawing, "radiator");
-  // Rectangular radiator with a finned core, end tanks and formed coolant hoses.
-  for (const s of [-1, 1])
-    d.rod("n5c-iron", [607, 304, s * 39], [596, 366, s * 39], 3.45, 3.2, 16);
-  d.plate(
-    "n5c-iron",
-    [
-      [601, 303],
-      [609, 303],
-      [599, 365],
-      [589, 365],
-    ],
-    0,
-    75,
-    { bevel: 0.7 },
+  const core = (depth, down, side) => [
+    601 + depth - 0.17 * down,
+    334 + down,
+    side,
+  ];
+  b.mechanic("radiator", () =>
+    radiatorCore(b, {
+      at: (q, y, z) => at(core(q, y, z)),
+      width: 74,
+      height: 56,
+      depth: 7,
+      rows: 30,
+    }),
   );
-  for (let i = 0; i < 33; i++) {
-    const t = i / 32;
+  for (const s of [-1, 1]) {
+    const z = s * 39;
+    d.rod("cool-rail", core(0, -29, z), core(0, 29, z), 3.6, 3.55, 12);
     d.rod(
-      "n5c-oxide",
-      [608 - 10 * t, 305 + 57 * t, -37],
-      [608 - 10 * t, 305 + 57 * t, 37],
-      0.47,
-      0.47,
-      6,
+      "n5c-hardware",
+      core(-2, -24, z),
+      core(-2, -24, z + s * 6),
+      1.5,
+      1.5,
+      8,
     );
   }
+  d.rod("cool-rail", core(-1, -28, 37), core(-1, -34, 37), 3.4);
+  d.rod("n5c-cap", core(-1, -34, 37), core(-1, -36, 37), 4.6, 4.6, 12);
+  b.mechanic("cooling-fan", () => {
+    const fan = (q, y, z) => core(q - 6.5, y + 1.5, z - 4);
+    coolingFan(b, {
+      at: (q, y, z) => at(fan(q, y, z)),
+      rod: (key, a, end, radius) =>
+        drawing.rod(key, fan(...a), fan(...end), radius, radius, 12),
+      radius: 23.8,
+      blades: 5,
+    });
+    drawing.tube(
+      "n5c-rubber",
+      [fan(-8, 0, 0), fan(-10, -12, -12), fan(-11, -21, -24)],
+      0.63,
+      10,
+    );
+  });
+  d = componentTools(b, drawing, "coolant-hoses");
   for (const s of [-1, 1]) {
     d.tube(
       "n5c-rubber",
@@ -1369,26 +1393,26 @@ function engine(b, drawing) {
     );
     d.rod("n5c-cap", [566, 339, 35 * s], [564, 336, 35 * s], 2.9, 2.9, 12);
   }
-  // Fan shroud, plumbing and the recessed inner duct close the space visible
-  // through the lower fairing inlet on the actual motorcycle.
-  d.ellipsoid("n5c-recess", [578, 348, 0], [19, 30, 29]);
+  // The duct remains attached to the frame when the fan or core is isolated.
   for (const s of [-1, 1]) {
-    d.plate(
-      "n5c-recess",
-      [
-        [537, 308],
-        [562, 303],
-        [591, 310],
-        [609, 327],
-        [611, 345],
-        [593, 360],
-        [578, 376],
-        [561, 372],
-        [546, 349],
-      ],
-      s * 17.4,
-      3.0,
-      { bevel: 1 },
+    b.mechanic("frame", () =>
+      drawing.plate(
+        "n5c-recess",
+        [
+          [537, 308],
+          [562, 303],
+          [591, 310],
+          [609, 327],
+          [611, 345],
+          [593, 360],
+          [578, 376],
+          [561, 372],
+          [546, 349],
+        ],
+        s * 17.4,
+        3.0,
+        { bevel: 1 },
+      ),
     );
     d.tube(
       "n5c-case",
@@ -1421,7 +1445,8 @@ function engine(b, drawing) {
       2.08,
       12,
     );
-    d.plate(
+    const engine = componentTools(b, drawing, "engine");
+    engine.plate(
       "n5c-case",
       [
         [529, 392],
@@ -1436,8 +1461,16 @@ function engine(b, drawing) {
       4,
       { bevel: 1.45 },
     );
-    d.rod("n5c-enamel", [539, 391, 23 * s], [547, 412, 23 * s], 3.3, 3.8, 12);
+    engine.rod(
+      "n5c-enamel",
+      [539, 391, 23 * s],
+      [547, 412, 23 * s],
+      3.3,
+      3.8,
+      12,
+    );
   }
+  d = componentTools(b, drawing, "headers");
   for (const z of [-15, 15])
     d.tube(
       "n5c-header",
@@ -1853,6 +1886,7 @@ function controls(d) {
 }
 export function buildNinja500Chassis(b) {
   materials(b);
+  coolingMaterials(b);
   const d = drawing(b);
   b.mechanic("front-wheel", () => wheel(b, d, true));
   b.mechanic("rear-wheel", () => wheel(b, d, false));

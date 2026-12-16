@@ -786,16 +786,17 @@ function startStudio(
   marker.hidden = true;
   stage.append(marker);
   function renderStudio(viewCamera, interactive = false) {
-    const isolated = Boolean(stage.dataset.mechanicalIsolated);
-    const state = isolated ? "isolated" : stage.dataset.mechanicalState;
+    const showGround =
+      !stage.dataset.mechanicalIsolated && !stage.dataset.mechanicalOverview;
+    const state = showGround ? stage.dataset.mechanicalState : "without-ground";
     if (groundState !== state) {
       groundState = state;
-      for (const ground of groundShadows) ground.visible = !isolated;
+      for (const ground of groundShadows) ground.visible = showGround;
       if (software)
-        scene.userData.studioGround = isolated ? undefined : studioGround;
+        scene.userData.studioGround = showGround ? studioGround : undefined;
       if (!software) renderer.shadowMap.needsUpdate = true;
     }
-    if (!isolated) reflection?.render(renderer, viewCamera, interactive);
+    if (showGround) reflection?.render(renderer, viewCamera, interactive);
     if (software) renderer.render(scene, viewCamera, interactive);
     else renderer.render(scene, viewCamera);
   }

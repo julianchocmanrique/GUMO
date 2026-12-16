@@ -42,7 +42,24 @@ function reflector(b, side) {
     p.x += unit * 0.58 * fill;
     return p;
   };
-  b.grid("black", shell, 36, 14, { owner: "nose" });
+  b.grid("black", shell, 36, 14);
+  const housing = (u, v, depth) => {
+    const p = shell(u, v);
+    const taper = Math.sin(Math.PI * u);
+    p.x -= unit * (3 + 15 * taper) * depth;
+    p.z -= side * unit * (2 + 7 * taper) * depth;
+    return p;
+  };
+  b.grid("innerCowl", (u, v) => housing(u, 0, v), 24, 5);
+  b.grid("innerCowl", (u, v) => housing(u, 1, v), 24, 5);
+  b.grid("black", (u, v) => housing(u, v, 1), 24, 9);
+  const connector = housing(0.43, 0.55, 1);
+  b.box(
+    "black",
+    [connector.x / unit + 457, 515 - connector.y / unit, connector.z / unit],
+    [8.5, 6.4, 7.8],
+    -0.18,
+  );
   // Three reflector facets occupy separate radial bowls to avoid the baked
   // specular pattern and UV stretches of the old photographic projection.
   for (const [from, to, material] of [
@@ -64,7 +81,6 @@ function reflector(b, side) {
       },
       12,
       9,
-      { owner: "nose" },
     );
   }
   for (const [u, radius] of [
@@ -80,14 +96,12 @@ function reflector(b, side) {
       [x, y, z],
       [radius + 1.0, radius + 0.7, 1.9],
       [0, side * 0.36, -0.33],
-      "nose",
     );
     b.ball(
       "projector",
       [x + 0.32, y - 0.15, z + side * 1.28],
       [radius - 0.7, radius - 0.65, 1.84],
       [0, side * 0.36, -0.33],
-      "nose",
     );
   }
   // Narrow collimating ridges follow the molded curve and catch the studio
@@ -106,7 +120,6 @@ function reflector(b, side) {
         },
         2,
         9,
-        { owner: "nose" },
       );
     }
   }
@@ -116,7 +129,6 @@ function reflector(b, side) {
       shell(u, v, 1.25 + 1.8 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v)),
     36,
     14,
-    { owner: "nose" },
   );
 }
 
@@ -223,7 +235,6 @@ function cheek(b, side) {
     34,
     7,
   );
-  reflector(b, side);
 }
 
 function inlet(b) {
@@ -299,6 +310,7 @@ export function buildR62006Front(b) {
   b.mechanic("nose", () => {
     for (const side of [-1, 1]) {
       cheek(b, side);
+      b.mechanic("headlights", () => reflector(b, side));
       b.panel(
         "nose",
         [

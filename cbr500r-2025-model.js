@@ -1455,9 +1455,19 @@ export function buildCbr500R2025Model() {
   cockpit(b, d);
   b.finish();
   b.root.name = "Honda CBR500R ABS 2025 · Grand Prix Red (US)";
+  const radiator = {
+    label: "Honda CBR500RA 3AC · Despiece del radiador",
+    url: "https://www.partzilla.com/catalog/honda/motorcycle/2025/cbr500ra-3ac-cbr500ra-abs/radiator",
+  };
   return {
     root: b.root,
     parts: b.parts,
+    mechanicalSources: {
+      cooling: radiator,
+      radiator,
+      "cooling-fan": radiator,
+      "coolant-hoses": radiator,
+    },
     dispose: b.dispose,
     description:
       "Honda CBR500R estadounidense 2025 en Grand Prix Red. Carrocería, ópticas, escape y decoración reconstruidos con la fotografía de perfil de American Honda, la batalla de 55,5 pulgadas y perspectivas de la misma generación.",

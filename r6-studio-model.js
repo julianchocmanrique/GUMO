@@ -15,6 +15,11 @@ import { r62006MechanicalSources } from "./r6-2006-oem.js";
 import { addR62006Cockpit } from "./r6-2006-cockpit.js";
 import { lengthInMillimetres } from "./motorcycle-routing.js";
 import { mechanicalTags } from "./mechanical-tags.js";
+import {
+  coolingFan,
+  coolingMaterials,
+  radiatorCore,
+} from "./studio-cooling.js";
 
 // Longitudinal stations are proportional to the 1,380 mm wheelbase. The drawing plane is X/Y; +Z is the rider's right.
 const UNIT = 1.38 / 590,
@@ -1916,7 +1921,8 @@ function chassis(b, detailed2006) {
 function engineAndExhaust(b, e) {
   if (e.body === "2C0") buildR62006Engine(b);
   else buildSharedEngine(b);
-  buildR6Cooling(b);
+  if (e.body === "2C0") buildR62006Cooling(b);
+  else buildR6Cooling(b);
   buildR6Exhaust(b, e);
 }
 
@@ -1985,6 +1991,79 @@ function buildSharedEngine(b) {
   });
 }
 
+function buildR62006Cooling(b) {
+  coolingMaterials(b);
+  const core = (depth, down, side) => [
+    616 + depth - 0.27 * down + 8.7 * (side / 54) ** 2,
+    302 + down,
+    side,
+  ];
+  b.mechanic("radiator", () => {
+    radiatorCore(b, {
+      at: (d, y, z) => P(core(d, y, z)),
+      width: 107,
+      height: 70,
+      depth: 9,
+      rows: 36,
+    });
+    for (const side of [-1, 1]) {
+      const z = 55 * side;
+      b.rod("cool-rail", core(-0.8, -33, z), core(-0.8, 33, z), 4, 3.3, 16);
+      for (const y of [-29, 28]) {
+        const a = core(-2, y, z);
+        b.rod("black", a, core(-3, y, z + 4.3 * side), 4.2, 3.3);
+        b.rod("brushed", a, core(-2, y, z + 5.7 * side), 1.6, 1.6, 8);
+      }
+    }
+    b.rod("cool-rail", core(0, -31, 48), core(0, -40, 48), 4);
+    b.rod("brushed", core(0, -39, 48), core(0, -41, 48), 5.2, 5, 16);
+  });
+  for (const side of [-1, 1]) {
+    const at = (d, y, z) =>
+      core(d - 6, y + (side < 0 ? -2 : 2), z + side * 26.1);
+    b.mechanic(side < 0 ? "left-cooling-fan" : "right-cooling-fan", () => {
+      coolingFan(b, {
+        at: (d, y, z) => P(at(d, y, z)),
+        rod: (key, a, end, r) => b.rod(key, at(...a), at(...end), r, r, 12),
+        radius: side < 0 ? 22.7 : 23.7,
+        blades: 7,
+      });
+      b.tube(
+        "rubber",
+        [at(-8, 5, 0), at(-12, 19, side * 13), at(-13, 26, side * 21)],
+        0.6,
+        10,
+      );
+    });
+  }
+  b.mechanic("coolant-hoses", () => {
+    const inlet = [
+      [630, 283, -57],
+      [622, 284, -65],
+      [603, 281, -68],
+      [581, 289, -57],
+      [555, 298, -47],
+    ];
+    const outlet = [
+      [613, 329, 57],
+      [602, 338, 60],
+      [586, 355, 57],
+      [559, 353, 51],
+      [543, 339, 44],
+    ];
+    for (const route of [inlet, outlet]) {
+      b.tube("rubber", route, 3.7, 22);
+      for (const [a, end] of [
+        [route[0], route[1]],
+        [route.at(-1), route.at(-2)],
+      ]) {
+        const band = a.map((v, i) => v + 0.16 * (end[i] - v));
+        b.rod("brushed", a, band, 4.1, 4.1, 14);
+      }
+    }
+  });
+}
+
 function buildR6Cooling(b) {
   b.mechanic("cooling", () => {
     // Finned radiator and hoses visible through the opening behind the front wheel.
@@ -2019,36 +2098,90 @@ function buildR6Cooling(b) {
 
 function buildR6Exhaust(b, e) {
   b.mechanic("exhaust", () => {
-    for (let q = 0; q < 4; q++) {
-      const z = e.body === "2C0" ? -42 + q * 28 : -36 + q * 24;
+    b.mechanic("headers", () => {
+      const twoC0 = e.body === "2C0";
+      for (let q = 0; q < 4; q++) {
+        const z = twoC0 ? -42 + q * 28 : -36 + q * 24;
+        const endZ = twoC0
+          ? Math.sign(z) * (q === 0 || q === 3 ? 23 : 10)
+          : z * 0.4;
+        const start = twoC0 ? [546, 263, z] : [536, 254, z];
+        b.tube(
+          "bronze",
+          [
+            start,
+            [555, 258, z],
+            [574, 280, z],
+            [579, 320, z],
+            [565, 367, z],
+            [546, 400, z],
+            [510, 423, z * 0.75],
+            [475, 424, endZ],
+          ],
+          6.8,
+          25,
+        );
+        if (twoC0) {
+          b.rod("brushed", start, [550, 261, z], 9.6, 8.5, 16);
+          for (const side of [-1, 1])
+            b.rod(
+              "cast",
+              [546, 263, z + side * 9],
+              [550, 262, z + side * 9],
+              1.7,
+              1.8,
+              8,
+            );
+        }
+      }
+      if (twoC0) {
+        for (const side of [-1, 1])
+          b.rod(
+            "bronze",
+            [477, 424, side * 16.5],
+            [458, 424, side * 16.5],
+            11.4,
+            10.2,
+            18,
+          );
+        b.loft(
+          "brushed",
+          [
+            [396, 421, 434, 12],
+            [409, 411, 443, 29],
+            [443, 411, 443, 29],
+            [465, 415, 437, 26],
+            [474, 420, 432, 19],
+          ],
+          0.65,
+        );
+        for (const side of [-1, 1])
+          b.tube(
+            "cast",
+            [
+              [405, 429, side * 24],
+              [420, 431, side * 29],
+              [446, 431, side * 29],
+              [465, 429, side * 24],
+            ],
+            0.95,
+            15,
+          );
+        b.rod("alu", [447, 415, 22], [449, 409, 24], 2.8, 2.3, 8);
+      }
       b.tube(
         "bronze",
         [
-          e.body === "2C0" ? [546, 263, z] : [536, 254, z],
-          [555, 258, z],
-          [574, 280, z],
-          [579, 320, z],
-          [565, 367, z],
-          [546, 400, z],
-          [510, 423, z * 0.75],
-          [475, 424, z * 0.4],
+          e.body === "2C0" ? [441, 427, 12] : [492, 422, 0],
+          twoC0 ? [431, 427, 16] : [445, 427, 12],
+          [408, 420, 31],
+          [378, 405, 50],
+          [350, 389, 56],
         ],
-        6.8,
-        25,
+        10,
+        21,
       );
-    }
-    b.tube(
-      "bronze",
-      [
-        [492, 422, 0],
-        [445, 427, 12],
-        [408, 420, 31],
-        [378, 405, 50],
-        [350, 389, 56],
-      ],
-      10,
-      21,
-    );
+    });
     if (e.mufflerBody) e.mufflerBody(b, e);
     else if (e.body !== "2C0") generationMuffler(b, e);
     else {

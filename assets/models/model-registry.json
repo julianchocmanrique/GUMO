@@ -5296,7 +5296,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": null
     },
@@ -6077,7 +6077,7 @@
         "reference": "vistas documentadas",
         "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "89f7517cfb96cbfbfa5e02d9235f580d46d44cbecbbc4e92256f9f213300d2b9",
+      "signature": "1d08a5882fef2335f82f094d5fdac1f7a653029f8804a9675eff58c9be6a5a06",
       "description": "Honda CBR500R estadounidense 2025 en Grand Prix Red. Carrocería, ópticas, escape y decoración reconstruidos con la fotografía de perfil de American Honda, la batalla de 55,5 pulgadas y perspectivas de la misma generación.",
       "paint": [
         {
@@ -6165,8 +6165,8 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 167619,
-        "meshes": 111,
+        "triangles": 169075,
+        "meshes": 117,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
           2.066,
@@ -6399,7 +6399,7 @@
             "parent": null,
             "status": "modeled",
             "paint": [],
-            "source": "https://powersports.honda.com/motorcycle/sport/cbr500r/2025/cbr500r",
+            "source": "https://www.partzilla.com/catalog/honda/motorcycle/2025/cbr500ra-3ac-cbr500ra-abs/radiator",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -6413,7 +6413,35 @@
             "parent": "cooling",
             "status": "modeled",
             "paint": [],
-            "source": "https://powersports.honda.com/motorcycle/sport/cbr500r/2025/cbr500r",
+            "source": "https://www.partzilla.com/catalog/honda/motorcycle/2025/cbr500ra-3ac-cbr500ra-abs/radiator",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "cooling-fan",
+            "label": "Electroventilador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.partzilla.com/catalog/honda/motorcycle/2025/cbr500ra-3ac-cbr500ra-abs/radiator",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "coolant-hoses",
+            "label": "Mangueras del radiador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.partzilla.com/catalog/honda/motorcycle/2025/cbr500ra-3ac-cbr500ra-abs/radiator",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -6429,6 +6457,20 @@
             "paint": [
               "muffler"
             ],
+            "source": "https://powersports.honda.com/motorcycle/sport/cbr500r/2025/cbr500r",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
             "source": "https://powersports.honda.com/motorcycle/sport/cbr500r/2025/cbr500r",
             "actions": [
               "inspeccionar",
@@ -6666,7 +6708,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "línea base previa a la comprobación del cargador final"
+        "timingRevision": "carga diferida actual"
       },
       "visualReview": {
         "comparisonSheet": "docs/modeling/comparativas/cbr500r-2025-grand-prix-red.webp",
@@ -7904,7 +7946,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "diagnosis": "La torre y el depósito aparecían separados y el volumen del escape no coincidía con la KLR de serie.",
@@ -7923,7 +7965,7 @@
       "variant": "Ninja 500 ABS",
       "family": "sport",
       "studioRoute": "#/moto/kawasaki-ninja-500-abs-2025-estados-unidos/3d",
-      "poster": "assets/studio/catalog/kawasaki-ninja-500-abs-2025-estados-unidos.webp?rev=681a5af4c110e701",
+      "poster": "assets/studio/catalog/kawasaki-ninja-500-abs-2025-estados-unidos.webp?rev=52cbcdd200f02e73",
       "modes": {
         "primary": "estudio de pintura 3D",
         "external3D": null,
@@ -8061,7 +8103,7 @@
         "reference": "vistas documentadas",
         "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "5db845d314b32597be1cbc25a8589c2acc7c0cf63e8ff8ee8a8963a5cf3f3878",
+      "signature": "1191a677bf667f7bab9387c585710f0d4b509c374e17e241277e691824395901",
       "description": "Reconstrucción exterior de la Ninja 500 ABS 2025 en plata y gris. Los contornos se trazaron sobre los perfiles de Kawasaki y se ajustaron a su distancia entre ejes.",
       "paint": [
         {
@@ -8149,8 +8191,8 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 221717,
-        "meshes": 165,
+        "triangles": 223385,
+        "meshes": 173,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
           1.9907,
@@ -8397,7 +8439,7 @@
             "parent": null,
             "status": "modeled",
             "paint": [],
-            "source": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-ninja-500",
+            "source": "https://www.kawasaki.com/en-us/owner-center/parts/347296/2025/EX500GSFNL",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -8408,6 +8450,34 @@
           {
             "id": "radiator",
             "label": "Radiador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.kawasaki.com/en-us/owner-center/parts/347296/2025/EX500GSFNL",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "cooling-fan",
+            "label": "Electroventilador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.kawasaki.com/en-us/owner-center/parts/347296/2025/EX500GSFNL",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "coolant-hoses",
+            "label": "Mangueras del radiador",
             "parent": "cooling",
             "status": "modeled",
             "paint": [],
@@ -8427,7 +8497,21 @@
             "paint": [
               "muffler"
             ],
-            "source": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-ninja-500",
+            "source": "https://www.kawasaki.com/en-us/owner-center/parts/347274/2025/EX500GSFNL",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.kawasaki.com/en-us/owner-center/parts/347274/2025/EX500GSFNL",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -8443,7 +8527,7 @@
             "paint": [
               "muffler"
             ],
-            "source": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-ninja-500",
+            "source": "https://www.kawasaki.com/en-us/owner-center/parts/347274/2025/EX500GSFNL",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -9391,7 +9475,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": null
     },
@@ -9406,7 +9490,7 @@
       "variant": "Z500 ABS",
       "family": "naked",
       "studioRoute": "#/moto/kawasaki-z500-abs-2025-estados-unidos/3d",
-      "poster": "assets/studio/catalog/kawasaki-z500-abs-2025-estados-unidos.webp?rev=2b16f48ff0fdd9ee",
+      "poster": "assets/studio/catalog/kawasaki-z500-abs-2025-estados-unidos.webp?rev=b4301d38f236ae19",
       "modes": {
         "primary": "estudio de pintura 3D",
         "external3D": null,
@@ -9504,7 +9588,7 @@
         "reference": "vistas documentadas",
         "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "fe1d9037b46c766df90a6e1e5f2450422692d2985d79d1599e3316640d1d9be0",
+      "signature": "4295a17147defcfe1d8561285250215b51165e9d49a60c3f8047b77d80cf1d64",
       "description": "Reconstrucción exterior de la Z500 ABS estadounidense de 2025, en Metallic Spark Black y Metallic Matte Graphenesteel Gray. La máscara, el depósito, los deflectores y el colín siguen los perfiles de fábrica de la ER500E.",
       "paint": [
         {
@@ -9585,8 +9669,8 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 133330,
-        "meshes": 133,
+        "triangles": 134998,
+        "meshes": 141,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
           1.9942,
@@ -9839,6 +9923,34 @@
             ]
           },
           {
+            "id": "cooling-fan",
+            "label": "Electroventilador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-z500-abs",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "coolant-hoses",
+            "label": "Mangueras del radiador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-z500-abs",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
             "id": "exhaust",
             "label": "Escape",
             "parent": null,
@@ -9846,6 +9958,20 @@
             "paint": [
               "muffler"
             ],
+            "source": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-z500-abs",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
             "source": "https://www.kawasaki.com/en-us/products/ProductSpecSheetPDF/2025-z500-abs",
             "actions": [
               "inspeccionar",
@@ -50072,7 +50198,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": null
     },
@@ -50830,7 +50956,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": null
     },
@@ -50845,7 +50971,7 @@
       "variant": "GPD155-A · BUB1",
       "family": "maxi",
       "studioRoute": "#/moto/yamaha-nmax-connected-2026-colombia/3d",
-      "poster": "assets/studio/catalog/yamaha-nmax-connected-2026-colombia.webp?rev=ce9fe5fa67e902c3",
+      "poster": "assets/studio/catalog/yamaha-nmax-connected-2026-colombia.webp?rev=e8e6162b8bc80438",
       "modes": {
         "primary": "estudio de pintura 3D",
         "external3D": "https://sketchfab.com/models/a7d088629b2f431684cb13894dfbc066/embed",
@@ -50945,7 +51071,7 @@
         "reference": "vistas documentadas",
         "visual": "contraste parcial documentado con referencias; aprobación integral pendiente"
       },
-      "signature": "46f5d197f7fbf3844d3cf256e1a69b0d2f95c3e6f24d1f5ba6846ff4654cc70a",
+      "signature": "98a4a64d2b36d869c2d529052805382e08fc056419e5091b81fef581732a3fbf",
       "description": "Reconstrucción exterior de la NMAX Connected colombiana GPD155-A BUB1 en rojo VRC1. Se tomaron como referencia el carenado, las luces y las ruedas de 13 pulgadas de Yamaha y la distancia entre ejes de 1.340 mm.",
       "paint": [
         {
@@ -51033,8 +51159,8 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 88412,
-        "meshes": 87,
+        "triangles": 90042,
+        "meshes": 93,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
           1.8961,
@@ -51254,7 +51380,7 @@
             "parent": null,
             "status": "modeled",
             "paint": [],
-            "source": "https://experiencia.incolmotos-yamaha.com.co/nmax/",
+            "source": "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2021/03/N-MAX-BUB1_2026.pdf#page=11",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -51268,7 +51394,49 @@
             "parent": "cooling",
             "status": "modeled",
             "paint": [],
-            "source": "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2021/03/N-MAX-BUB1_2026.pdf#page=12",
+            "source": "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2021/03/N-MAX-BUB1_2026.pdf#page=11",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "mechanical-fan",
+            "label": "Ventilador de refrigeración",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2021/03/N-MAX-BUB1_2026.pdf#page=11",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "radiator-cover",
+            "label": "Cubierta del radiador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2021/03/N-MAX-BUB1_2026.pdf#page=11",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "coolant-hoses",
+            "label": "Mangueras del radiador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2021/03/N-MAX-BUB1_2026.pdf#page=11",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -51548,7 +51716,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "línea base previa a la comprobación del cargador final"
+        "timingRevision": "carga diferida actual"
       },
       "visualReview": {
         "comparisonSheet": "docs/modeling/comparativas/nmax-connected-bub1.webp",
@@ -52087,6 +52255,20 @@
             "paint": [
               "muffler"
             ],
+            "source": "https://global.yamaha-motor.com/showroom/cp/collection/yzf-r6/",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
             "source": "https://global.yamaha-motor.com/showroom/cp/collection/yzf-r6/",
             "actions": [
               "inspeccionar",
@@ -52927,6 +53109,20 @@
             "paint": [
               "muffler"
             ],
+            "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u5ebs2.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
             "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u5ebs2.pdf",
             "actions": [
               "inspeccionar",
@@ -53812,6 +54008,20 @@
             ]
           },
           {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://global.yamaha-motor.com/news/2000/0913/intermot.html",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
             "id": "muffler",
             "label": "Silenciador",
             "parent": "exhaust",
@@ -54650,6 +54860,20 @@
             "paint": [
               "muffler"
             ],
+            "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u5mts1.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
             "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u5mts1.pdf",
             "actions": [
               "inspeccionar",
@@ -55512,6 +55736,20 @@
             ]
           },
           {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://global.yamaha-motor.com/news/2002/0911/yzf-r6.html",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
             "id": "muffler",
             "label": "Silenciador",
             "parent": "exhaust",
@@ -56350,6 +56588,20 @@
             "paint": [
               "muffler"
             ],
+            "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u5sls1.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
             "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u5sls1.pdf",
             "actions": [
               "inspeccionar",
@@ -57305,6 +57557,20 @@
             ]
           },
           {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://global.yamaha-motor.com/news/2004/0915/r6.html",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
             "id": "muffler",
             "label": "Silenciador",
             "parent": "exhaust",
@@ -57625,7 +57891,7 @@
       "variant": "YZF-R6",
       "family": "sport",
       "studioRoute": "#/moto/yamaha-r6-2006/3d",
-      "poster": "assets/studio/catalog/yamaha-r6-2006.webp?rev=8fe5c619f07e782a",
+      "poster": "assets/studio/catalog/yamaha-r6-2006.webp?rev=64dcf02101a32197",
       "modes": {
         "primary": "estudio de pintura 3D",
         "external3D": null,
@@ -57732,7 +57998,7 @@
         "reference": "referencia fotográfica parcial",
         "visual": "cotejo visual documentado; fidelidad integral pendiente"
       },
-      "signature": "e5895ca4ceb5197740111786cc6b6a2778cbfe5dc5b279809c3f9fa054f54cce",
+      "signature": "be25f9669e85181c6c2b3b33703ac5d105cd1d9cac57f9266f6cfcf2ca4b2320",
       "description": "Yamaha YZF-R6 2006 · Blanco y rojo. Reconstrucción de la 2C0 con ópticas, toma central, carenado y conjunto exterior del motor de cuatro cilindros. El filete de los rines y la cadena dorada forman parte del acabado personalizado.",
       "paint": [
         {
@@ -57761,7 +58027,7 @@
           "label": "Cúpula frontal",
           "material": "MeshPhysicalMaterial",
           "color": "#e8e9ed",
-          "objects": 11
+          "objects": 6
         },
         {
           "id": "tail",
@@ -57820,8 +58086,8 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 327041,
-        "meshes": 211,
+        "triangles": 338433,
+        "meshes": 227,
         "instancedMeshes": 31,
         "sceneExtentXYZ": [
           2.0051,
@@ -57919,6 +58185,20 @@
             "status": "modeled",
             "paint": [],
             "source": "https://motoblu.co/wp/download/402/yzf-r6/3808/r6-2c01_2006-espana#page=66",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headlights",
+            "label": "Ópticas delanteras",
+            "parent": "nose",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://motoblu.co/wp/download/402/yzf-r6/3808/r6-2c01_2006-espana#page=77",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -58133,6 +58413,62 @@
             ]
           },
           {
+            "id": "cooling-fan",
+            "label": "Electroventilador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://motoblu.co/wp/download/402/yzf-r6/3808/r6-2c01_2006-espana#page=15",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "left-cooling-fan",
+            "label": "Electroventilador izquierdo",
+            "parent": "cooling-fan",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://motoblu.co/wp/download/402/yzf-r6/3808/r6-2c01_2006-espana#page=15",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "right-cooling-fan",
+            "label": "Electroventilador derecho",
+            "parent": "cooling-fan",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://motoblu.co/wp/download/402/yzf-r6/3808/r6-2c01_2006-espana#page=15",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "coolant-hoses",
+            "label": "Mangueras del radiador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://motoblu.co/wp/download/402/yzf-r6/3808/r6-2c01_2006-espana#page=15",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
             "id": "exhaust",
             "label": "Escape",
             "parent": null,
@@ -58140,6 +58476,20 @@
             "paint": [
               "muffler"
             ],
+            "source": "https://motoblu.co/wp/download/402/yzf-r6/3808/r6-2c01_2006-espana#page=24",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
             "source": "https://motoblu.co/wp/download/402/yzf-r6/3808/r6-2c01_2006-espana#page=24",
             "actions": [
               "inspeccionar",
@@ -58445,7 +58795,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "línea base previa a la comprobación del cargador final"
+        "timingRevision": "carga diferida actual"
       },
       "visualReview": {
         "comparisonSheet": "docs/modeling/comparativas/r6-2006-blanco-rojo.webp",
@@ -58471,7 +58821,7 @@
       "variant": "YZF-R6",
       "family": "sport",
       "studioRoute": "#/moto/yamaha-r6-2007/3d",
-      "poster": "assets/studio/catalog/yamaha-r6-2007.webp?rev=32b931b9b1afbe9a",
+      "poster": "assets/studio/catalog/yamaha-r6-2007.webp?rev=0a2f8e36face37f3",
       "modes": {
         "primary": "estudio de pintura 3D",
         "external3D": null,
@@ -58604,7 +58954,7 @@
         "reference": "referencia fotográfica parcial",
         "visual": "cotejo visual documentado; fidelidad integral pendiente"
       },
-      "signature": "d2376fc0b2d9a8f0f3b0fd7646e3b445c3456137f7ee65fa8e51e129b7c89520",
+      "signature": "c3330726e5b004df4b889e0ee2bdb4ee05e12b718e550eb44e1fb92d8be4fd95",
       "description": "Yamaha YZF-R6 2007 · Azul y grafito. Reconstrucción de la 2C0 con salida corta derecha, doble óptica, horquilla dorada y filete plateado del acabado azul.",
       "paint": [
         {
@@ -58633,7 +58983,7 @@
           "label": "Cúpula frontal",
           "material": "MeshPhysicalMaterial",
           "color": "#253b9c",
-          "objects": 11
+          "objects": 6
         },
         {
           "id": "tail",
@@ -58692,8 +59042,8 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 306330,
-        "meshes": 199,
+        "triangles": 317722,
+        "meshes": 215,
         "instancedMeshes": 31,
         "sceneExtentXYZ": [
           2.0051,
@@ -58787,6 +59137,20 @@
           {
             "id": "windscreen",
             "label": "Cúpula",
+            "parent": "nose",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u2c0s1.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headlights",
+            "label": "Ópticas delanteras",
             "parent": "nose",
             "status": "modeled",
             "paint": [],
@@ -59005,6 +59369,62 @@
             ]
           },
           {
+            "id": "cooling-fan",
+            "label": "Electroventilador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u2c0s1.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "left-cooling-fan",
+            "label": "Electroventilador izquierdo",
+            "parent": "cooling-fan",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u2c0s1.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "right-cooling-fan",
+            "label": "Electroventilador derecho",
+            "parent": "cooling-fan",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u2c0s1.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "coolant-hoses",
+            "label": "Mangueras del radiador",
+            "parent": "cooling",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u2c0s1.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
             "id": "exhaust",
             "label": "Escape",
             "parent": null,
@@ -59012,6 +59432,20 @@
             "paint": [
               "muffler"
             ],
+            "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u2c0s1.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
             "source": "https://www.bike-parts-yam.es/thumbs/y/pdf/u2c0s1.pdf",
             "actions": [
               "inspeccionar",
@@ -59317,7 +59751,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "línea base previa a la comprobación del cargador final"
+        "timingRevision": "carga diferida actual"
       },
       "visualReview": {
         "diagnosis": "Las superficies de la primera reconstrucción R6 se compartían con perfiles simplificados. Faltaba separar las formas por generación y la carrocería del acabado anual.",
@@ -67685,6 +68119,20 @@
             ]
           },
           {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2017/YZF600R6/Factsheets/2017-YZF600R6_es-ES.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
             "id": "muffler",
             "label": "Silenciador",
             "parent": "exhaust",
@@ -68558,6 +69006,20 @@
             "paint": [
               "muffler"
             ],
+            "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2018/YZF600R6/Factsheets/2018-YZF600R6_es-ES.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
             "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2018/YZF600R6/Factsheets/2018-YZF600R6_es-ES.pdf",
             "actions": [
               "inspeccionar",
@@ -69449,6 +69911,20 @@
             ]
           },
           {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2019/YZF600R6/Factsheets/2019-YZF600R6_es-ES.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
             "id": "muffler",
             "label": "Silenciador",
             "parent": "exhaust",
@@ -70325,6 +70801,20 @@
             ]
           },
           {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2020/YZF600R6/Factsheets/2020-YZF600R6_es-ES.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
             "id": "muffler",
             "label": "Silenciador",
             "parent": "exhaust",
@@ -71160,6 +71650,20 @@
             "paint": [
               "muffler"
             ],
+            "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2021/YZFR6RACE/Factsheets/2021-YZFR6RACE_en.pdf",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
             "source": "https://cdn2.yamaha-motor.eu/prod/product-assets/2021/YZFR6RACE/Factsheets/2021-YZFR6RACE_en.pdf",
             "actions": [
               "inspeccionar",

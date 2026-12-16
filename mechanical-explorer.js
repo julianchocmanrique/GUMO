@@ -1,5 +1,6 @@
 import * as THREE from "./vendor/three.module.js";
 import { buildMechanicalGraph } from "./mechanical-graph.js";
+import { assemblyOffsets } from "./mechanical-overview.js";
 
 const availability = {
   modeled: "Disponible en 3D",
@@ -195,13 +196,12 @@ export function mountMechanicalExplorer({
       },
     ]),
   );
-  const length = Math.max(
-    0.01,
-    new THREE.Box3()
-      .setFromObject(bike.root)
-      .getSize(new THREE.Vector3())
-      .length(),
-  );
+  const bounds = new THREE.Box3()
+    .setFromObject(bike.root)
+    .getSize(new THREE.Vector3());
+  const length = Math.max(0.01, bounds.length());
+  const overviewOffsets = assemblyOffsets(groups, bounds, moto.category);
+  const overview = { id: "overview", nodes: [...baseline.keys()] };
   const initialPan = orbit.enablePan;
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const compactQuery = window.matchMedia("(max-width: 700px)");
@@ -228,6 +228,7 @@ export function mountMechanicalExplorer({
   let raf = 0;
   let highlightUntil = 0;
   let highlightTimer = 0;
+  let overviewActive = false;
   const hidden = new Set();
   const namedSlots = new Map();
   const updates = new Set();
@@ -275,6 +276,7 @@ export function mountMechanicalExplorer({
   currentTitle.tabIndex = -1;
   const currentStatus = element("p", "gme-availability");
   const currentDescription = element("p", "gme-description");
+  const movedParts = element("p", "gme-description gme-moved");
   const source = element("div", "gme-detail-source");
   const detailActions = element("div", "gme-actions");
   detail.append(
@@ -282,6 +284,7 @@ export function mountMechanicalExplorer({
     currentTitle,
     currentStatus,
     currentDescription,
+    movedParts,
     source,
     detailActions,
   );
@@ -303,13 +306,35 @@ export function mountMechanicalExplorer({
   });
   detailActions.append(focus, isolate, context, paint, motor);
   const stableActions = element("div", "gme-stable-actions");
+  const viewAssembly = action("Vista de ensamble", "overview", showOverview);
+  const separation = element("div", "gme-separation");
+  const separationLabel = element("label", "gme-label", "Separación de piezas");
+  const range = element("input");
+  range.id = panelId + "-separation";
+  range.type = "range";
+  range.min = "0";
+  range.max = "100";
+  range.value = "84";
+  range.step = "1";
+  separationLabel.htmlFor = range.id;
+  const separationValue = element("output");
+  separationValue.setAttribute("for", range.id);
+  separation.append(separationLabel, separationValue, range);
+  on(range, "input", () => {
+    if (!overviewActive || range.disabled) return;
+    cancelTransition();
+    for (const [node, target] of overviewTargets(range.valueAsNumber / 100))
+      node.position.copy(target);
+    publish();
+    draw();
+  });
   const restore = action("Volver a montar", "restore", () => restoreAssembly());
   const prior = action(
     "Recuperar vista anterior",
     "previous-view",
     restoreView,
   );
-  stableActions.append(restore, prior);
+  stableActions.append(viewAssembly, restore, prior);
   const live = element("p", "gme-live");
   live.setAttribute("role", "status");
   live.setAttribute("aria-live", "polite");
@@ -319,7 +344,14 @@ export function mountMechanicalExplorer({
   overlay.setAttribute("aria-hidden", "true");
   stage.append(overlay);
   panel.classList.add("gme-panel");
-  panel.replaceChildren(headingRow, browser, detail, stableActions, live);
+  panel.replaceChildren(
+    headingRow,
+    stableActions,
+    separation,
+    browser,
+    detail,
+    live,
+  );
 
   function getState() {
     return {
@@ -329,6 +361,7 @@ export function mountMechanicalExplorer({
       selectedId: selection,
       exposedId: exposureId,
       isolatedId,
+      overviewActive,
       hiddenIds: Array.from(hidden),
     };
   }
@@ -342,6 +375,12 @@ export function mountMechanicalExplorer({
     panel.dataset.mechanicalIsolated = isolatedId ?? "";
     stage.dataset.mechanicalState = active ? state : "mounted";
     stage.dataset.mechanicalIsolated = isolatedId ?? "";
+    stage.dataset.mechanicalOverview = active && overviewActive ? "true" : "";
+    viewAssembly.hidden = !overviewOffsets.size;
+    viewAssembly.setAttribute("aria-pressed", String(overviewActive));
+    separation.hidden = !overviewActive;
+    range.disabled = state === "opening-overview";
+    separationValue.textContent = `${range.value} %`;
     detail.hidden = !selected;
     if (selected) {
       currentPath.textContent = pathFor(selected);
@@ -353,6 +392,16 @@ export function mountMechanicalExplorer({
           : availability[selected.status] || "Disponible en 3D";
       currentDescription.textContent = selected.description || "";
       currentDescription.hidden = !selected.description;
+      const moved =
+        !overviewActive && !isolatedId && exposureId === selection
+          ? [...graph.exposure(selection).keys()]
+              .map((id) => components.get(id)?.label)
+              .filter(Boolean)
+          : [];
+      movedParts.hidden = !moved.length;
+      movedParts.textContent = moved.length
+        ? `Piezas apartadas · ${moved.join(", ")}`
+        : "";
       const link = sourceLink(selected.source);
       source.replaceChildren(...(link ? [link] : []));
       source.hidden = !link;
@@ -593,8 +642,8 @@ export function mountMechanicalExplorer({
     draw();
   }
 
-  function boundsFor(component, targets) {
-    const bounds = new THREE.Box3();
+  function visibleBounds(component, targets) {
+    const boxes = [];
     bike.root.updateWorldMatrix(true, true);
     for (const node of component.nodes) {
       if (!node.visible) continue;
@@ -606,13 +655,25 @@ export function mountMechanicalExplorer({
           .sub(node.parent.localToWorld(node.position.clone()));
         piece.translate(shift);
       }
-      bounds.union(piece);
+      if (!piece.isEmpty()) boxes.push(piece);
     }
-    return bounds;
+    return boxes;
+  }
+
+  function boundsFor(component, targets) {
+    return visibleBounds(component, targets).reduce(
+      (bounds, piece) => bounds.union(piece),
+      new THREE.Box3(),
+    );
   }
 
   function fit(component, targets, standardAngle) {
-    const bounds = boundsFor(component, targets);
+    const fullAssembly = component === overview;
+    const pieces = visibleBounds(component, targets);
+    const bounds = pieces.reduce(
+      (box, piece) => box.union(piece),
+      new THREE.Box3(),
+    );
     if (bounds.isEmpty()) return null;
     const target = bounds.getCenter(new THREE.Vector3());
     const radius = Math.max(
@@ -620,10 +681,12 @@ export function mountMechanicalExplorer({
       length * 0.003,
     );
     const direction = (
-      standardAngle
-        ? (graph.view(component.id)?.clone() ??
-          new THREE.Vector3(0.35, 0.25, 1))
-        : camera.position.clone().sub(orbit.target)
+      fullAssembly
+        ? new THREE.Vector3(0.25, 0.32, 1)
+        : standardAngle
+          ? (graph.view(component.id)?.clone() ??
+            new THREE.Vector3(0.35, 0.25, 1))
+          : camera.position.clone().sub(orbit.target)
     ).normalize();
     const spherical = new THREE.Spherical().setFromVector3(direction);
     spherical.phi = THREE.MathUtils.clamp(
@@ -637,10 +700,12 @@ export function mountMechanicalExplorer({
       .normalize();
     const up = new THREE.Vector3().crossVectors(direction, right).normalize();
     const vertical =
-      Math.tan(THREE.MathUtils.degToRad(camera.getEffectiveFOV()) / 2) / 1.19;
+      Math.tan(THREE.MathUtils.degToRad(camera.getEffectiveFOV()) / 2) /
+      (fullAssembly ? 1.1 : 1.19);
     const horizontal = vertical * Math.max(camera.aspect, 0.14);
     let distance = 0;
-    for (const point of corners(bounds)) {
+    const points = fullAssembly ? pieces.flatMap(corners) : corners(bounds);
+    for (const point of points) {
       point.sub(target);
       distance = Math.max(
         distance,
@@ -651,7 +716,7 @@ export function mountMechanicalExplorer({
           ),
       );
     }
-    distance = Math.max(distance, radius * 1.32);
+    distance = Math.max(distance, radius * (fullAssembly ? 1 : 1.32));
     return {
       target,
       position: target.clone().addScaledVector(direction, distance),
@@ -724,15 +789,20 @@ export function mountMechanicalExplorer({
     }
     bike.root.updateWorldMatrix(true, true);
   }
-  function posesFor(id) {
-    const offset = id ? graph.exposure(id) : new Map();
+  function posesFromOffsets(offset, strength = 1) {
     const targets = new Map();
     for (const [key, node] of groups) {
       const base = baseline.get(node).position;
-      targets.set(node, base.clone().add(offset.get(key) || identity));
+      targets.set(
+        node,
+        base.clone().addScaledVector(offset?.get(key) || identity, strength),
+      );
     }
     return targets;
   }
+  const posesFor = (id) => posesFromOffsets(id ? graph.exposure(id) : null);
+  const overviewTargets = (strength) =>
+    posesFromOffsets(overviewOffsets, strength);
 
   function transition({
     targets = new Map(),
@@ -858,6 +928,7 @@ export function mountMechanicalExplorer({
       }
       if (request !== intent || !active) return { status: "cancelled" };
     }
+    overviewActive = false;
     rememberCamera();
     const savedHidden = Array.from(hidden);
     const savedIsolation = isolatedId;
@@ -918,6 +989,7 @@ export function mountMechanicalExplorer({
     if (!active || !physical(part))
       return Promise.resolve({ status: "unavailable" });
     ++intent;
+    overviewActive = false;
     rememberCamera();
     hideHighlight();
     if (selection !== id) onSelection?.();
@@ -978,6 +1050,7 @@ export function mountMechanicalExplorer({
   function restoreAssembly() {
     if (!active || disposed) return Promise.resolve({ status: "cancelled" });
     ++intent;
+    overviewActive = false;
     onSelection?.();
     selection = null;
     exposureId = null;
@@ -1002,6 +1075,30 @@ export function mountMechanicalExplorer({
     });
   }
 
+  function showOverview() {
+    if (!active || disposed) return;
+    if (overviewActive) return restoreAssembly();
+    ++intent;
+    rememberCamera();
+    onSelection?.();
+    hideHighlight();
+    overviewActive = true;
+    selection = exposureId = isolatedId = null;
+    completedExposure = completedIsolation = null;
+    hidden.clear();
+    syncVisibility();
+    state = "opening-overview";
+    if (compactQuery.matches) expandBrowser(false);
+    publish("Vista de ensamble");
+    return transition({
+      targets: overviewTargets(range.valueAsNumber / 100),
+      cameraEnd: fit(overview, overviewTargets(1), true),
+      time: 560,
+      finalState: "overview",
+      after: () => publish(),
+    });
+  }
+
   function activate() {
     if (disposed || active) return;
     active = true;
@@ -1011,6 +1108,7 @@ export function mountMechanicalExplorer({
   function deactivate() {
     if (!active) return;
     ++intent;
+    overviewActive = false;
     onSelection?.();
     cancelTransition();
     hideHighlight();
