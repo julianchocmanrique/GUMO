@@ -108,7 +108,7 @@ function tools(b) {
       THREE.MathUtils.lerp(v, stations[i + 1][j], n - i),
     );
   }
-  return { rod, tube, disc, bolt, plate, grid, section };
+  return { rod, tube, disc, bolt, plate, grid, section, mechanic: b.mechanic };
 }
 
 function palette(b) {
@@ -148,6 +148,7 @@ function wheels(b) {
       frontRotor: 0.155,
       paint: b.mats[front ? "front-rim" : "rear-rim"],
     });
+    wheel.userData.mechanicalId = front ? "front-wheel" : "rear-wheel";
     wheel.position.set(x, y, 0);
     for (const sign of [-1, 1]) {
       const trim = new THREE.Mesh(
@@ -248,56 +249,58 @@ function frontEnd(d) {
       16,
     );
   }
-  // Front mudguard crown tapers forwards, with separate fork-following cheeks.
-  // Stations are [longitudinal position, crown height, half width, edge drop].
-  const crown = [
-    [588, 347, 8, 2],
-    [594, 331, 16, 7],
-    [604, 311, 22, 8],
-    [622, 299, 24, 8],
-    [645, 292, 24.6, 9],
-    [667, 289, 24.4, 8],
-    [685, 290, 23, 7],
-    [705, 295, 18, 4],
-    [717, 300, 7, 1],
-  ];
-  d.grid("fender", 48, 26, (u, v) => {
-    const [x, y, w, drop] = d.section(crown, u);
-    const side = v * 2 - 1;
-    return [x, y + side * side * drop, w * side];
-  });
-  for (const s of [-1, 1]) {
-    const rows = [
-      [610, 316, 329, 19, 24],
-      [624, 304, 324, 22, 26],
-      [637, 300, 334, 23, 30],
-      [647, 297, 350, 23, 34],
-      [657, 297, 363, 23, 35.2],
-      [663, 311, 366, 24, 36],
-      [669, 333, 364, 27, 36],
-      [675, 346, 358, 31, 35.4],
-      [678, 351, 353, 33, 34],
+  d.mechanic("fender", () => {
+    // Front mudguard crown tapers forwards, with separate fork-following cheeks.
+    // Stations are [longitudinal position, crown height, half width, edge drop].
+    const crown = [
+      [588, 347, 8, 2],
+      [594, 331, 16, 7],
+      [604, 311, 22, 8],
+      [622, 299, 24, 8],
+      [645, 292, 24.6, 9],
+      [667, 289, 24.4, 8],
+      [685, 290, 23, 7],
+      [705, 295, 18, 4],
+      [717, 300, 7, 1],
     ];
-    d.grid("fender", 48, 12, (u, v) => {
-      const [x, hi, lo, z1, z2] = d.section(rows, u);
-      return [
-        x + (1 - v) * 1.2,
-        hi + (lo - hi) * v,
-        (z1 + (z2 - z1) * Math.sin((v * Math.PI) / 2)) * s,
-      ];
+    d.grid("fender", 48, 26, (u, v) => {
+      const [x, y, w, drop] = d.section(crown, u);
+      const side = v * 2 - 1;
+      return [x, y + side * side * drop, w * side];
     });
-    d.tube(
-      "r14Black",
-      [
-        [600, 330, 21 * s],
-        [594, 342, 20 * s],
-        [591, 351, 16 * s],
-      ],
-      1.4,
-      10,
-    );
-    d.bolt(662, 358, 35.5 * s, 2.6, s);
-  }
+    for (const s of [-1, 1]) {
+      const rows = [
+        [610, 316, 329, 19, 24],
+        [624, 304, 324, 22, 26],
+        [637, 300, 334, 23, 30],
+        [647, 297, 350, 23, 34],
+        [657, 297, 363, 23, 35.2],
+        [663, 311, 366, 24, 36],
+        [669, 333, 364, 27, 36],
+        [675, 346, 358, 31, 35.4],
+        [678, 351, 353, 33, 34],
+      ];
+      d.grid("fender", 48, 12, (u, v) => {
+        const [x, hi, lo, z1, z2] = d.section(rows, u);
+        return [
+          x + (1 - v) * 1.2,
+          hi + (lo - hi) * v,
+          (z1 + (z2 - z1) * Math.sin((v * Math.PI) / 2)) * s,
+        ];
+      });
+      d.tube(
+        "r14Black",
+        [
+          [600, 330, 21 * s],
+          [594, 342, 20 * s],
+          [591, 351, 16 * s],
+        ],
+        1.4,
+        10,
+      );
+      d.bolt(662, 358, 35.5 * s, 2.6, s);
+    }
+  });
 }
 
 function frame(d) {
@@ -621,123 +624,131 @@ function rearEnd(d) {
     d.rod("r14Alloy", [192, 282, 35 * s], [181, 265, 53 * s], 2.8, 2.6);
     d.bolt(199, 280, 39 * s, 2.2, s);
   }
-  // Hugger bridges the rear wheel and flows into the chain cover on the left.
-  const hug = [
-    [181, 285, 10, 2],
-    [198, 287, 25, 4],
-    [223, 291, 34, 9],
-    [243, 296, 35, 11],
-    [261, 306, 34, 13],
-    [278, 317, 31, 16],
-    [295, 333, 27, 16],
-    [300, 339, 23, 12],
-  ];
-  d.grid("r14Black", 36, 18, (u, v) => {
-    const [x, y, z, h] = d.section(hug, u),
-      t = v * 2 - 1;
-    return [x, y + h * t * t, z * t];
+  d.mechanic("rear-fender", () => {
+    // Hugger bridges the rear wheel and flows into the chain cover on the left.
+    const hug = [
+      [181, 285, 10, 2],
+      [198, 287, 25, 4],
+      [223, 291, 34, 9],
+      [243, 296, 35, 11],
+      [261, 306, 34, 13],
+      [278, 317, 31, 16],
+      [295, 333, 27, 16],
+      [300, 339, 23, 12],
+    ];
+    d.grid("r14Black", 36, 18, (u, v) => {
+      const [x, y, z, h] = d.section(hug, u),
+        t = v * 2 - 1;
+      return [x, y + h * t * t, z * t];
+    });
   });
-  d.plate(
-    "r14Black",
-    [
-      [132, 346],
-      [148, 343],
-      [217, 337],
-      [271, 326],
-      [304, 326],
-      [319, 336],
-      [303, 341],
-      [243, 341],
-      [178, 352],
-      [135, 353],
-    ],
-    -39,
-    4.2,
-  );
-  d.rod("r14DarkMetal", [287, 320, -32], [139, 348, -40], 2, 1.6);
-  // The left chain rides around a 212 mm rear sprocket on the stock wheel.
-  const rear = [155, 405],
-    rf = 39.2,
-    front = [389, 368],
-    ff = 13.5,
-    z = -38.3;
-  const pts = [];
-  for (let i = 0; i <= 30; i++) {
-    const a = ((-90 - (i * 180) / 30) * Math.PI) / 180;
-    pts.push([rear[0] + Math.cos(a) * rf, rear[1] + Math.sin(a) * rf, z]);
-  }
-  for (let i = 0; i <= 18; i++) {
-    const a = ((90 - (i * 180) / 18) * Math.PI) / 180;
-    pts.push([front[0] + Math.cos(a) * ff, front[1] + Math.sin(a) * ff, z]);
-  }
-  pts.push(pts[0]);
-  // Dense roller pins along two nearly straight runs: longitudinal travel is visible in profile.
-  for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i],
-      c = pts[i + 1],
-      dist = Math.hypot(c[0] - a[0], c[1] - a[1]);
-    d.rod("r14Chain", a, c, 1.55, 1.55, 8);
-    const count = Math.max(1, Math.round(dist / 5.6));
-    for (let j = 0; j < count; j++) {
-      const t = j / count,
-        x = a[0] + (c[0] - a[0]) * t,
-        y = a[1] + (c[1] - a[1]) * t;
-      d.disc("r14DarkMetal", x, y, z, 2.0, 3.7, 8);
-      d.disc("r14Chain", x, y, z - 2, 1.0, 0.7, 8);
+  d.mechanic("drivetrain", () => {
+    d.plate(
+      "r14Black",
+      [
+        [132, 346],
+        [148, 343],
+        [217, 337],
+        [271, 326],
+        [304, 326],
+        [319, 336],
+        [303, 341],
+        [243, 341],
+        [178, 352],
+        [135, 353],
+      ],
+      -39,
+      4.2,
+    );
+    d.rod("r14DarkMetal", [287, 320, -32], [139, 348, -40], 2, 1.6);
+    // The left chain rides around a 212 mm rear sprocket on the stock wheel.
+    const rear = [155, 405],
+      rf = 39.2,
+      front = [389, 368],
+      ff = 13.5,
+      z = -38.3;
+    const pts = [];
+    for (let i = 0; i <= 30; i++) {
+      const a = ((-90 - (i * 180) / 30) * Math.PI) / 180;
+      pts.push([rear[0] + Math.cos(a) * rf, rear[1] + Math.sin(a) * rf, z]);
     }
-  }
-  // Yellow spring and separate reservoir are visible from the drive side.
-  const top = [328, 282, 0],
-    bottom = [362, 365, 0];
-  d.rod("r14DarkMetal", top, bottom, 7, 7);
-  const coil = [];
-  for (let i = 0; i <= 124; i++) {
-    const t = i / 124,
-      a = t * tau * 8.2;
-    coil.push([
-      335 + 24 * t + 9 * Math.cos(a),
-      297 + 56 * t - 3.8 * Math.cos(a),
-      9 * Math.sin(a),
-    ]);
-  }
-  d.tube("r14Spring", coil, 2.3, 152);
-  d.rod("r14Alloy", [326, 287, -13], [318, 300, -22], 6.7, 6.7, 24);
-  d.disc("r14Silver", 320, 299, -22, 5.6, 5);
-  d.rod("r14DarkMetal", [348, 367, -11], [363, 376, -11], 3, 3);
-  d.rod("r14DarkMetal", [289, 376, 56], [323, 363, 48], 1.8, 1.8);
-  d.plate(
-    "r14Alloy",
-    [
-      [286, 371],
-      [293, 370],
-      [309, 378],
-      [333, 383],
-      [337, 386],
-      [334, 389],
-      [307, 385],
-      [289, 380],
-    ],
-    57,
-    2,
-  );
-  d.rod("r14Alloy", [336, 387, 54], [336, 387, 66], 1.8, 2.3);
-  d.rod("r14Alloy", [291, 373, -56], [332, 390, -58], 2.4, 2.4);
-  d.rod("r14Rubber", [332, 390, -57], [332, 390, -67], 2.9, 2.9);
-  // Rear brake reservoir mounted above the right rearset.
-  d.rod("r14Black", [325, 299, 35], [324, 314, 36], 4, 3.5);
-  d.rod("r14TankWhite", [324, 295, 36], [324, 305, 36], 5.2, 5.1, 24);
-  d.rod("r14Black", [324, 292, 36], [324, 295, 36], 5.9, 5.9, 24);
-  d.tube(
-    "r14Rubber",
-    [
-      [324, 305, 36],
-      [326, 315, 39],
-      [322, 328, 43],
-      [314, 340, 49],
-    ],
-    1.45,
-    20,
-  );
+    for (let i = 0; i <= 18; i++) {
+      const a = ((90 - (i * 180) / 18) * Math.PI) / 180;
+      pts.push([front[0] + Math.cos(a) * ff, front[1] + Math.sin(a) * ff, z]);
+    }
+    pts.push(pts[0]);
+    // Dense roller pins along two nearly straight runs: longitudinal travel is visible in profile.
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i],
+        c = pts[i + 1],
+        dist = Math.hypot(c[0] - a[0], c[1] - a[1]);
+      d.rod("r14Chain", a, c, 1.55, 1.55, 8);
+      const count = Math.max(1, Math.round(dist / 5.6));
+      for (let j = 0; j < count; j++) {
+        const t = j / count,
+          x = a[0] + (c[0] - a[0]) * t,
+          y = a[1] + (c[1] - a[1]) * t;
+        d.disc("r14DarkMetal", x, y, z, 2.0, 3.7, 8);
+        d.disc("r14Chain", x, y, z - 2, 1.0, 0.7, 8);
+      }
+    }
+  });
+  d.mechanic("rear-suspension", () => {
+    // Yellow spring and separate reservoir are visible from the drive side.
+    const top = [328, 282, 0],
+      bottom = [362, 365, 0];
+    d.rod("r14DarkMetal", top, bottom, 7, 7);
+    const coil = [];
+    for (let i = 0; i <= 124; i++) {
+      const t = i / 124,
+        a = t * tau * 8.2;
+      coil.push([
+        335 + 24 * t + 9 * Math.cos(a),
+        297 + 56 * t - 3.8 * Math.cos(a),
+        9 * Math.sin(a),
+      ]);
+    }
+    d.tube("r14Spring", coil, 2.3, 152);
+    d.rod("r14Alloy", [326, 287, -13], [318, 300, -22], 6.7, 6.7, 24);
+    d.disc("r14Silver", 320, 299, -22, 5.6, 5);
+    d.rod("r14DarkMetal", [348, 367, -11], [363, 376, -11], 3, 3);
+  });
+  d.mechanic("controls", () => {
+    d.rod("r14DarkMetal", [289, 376, 56], [323, 363, 48], 1.8, 1.8);
+    d.plate(
+      "r14Alloy",
+      [
+        [286, 371],
+        [293, 370],
+        [309, 378],
+        [333, 383],
+        [337, 386],
+        [334, 389],
+        [307, 385],
+        [289, 380],
+      ],
+      57,
+      2,
+    );
+    d.rod("r14Alloy", [336, 387, 54], [336, 387, 66], 1.8, 2.3);
+    d.rod("r14Alloy", [291, 373, -56], [332, 390, -58], 2.4, 2.4);
+    d.rod("r14Rubber", [332, 390, -57], [332, 390, -67], 2.9, 2.9);
+    // Rear brake reservoir mounted above the right rearset.
+    d.rod("r14Black", [325, 299, 35], [324, 314, 36], 4, 3.5);
+    d.rod("r14TankWhite", [324, 295, 36], [324, 305, 36], 5.2, 5.1, 24);
+    d.rod("r14Black", [324, 292, 36], [324, 295, 36], 5.9, 5.9, 24);
+    d.tube(
+      "r14Rubber",
+      [
+        [324, 305, 36],
+        [326, 315, 39],
+        [322, 328, 43],
+        [314, 340, 49],
+      ],
+      1.45,
+      20,
+    );
+  });
 }
 
 function engine(d) {
@@ -762,69 +773,73 @@ function engine(d) {
     [363, 351],
   ];
   d.plate("r14Case", caseProfile, 0, 76, [], 2.6);
-  // Forward-inclined inline four with distinct bank, head and valve cover.
-  const bank = [
-    [394, 307],
-    [431, 258],
-    [447, 250],
-    [478, 264],
-    [479, 274],
-    [453, 324],
-    [429, 343],
-  ];
-  d.plate("r14Cast", bank, 0, 83, [], 1.8);
-  d.plate(
-    "r14DarkMetal",
-    [
-      [424, 269],
-      [438, 247],
-      [449, 244],
-      [484, 257],
-      [485, 266],
-      [478, 277],
-    ],
-    0,
-    88,
-    [],
-    2,
-  );
-  d.plate(
-    "r14Cast",
-    [
-      [431, 265],
-      [438, 252],
-      [448, 249],
-      [480, 260],
-      [481, 265],
-      [476, 272],
-    ],
-    0,
-    89.8,
-    [],
-    1,
-  );
+  d.mechanic("engine-head", () => {
+    // Forward-inclined inline four with distinct bank, head and valve cover.
+    const bank = [
+      [394, 307],
+      [431, 258],
+      [447, 250],
+      [478, 264],
+      [479, 274],
+      [453, 324],
+      [429, 343],
+    ];
+    d.plate("r14Cast", bank, 0, 83, [], 1.8);
+    d.plate(
+      "r14DarkMetal",
+      [
+        [424, 269],
+        [438, 247],
+        [449, 244],
+        [484, 257],
+        [485, 266],
+        [478, 277],
+      ],
+      0,
+      88,
+      [],
+      2,
+    );
+    d.plate(
+      "r14Cast",
+      [
+        [431, 265],
+        [438, 252],
+        [448, 249],
+        [480, 260],
+        [481, 265],
+        [476, 272],
+      ],
+      0,
+      89.8,
+      [],
+      1,
+    );
+  });
   for (const s of [-1, 1]) {
-    d.disc("r14DarkMetal", 407, 349, 39 * s, 27.7, 7, 48);
-    d.disc("r14Case", 407, 349, 44 * s, 24.8, 4, 48);
-    d.disc("r14Cast", 407, 348, 46 * s, 20.3, 1.7, 48);
-    d.disc("r14DarkMetal", 449, 380, 40 * s, 16.2, 7.5, 40);
-    d.disc("r14Case", 449, 380, 45 * s, 13.0, 3.4, 40);
-    for (const [x, y] of [
-      [386, 330],
-      [402, 319],
-      [417, 325],
-      [430, 340],
-      [425, 366],
-      [395, 372],
-      [383, 357],
-      [435, 369],
-      [462, 378],
-      [449, 393],
-      [394, 399],
-      [413, 404],
-      [370, 383],
-    ])
-      d.bolt(x, y, 47 * s, 1.9, s);
+    d.mechanic("engine-cover", () => {
+      d.disc("r14DarkMetal", 407, 349, 39 * s, 27.7, 7, 48);
+      d.disc("r14Case", 407, 349, 44 * s, 24.8, 4, 48);
+      d.disc("r14Cast", 407, 348, 46 * s, 20.3, 1.7, 48);
+      d.disc("r14DarkMetal", 449, 380, 40 * s, 16.2, 7.5, 40);
+      d.disc("r14Case", 449, 380, 45 * s, 13.0, 3.4, 40);
+      for (const [x, y] of [
+        [386, 330],
+        [402, 319],
+        [417, 325],
+        [430, 340],
+        [425, 366],
+        [395, 372],
+        [383, 357],
+        [435, 369],
+        [462, 378],
+        [449, 393],
+        [394, 399],
+        [413, 404],
+        [370, 383],
+      ])
+        d.bolt(x, y, 47 * s, 1.9, s);
+    });
     d.tube(
       "r14Black",
       [
@@ -872,114 +887,134 @@ function engine(d) {
       1.5,
       12,
     );
-  // Curved radiator seen between the front mudguard and the cylinder bank.
-  d.plate(
-    "r14DarkMetal",
-    [
-      [514, 251],
-      [518, 250],
-      [538, 311],
-      [531, 311],
-    ],
-    0,
-    83,
-    [],
-    0.6,
-  );
-  for (const y of [250, 310]) {
-    const x = 520 + (y - 252) * 0.3;
-    d.rod("r14DarkMetal", [x - 2, y, -43], [x - 2, y, 43], 2.8, 2.8);
-  }
-  for (const s of [-1, 1]) {
-    d.tube(
-      "r14Rubber",
+  d.mechanic("radiator", () => {
+    // Curved radiator seen between the front mudguard and the cylinder bank.
+    d.plate(
+      "r14DarkMetal",
       [
-        [531, 302, 38 * s],
-        [529, 314, 40 * s],
-        [515, 324, 36 * s],
-        [504, 329, 36 * s],
-        [485, 312, 38 * s],
+        [514, 251],
+        [518, 250],
+        [538, 311],
+        [531, 311],
       ],
-      3.7,
-      24,
+      0,
+      83,
+      [],
+      0.6,
     );
-    d.rod("r14DarkMetal", [522, 258, 41 * s], [505, 255, 36 * s], 3.4, 2.8, 16);
-  }
-  for (let row = 0; row < 18; row++) {
-    const y = 252 + row * 3.3,
-      x = 520 + (y - 252) * 0.3;
-    d.rod("r14Cast", [x, y, -42], [x + 2, y, 0], 0.63, 0.63, 8);
-    d.rod("r14Cast", [x + 2, y, 0], [x, y, 42], 0.63, 0.63, 8);
-  }
-  for (const s of [-1, 1])
-    d.rod("r14DarkMetal", [520, 251, 43 * s], [539, 310, 43 * s], 2.0, 2.3, 16);
-  for (let i = 0; i < 4; i++) {
-    const z = (i - 1.5) * 15;
-    d.tube(
-      "r14Copper",
+    for (const y of [250, 310]) {
+      const x = 520 + (y - 252) * 0.3;
+      d.rod("r14DarkMetal", [x - 2, y, -43], [x - 2, y, 43], 2.8, 2.8);
+    }
+    for (const s of [-1, 1]) {
+      d.tube(
+        "r14Rubber",
+        [
+          [531, 302, 38 * s],
+          [529, 314, 40 * s],
+          [515, 324, 36 * s],
+          [504, 329, 36 * s],
+          [485, 312, 38 * s],
+        ],
+        3.7,
+        24,
+      );
+      d.rod(
+        "r14DarkMetal",
+        [522, 258, 41 * s],
+        [505, 255, 36 * s],
+        3.4,
+        2.8,
+        16,
+      );
+    }
+    for (let row = 0; row < 18; row++) {
+      const y = 252 + row * 3.3,
+        x = 520 + (y - 252) * 0.3;
+      d.rod("r14Cast", [x, y, -42], [x + 2, y, 0], 0.63, 0.63, 8);
+      d.rod("r14Cast", [x + 2, y, 0], [x, y, 42], 0.63, 0.63, 8);
+    }
+    for (const s of [-1, 1])
+      d.rod(
+        "r14DarkMetal",
+        [520, 251, 43 * s],
+        [539, 310, 43 * s],
+        2.0,
+        2.3,
+        16,
+      );
+  });
+  d.mechanic("exhaust", () => {
+    for (let i = 0; i < 4; i++) {
+      const z = (i - 1.5) * 15;
+      d.tube(
+        "r14Copper",
+        [
+          [470, 268, z],
+          [493, 279, z * 1.13],
+          [512, 305, z * 1.18],
+          [518, 333, z * 1.17],
+          [512, 365, z * 1.12],
+          [495, 399, z],
+          [477, 422, z * 0.75],
+          [454, 432, z * 0.57],
+          [427, 432, z * 0.6],
+        ],
+        5.5,
+        49,
+      );
+      d.rod("r14DarkMetal", [472, 269, z], [480, 273, z], 7.2, 7.4, 18);
+    }
+    d.rod("r14Copper", [455, 429, 0], [385, 427, 8], 14, 17, 32);
+    d.rod("r14DarkMetal", [404, 427, 6], [356, 425, 20], 18, 15.6, 36);
+    d.plate(
+      "r14DarkMetal",
       [
-        [470, 268, z],
-        [493, 279, z * 1.13],
-        [512, 305, z * 1.18],
-        [518, 333, z * 1.17],
-        [512, 365, z * 1.12],
-        [495, 399, z],
-        [477, 422, z * 0.75],
-        [454, 432, z * 0.57],
-        [427, 432, z * 0.6],
+        [333, 394],
+        [351, 397],
+        [376, 408],
+        [397, 419],
+        [390, 434],
+        [351, 440],
+        [328, 431],
+        [318, 418],
       ],
-      5.5,
-      49,
+      25,
+      34,
+      [],
+      2.6,
     );
-    d.rod("r14DarkMetal", [472, 269, z], [480, 273, z], 7.2, 7.4, 18);
-  }
-  d.rod("r14Copper", [455, 429, 0], [385, 427, 8], 14, 17, 32);
-  d.rod("r14DarkMetal", [404, 427, 6], [356, 425, 20], 18, 15.6, 36);
-  d.plate(
-    "r14DarkMetal",
-    [
-      [333, 394],
-      [351, 397],
-      [376, 408],
-      [397, 419],
-      [390, 434],
-      [351, 440],
-      [328, 431],
-      [318, 418],
-    ],
-    25,
-    34,
-    [],
-    2.6,
-  );
-  // Retracted sidestand and return springs on the chain side.
-  d.rod("r14DarkMetal", [343, 396, -47], [244, 423, -49], 3.5, 2.7);
-  d.plate(
-    "r14Black",
-    [
-      [240, 421],
-      [251, 419],
-      [258, 422],
-      [250, 425],
-      [235, 428],
-      [232, 426],
-    ],
-    -49,
-    6,
-    [],
-    0.7,
-  );
-  d.tube(
-    "r14DarkMetal",
-    [
-      [274, 415, -49],
-      [269, 417, -63],
-      [264, 415, -66],
-    ],
-    1.55,
-    11,
-  );
-  d.rod("r14Alloy", [325, 404, -48], [294, 410, -48], 1.5, 1.5);
+  });
+  d.mechanic("controls", () => {
+    // Retracted sidestand and return springs on the chain side.
+    d.rod("r14DarkMetal", [343, 396, -47], [244, 423, -49], 3.5, 2.7);
+    d.plate(
+      "r14Black",
+      [
+        [240, 421],
+        [251, 419],
+        [258, 422],
+        [250, 425],
+        [235, 428],
+        [232, 426],
+      ],
+      -49,
+      6,
+      [],
+      0.7,
+    );
+    d.tube(
+      "r14DarkMetal",
+      [
+        [274, 415, -49],
+        [269, 417, -63],
+        [264, 415, -66],
+      ],
+      1.55,
+      11,
+    );
+    d.rod("r14Alloy", [325, 404, -48], [294, 410, -48], 1.5, 1.5);
+  });
 }
 
 function exhaust(d, shortCan = false) {
@@ -1096,9 +1131,9 @@ export function buildR62014Chassis(b, annual) {
   palette(b);
   const d = tools(b);
   wheels(b);
-  frame(d);
-  rearEnd(d);
-  engine(d);
-  frontEnd(d);
-  exhaust(d, annual?.shortCan);
+  b.mechanic("frame", () => frame(d));
+  b.mechanic("swingarm", () => rearEnd(d));
+  b.mechanic("engine", () => engine(d));
+  b.mechanic("front-suspension", () => frontEnd(d));
+  b.mechanic("exhaust", () => exhaust(d, annual?.shortCan));
 }

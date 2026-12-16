@@ -191,7 +191,7 @@ export function rallyTools(b, projection = point, scale = unit) {
     disc("rallyWasher", x, y, z, r * 1.25, 0.85, 15);
     disc("rallyMetal", x, y, z + 0.6 * side, r, 0.75, 6);
   }
-  return { rod, disc, tube, oval, grid, loft, skin, bolt };
+  return { rod, disc, tube, oval, grid, loft, skin, bolt, mechanic: b.mechanic };
 }
 
 export function makeKoveWheel(
@@ -208,6 +208,7 @@ export function makeKoveWheel(
   } = {},
 ) {
   const group = new THREE.Group();
+  group.userData.mechanicalId = front ? "front-wheel" : "rear-wheel";
   group.name = front
     ? "Rueda delantera 21 pulgadas"
     : "Rueda trasera 18 pulgadas";
@@ -304,6 +305,8 @@ export function makeKoveWheel(
     g.rotateX(Math.PI / 2);
     const m = mesh(k, g);
     m.position.z = z;
+    m.userData.mechanicalId = k === "rallySprocket" ? "drivetrain" :
+      front ? "front-disc" : "rear-disc";
     return m;
   };
   axis("rallyCast", 0.034, 0.034, front ? 0.091 : 0.124, 0);
@@ -449,7 +452,7 @@ export function makeKoveWheel(
         12,
         0.004,
       );
-    else axis("rallyCast", 0.071, 0.071, 0.066, 0.022);
+    else axis("rallyCast", 0.071, 0.071, 0.066, 0.022).userData.mechanicalId = "rear-drum";
     perforated(
       "rallySprocket",
       0.114,

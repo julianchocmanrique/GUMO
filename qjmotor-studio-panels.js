@@ -95,7 +95,11 @@ export function fender(d, key, stations, pieces = []) {
       d.skin(key, outline, s, () => w, { n: 3, thickness: 1.25 });
   }
 }
-export function exhaust(
+export function exhaust(d, dimensions) {
+  return d.mechanic("exhaust", () => exhaustParts(d, dimensions));
+}
+
+function exhaustParts(
   d,
   { from, to, width, shield, tip = 1.5, pipe, high = false },
 ) {
@@ -164,6 +168,10 @@ export function exhaust(
   if (pipe) d.tube(high ? "iron" : "pipe", pipe, tip + 1.0, 25);
 }
 export function controls(d, opt) {
+  return d.mechanic("controls", () => controlParts(d, opt));
+}
+
+function controlParts(d, opt) {
   const {
     base: [x, y],
     ends = [-12, -8, 65],

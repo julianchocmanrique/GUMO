@@ -5,6 +5,18 @@ import { studioCompactWheel } from "./studio-compact-wheel.js";
 import { mountStudioBody } from "./studio-body-asset.js";
 
 const streetBody = "assets/models/suzuki-burgman-street-125-2027-body.glb";
+const engineReference = {
+  label: "Suzuki Global · Motor SEP y transmisión",
+  url: "https://www.globalsuzuki.com/motorcycle/smgs/products/2027burgman-street-125/pdf/product_catalog.pdf#page=4",
+};
+const burgmanCoolingReference = {
+  label: "Suzuki Colombia · Catálogo Burgman 15",
+  url: "https://www.suzuki.com.co/sites/default/files/2026-09/CATALOGO%20SUZUKI%20B15%20V2%2002%2006%202026%20%281%29.pdf#page=1",
+};
+const fillerReference = {
+  label: "Suzuki Global · Tapón bajo el piloto trasero",
+  url: "https://www.globalsuzuki.com/motorcycle/smgs/products/digitalbook/2027burgman-street-125/pdf/9.pdf#page=1",
+};
 
 // Suzuki Colombia cutout elevations, measured separately for each reference.
 // Widths and axle heights use the tires from the Colombian catalog.
@@ -859,6 +871,202 @@ function windscreen(d, e) {
   }
 }
 
+function scooterEngine(b, d, e, [x, y]) {
+  const large = e === burgman15;
+  const cylinder = large ? [x + 38, y - 25] : [x + 30, y - 18];
+  const head = [cylinder[0] + (large ? 24 : 20), cylinder[1] - 9];
+  const halfWidth = large ? 29 : e === street ? 25 : 23;
+  b.mechanic("engine", () => {
+    d.loft(
+      "case",
+      [
+        [x - 21, y - 8, y + 10, halfWidth * 0.75],
+        [x - 11, y - 20, y + 21, halfWidth],
+        [x + 12, y - 22, y + 19, halfWidth],
+        [cylinder[0] + 5, cylinder[1] - 12, cylinder[1] + 16, halfWidth * 0.82],
+      ],
+      0.47,
+    );
+    d.rod(
+      "case",
+      [x + 13, y - 8, 0],
+      [...head, 0],
+      large ? 16 : 13,
+      large ? 14 : 11,
+      24,
+    );
+    if (!large) {
+      for (let i = 0; i < 6; i++) {
+        const f = i / 6;
+        const px = cylinder[0] + (head[0] - cylinder[0]) * f;
+        const py = cylinder[1] + (head[1] - cylinder[1]) * f;
+        d.rod("hardware", [px, py, 0], [px + 1.65, py - 0.75, 0], 13, 12.7, 17);
+      }
+    }
+    b.mechanic("engine-head", () => {
+      d.loft(
+        "hardware",
+        [
+          [head[0] - 10, head[1] - 8, head[1] + 10, 13],
+          [head[0] - 3, head[1] - 13, head[1] + 11, large ? 24 : 19],
+          [head[0] + 8, head[1] - 9, head[1] + 9, large ? 24 : 18],
+          [head[0] + 13, head[1] - 4, head[1] + 5, 10],
+        ],
+        0.48,
+      );
+      d.rod(
+        "rubber",
+        [head[0] - 2, head[1] - 10, 6],
+        [head[0] - 6, head[1] - 21, 7],
+        2.7,
+        2.35,
+        12,
+      );
+      d.tube(
+        "black",
+        [
+          [head[0] - 6, head[1] - 19, 7],
+          [head[0] - 16, head[1] - 27, 9],
+          [x + 5, y - 38, 12],
+        ],
+        0.93,
+        17,
+      );
+    });
+    for (const s of [-1, 1]) {
+      const cover = halfWidth + 3;
+      d.skin(
+        "blackSteel",
+        [
+          [x - 17, y - 8],
+          [x - 8, y - 18],
+          [x + 9, y - 17],
+          [x + 23, y - 9],
+          [x + 21, y + 9],
+          [x + 7, y + 16],
+          [x - 11, y + 13],
+        ],
+        s,
+        (px, py) =>
+          halfWidth + 2.5 * Math.exp(-((px - x) ** 2 + (py - y) ** 2) / 320),
+        { n: 7, thickness: 3.2 },
+      );
+      for (const [px, py] of [
+        [x - 10, y - 7],
+        [x + 13, y - 11],
+        [x + 10, y + 9],
+        [x - 9, y + 8],
+      ])
+        d.disc("hardware", px, py, s * cover, 1.25, 2, 10);
+    }
+    if (e === street) {
+      // Sidewall of the compact SEP fan shroud and the upper starting unit.
+      d.skin(
+        "black",
+        [
+          [x + 12, y - 19],
+          [x + 34, y - 22],
+          [x + 44, y - 7],
+          [x + 33, y + 9],
+          [x + 16, y + 10],
+        ],
+        1,
+        (px) => halfWidth - 3 + (px - x) * 0.12,
+        { n: 6, thickness: 3 },
+      );
+      d.rod("case", [x + 13, y - 22, -10], [x + 16, y - 28, 9], 6.4, 6.4, 17);
+      d.rod(
+        "hardware",
+        [x + 16, y - 28, 9],
+        [x + 16, y - 28, 12],
+        5.3,
+        4.8,
+        17,
+      );
+    }
+  });
+  return head;
+}
+
+function urbanFrame(b, d, e, [x, y]) {
+  b.mechanic("frame", () => {
+    const [neck, height] = e.bar;
+    for (const s of [-1, 1]) {
+      // Low central rails lead to the steering neck and rear seat cradle.
+      const lower = e.floor[2];
+      d.tube(
+        "frame",
+        [
+          [neck + 16, height + 41, s * 10],
+          [neck + 37, 190, s * 16],
+          [lower[0], lower[2] - 7, s * 26],
+          [x + 7, y - 28, s * 23],
+        ],
+        e === burgman15 ? 4.2 : 3.2,
+        26,
+      );
+      d.tube(
+        "frame",
+        [
+          [e.seat[1][0], e.seat[1][2] + 9, s * 21],
+          [x - 32, y - 78, s * 26],
+          [x + 7, y - 28, s * 23],
+        ],
+        3.6,
+        17,
+      );
+      d.rod(
+        "hardware",
+        [x + 7, y - 28, -24],
+        [x + 7, y - 28, 24],
+        3.25,
+        3.25,
+        15,
+      );
+    }
+  });
+}
+
+function burgmanRadiator(b, d, [x, y]) {
+  const front = 336;
+  b.mechanic("cooling", () => {
+    d.loft(
+      "blackSteel",
+      [
+        [front - 8, 213, 254, 25],
+        [front - 3, 205, 263, 32],
+        [front + 6, 207, 263, 31],
+        [front + 9, 215, 257, 25],
+      ],
+      0.38,
+    );
+    for (let i = 0; i < 15; i++) {
+      const z = -27 + i * 3.8;
+      d.rod("carrier", [front + 8, 216, z], [front + 4, 254, z], 0.62, 0.62, 6);
+    }
+    for (const s of [-1, 1])
+      d.tube(
+        "rubber",
+        [
+          [front, 211, s * 28],
+          [front - 17, 221, s * 28],
+          [x + 62, y - 34, s * 18],
+          [x + 48, y - 24, s * 15],
+        ],
+        2.1,
+        23,
+      );
+  });
+}
+
+function burgmanFiller(b, d, [x, y]) {
+  b.mechanic("fuel-cap", () => {
+    d.rod("blackSteel", [x + 9, y + 23, 0], [x + 22, y + 26, 0], 7.6, 6, 20);
+    d.rod("hardware", [x + 7, y + 23, 0], [x + 11, y + 24, 0], 5.1, 5.5, 22);
+    d.rod("black", [x + 5, y + 23, 0], [x + 7, y + 23, 0], 4.2, 4.2, 16);
+  });
+}
+
 function assembly(b, d, e) {
   const [rx, ry] = e.rear,
     [fx, fy] = e.front,
@@ -878,6 +1086,7 @@ function assembly(b, d, e) {
       inches,
       spokes: e.spokes,
       disc: e.discs[i],
+      drum: e === street && !front ? 0.13 : 0,
       split: e.split,
       rotorSide: front ? 1 : -1,
     });
@@ -890,215 +1099,246 @@ function assembly(b, d, e) {
       fy + (by + 55 - fy) * t,
       s * 29,
     ];
-    d.rod("blackSteel", fork(0.018), fork(0.29), 6.3, 6.2, 17);
-    d.rod("hardware", fork(0.19), fork(0.68), 4.1, 4.1, 21);
-    d.rod("frame", fork(0.55), fork(0.97), 4.9, 4.9, 18);
-    d.tube(
-      "rubber",
-      [
-        [fx - 8, fy - 21, s * 36],
-        [fx - 23, fy - 48, s * 34],
-        [bx + 31, by + 68, s * 24],
-        [bx + 7, by + 23, s * 23],
-      ],
-      1.25,
-      18,
-    );
+    b.mechanic("front-suspension", () => {
+      d.rod("blackSteel", fork(0.018), fork(0.29), 6.3, 6.2, 17);
+      d.rod("hardware", fork(0.19), fork(0.68), 4.1, 4.1, 21);
+      d.rod("frame", fork(0.55), fork(0.97), 4.9, 4.9, 18);
+      d.tube(
+        "rubber",
+        [
+          [fx - 8, fy - 21, s * 36],
+          [fx - 23, fy - 48, s * 34],
+          [bx + 31, by + 68, s * 24],
+          [bx + 7, by + 23, s * 23],
+        ],
+        1.25,
+        18,
+      );
+    });
     const low = [rx + 8, ry - 5, s * 33],
       top = [shx, shy, s * 38];
-    d.rod("hardware", low, top, 2.8, 2.7, 18);
-    d.tube(
-      "spring",
-      Array.from({ length: 73 }, (_, i) => {
-        const t = i / 72,
-          a = t * tau * 9;
-        return [
-          low[0] + (top[0] - low[0]) * t + 4.5 * Math.cos(a),
-          low[1] + (top[1] - low[1]) * t,
-          low[2] + (top[2] - low[2]) * t + 4.5 * Math.sin(a),
-        ];
-      }),
-      1.1,
-      77,
-    );
-    d.tube(
-      "frame",
-      [
-        [bx + 9, by + 19, 0],
-        [bx - 4, by + 10, s * 36],
-        [bx - 10, by + 5, s * w],
-      ],
-      3.15,
-      22,
-    );
-    d.rod(
-      "rubber",
-      [bx - 7, by + 6, s * (w - 18)],
-      [bx - 11, by + 5, s * (w + 4)],
-      4.9,
-      4.8,
-      14,
-    );
-    d.rod(
-      "hardware",
-      [bx + 1, by + 12, s * (w - 14)],
-      [bx - 3, by + 7, s * (w + 5)],
-      1.5,
-      1.25,
-      12,
-    );
-    d.tube(
-      "black",
-      [
-        [bx - 2, by + 6, s * (w - 15)],
-        [bx - 9, by - 17, s * (w + 3)],
-        [bx - 20, by - 45, s * (w + 12)],
-      ],
-      1.68,
-      18,
-    );
-    d.oval(
-      "black",
-      [bx - 21, by - 47, s * (w + 12)],
-      [3.8, 8.8, 13],
-      [0, s * 0.54, -0.29],
-    );
-    d.oval(
-      "mirror",
-      [bx - 23, by - 47, s * (w + 12)],
-      [2, 7.1, 11],
-      [0, s * 0.54, -0.29],
-    );
-  }
-  d.rod("frame", [fx - 26, fy - 59, -29], [fx - 26, fy - 59, 29], 5.7, 5.7, 19);
-  d.loft(
-    "frame",
-    [
-      [bx - 22, by - 5, by + 12, 21],
-      [bx - 8, by - 15, by + 16, 34],
-      [bx + 12, by - 12, by + 26, 32],
-      [bx + 28, by - 3, by + 19, 23],
-    ],
-    0.5,
-  );
-  if (e === address || e === viva)
-    d.oval("lens", [bx + 29, by + 5, 0], [4, 10, 21], [0, 0, 0.29], "nose");
-  d.grid("mirror", 8, 5, (u, v) => [
-    bx - 17 + v * 22,
-    by - 10 + v * 4,
-    (2 * u - 1) * 20,
-  ]);
-  d.oval("case", [pivot[0], pivot[1] - 6, 0], [27, 20, 24], [0, 0, -0.12]);
-  if (e.chain) {
-    d.loft(
-      "case",
-      [
-        [214, 233, 267, 23],
-        [240, 218, 273, 24],
-        [266, 229, 267, 22],
-        [281, 237, 253, 16],
-      ],
-      0.52,
-    );
-    for (let i = 0; i < 6; i++)
+    b.mechanic("rear-suspension", () => {
+      d.rod("hardware", low, top, 2.8, 2.7, 18);
       d.tube(
-        "hardware",
+        "spring",
+        Array.from({ length: 73 }, (_, i) => {
+          const t = i / 72,
+            a = t * tau * 9;
+          return [
+            low[0] + (top[0] - low[0]) * t + 4.5 * Math.cos(a),
+            low[1] + (top[1] - low[1]) * t,
+            low[2] + (top[2] - low[2]) * t + 4.5 * Math.sin(a),
+          ];
+        }),
+        1.1,
+        77,
+      );
+    });
+    b.mechanic("handlebar", () => {
+      d.tube(
+        "frame",
         [
-          [234 + i * 5, 226, 16],
-          [236 + i * 5, 226, 28],
-          [241 + i * 5, 242, 28],
-          [239 + i * 5, 244, 17],
+          [bx + 9, by + 19, 0],
+          [bx - 4, by + 10, s * 36],
+          [bx - 10, by + 5, s * w],
         ],
-        0.71,
+        3.15,
+        22,
+      );
+      d.rod(
+        "rubber",
+        [bx - 7, by + 6, s * (w - 18)],
+        [bx - 11, by + 5, s * (w + 4)],
+        4.9,
+        4.8,
         14,
       );
-    d.rod("frame", [rx, ry, -28], [215, 244, -25], 5.2, 5.3, 14);
-    for (const s of [-1, 1])
-      d.tube(
-        "pipe",
-        [
-          [rx - 5, ry + s * 17, -32],
-          [155, 252 + s * 13, -33],
-          [219, 251 + s * 11, -27],
-        ],
-        1.65,
-        19,
-      );
-  } else {
-    d.skin(
-      "blackSteel",
-      [
-        [rx - 18, ry - 11],
-        [rx - 5, ry - 21],
-        [rx + 38, ry - 22],
-        [pivot[0] - 12, ry - 25],
-        [pivot[0] + 19, ry - 17],
-        [pivot[0] + 31, ry - 2],
-        [pivot[0] + 16, ry + 14],
-        [rx + 24, ry + 17],
-        [rx - 17, ry + 10],
-      ],
-      -1,
-      (x) => 35 + 4 * Math.sin((x - rx) * 0.016),
-      { n: 7, thickness: 9 },
-    );
-    d.oval("case", [rx + 4, ry - 1, -38], [19, 15, 4]);
-    d.oval("carrier", [rx + 4, ry - 1, -41], [13, 11, 3]);
-    d.tube(
-      "inner",
-      [
-        [rx - 16, ry - 26, -34],
-        [rx + 6, ry - 32, -38],
-        [rx + 60, ry - 29, -39],
-        [pivot[0] + 9, ry - 31, -32],
-      ],
-      5,
-      21,
-    );
-    for (let i = 0; i < 8; i++)
-      d.disc(
+      d.rod(
         "hardware",
-        rx - 10 + i * 15,
-        ry + (i % 2 === 0 ? 11 : -15),
-        -41,
-        1.32,
-        1.8,
-        9,
+        [bx + 1, by + 12, s * (w - 14)],
+        [bx - 3, by + 7, s * (w + 5)],
+        1.5,
+        1.25,
+        12,
       );
+      d.tube(
+        "black",
+        [
+          [bx - 2, by + 6, s * (w - 15)],
+          [bx - 9, by - 17, s * (w + 3)],
+          [bx - 20, by - 45, s * (w + 12)],
+        ],
+        1.68,
+        18,
+      );
+      d.oval(
+        "black",
+        [bx - 21, by - 47, s * (w + 12)],
+        [3.8, 8.8, 13],
+        [0, s * 0.54, -0.29],
+      );
+      d.oval(
+        "mirror",
+        [bx - 23, by - 47, s * (w + 12)],
+        [2, 7.1, 11],
+        [0, s * 0.54, -0.29],
+      );
+    });
+  }
+  b.mechanic("front-suspension", () => {
+    d.rod(
+      "frame",
+      [fx - 26, fy - 59, -29],
+      [fx - 26, fy - 59, 29],
+      5.7,
+      5.7,
+      19,
+    );
+  });
+  b.mechanic("handlebar", () => {
+    d.loft(
+      "frame",
+      [
+        [bx - 22, by - 5, by + 12, 21],
+        [bx - 8, by - 15, by + 16, 34],
+        [bx + 12, by - 12, by + 26, 32],
+        [bx + 28, by - 3, by + 19, 23],
+      ],
+      0.5,
+    );
+    if (e === address || e === viva)
+      d.oval("lens", [bx + 29, by + 5, 0], [4, 10, 21], [0, 0, 0.29], "nose");
+    d.grid("mirror", 8, 5, (u, v) => [
+      bx - 17 + v * 22,
+      by - 10 + v * 4,
+      (2 * u - 1) * 20,
+    ]);
+  });
+  urbanFrame(b, d, e, pivot);
+  const head = e.chain ? [281, 242] : scooterEngine(b, d, e, pivot);
+  if (e === burgman15) burgmanRadiator(b, d, pivot);
+  if (e === street) burgmanFiller(b, d, e.tail);
+  if (e.chain) {
+    b.mechanic("engine", () => {
+      d.loft(
+        "case",
+        [
+          [214, 233, 267, 23],
+          [240, 218, 273, 24],
+          [266, 229, 267, 22],
+          [281, 237, 253, 16],
+        ],
+        0.52,
+      );
+      for (let i = 0; i < 6; i++)
+        d.tube(
+          "hardware",
+          [
+            [234 + i * 5, 226, 16],
+            [236 + i * 5, 226, 28],
+            [241 + i * 5, 242, 28],
+            [239 + i * 5, 244, 17],
+          ],
+          0.71,
+          14,
+        );
+    });
+    b.mechanic("swingarm", () => {
+      d.rod("frame", [rx, ry, -28], [215, 244, -25], 5.2, 5.3, 14);
+    });
+    b.mechanic("drivetrain", () => {
+      for (const s of [-1, 1])
+        d.tube(
+          "pipe",
+          [
+            [rx - 5, ry + s * 17, -32],
+            [155, 252 + s * 13, -33],
+            [219, 251 + s * 11, -27],
+          ],
+          1.65,
+          19,
+        );
+    });
+  } else {
+    b.mechanic("cvt", () => {
+      d.skin(
+        "blackSteel",
+        [
+          [rx - 18, ry - 11],
+          [rx - 5, ry - 21],
+          [rx + 38, ry - 22],
+          [pivot[0] - 12, ry - 25],
+          [pivot[0] + 19, ry - 17],
+          [pivot[0] + 31, ry - 2],
+          [pivot[0] + 16, ry + 14],
+          [rx + 24, ry + 17],
+          [rx - 17, ry + 10],
+        ],
+        -1,
+        (x) => 35 + 4 * Math.sin((x - rx) * 0.016),
+        { n: 7, thickness: 9 },
+      );
+      d.oval("case", [rx + 4, ry - 1, -38], [19, 15, 4]);
+      d.oval("carrier", [rx + 4, ry - 1, -41], [13, 11, 3]);
+      d.tube(
+        "inner",
+        [
+          [rx - 16, ry - 26, -34],
+          [rx + 6, ry - 32, -38],
+          [rx + 60, ry - 29, -39],
+          [pivot[0] + 9, ry - 31, -32],
+        ],
+        5,
+        21,
+      );
+      for (let i = 0; i < 8; i++)
+        d.disc(
+          "hardware",
+          rx - 10 + i * 15,
+          ry + (i % 2 === 0 ? 11 : -15),
+          -41,
+          1.32,
+          1.8,
+          9,
+        );
+    });
   }
   const tail = e.exhaust[0];
-  d.rod(
-    "black",
-    [tail[0] + 6, tail[1] + 4, 35],
-    [pivot[0] - 6, ry + 2, 39],
-    12,
-    11,
-    18,
-  );
-  d.tube(
-    "pipe",
-    [
-      [pivot[0] + 32, ry + 1, 13],
-      [pivot[0] + 14, ry + 14, 25],
-      [pivot[0] - 7, ry + 14, 36],
-    ],
-    2.8,
-    17,
-  );
-  d.skin(
-    "muffler",
-    e.exhaust,
-    1,
-    (x) => 38 + 5 * Math.sin(((x - tail[0]) * Math.PI) / 160),
-    { thickness: 6, n: 7 },
-  );
-  d.oval(
-    "black",
-    [tail[0] + 5, tail[1] + 2, 41],
-    [6, 4.3, 2],
-    [0, 0, -0.25],
-    "muffler",
-  );
+  b.mechanic("exhaust", () => {
+    d.rod(
+      "black",
+      [tail[0] + 6, tail[1] + 4, 35],
+      [pivot[0] - 6, ry + 2, 39],
+      12,
+      11,
+      18,
+    );
+    d.tube(
+      "pipe",
+      [
+        [head[0] - 4, head[1] + 8, 13],
+        [head[0] - 21, ry + 8, 22],
+        [pivot[0] + 14, ry + 14, 25],
+        [pivot[0] - 7, ry + 14, 36],
+      ],
+      2.8,
+      17,
+    );
+    d.skin(
+      "muffler",
+      e.exhaust,
+      1,
+      (x) => 38 + 5 * Math.sin(((x - tail[0]) * Math.PI) / 160),
+      { thickness: 6, n: 7 },
+    );
+    d.oval(
+      "black",
+      [tail[0] + 5, tail[1] + 2, 41],
+      [6, 4.3, 2],
+      [0, 0, -0.25],
+      "muffler",
+    );
+  });
 }
 
 export async function buildSuzukiUrban2027Model(model) {
@@ -1129,6 +1369,19 @@ export async function buildSuzukiUrban2027Model(model) {
     dispose: b.dispose,
     studioLighting: "neutral",
     bodyAsset: sculpted ? streetBody : null,
+    mechanicalSources:
+      e === street
+        ? {
+            engine: engineReference,
+            cvt: engineReference,
+            "fuel-cap": fillerReference,
+          }
+        : e === burgman15
+          ? {
+              engine: burgmanCoolingReference,
+              cooling: burgmanCoolingReference,
+            }
+          : undefined,
     description: `${b.root.name}. ${sculpted ? "Carrocería modelada en Blender a partir de vistas de fábrica comparadas con la edición colombiana." : "Perfil, ópticas y posición de los conjuntos contrastados con la foto colombiana."} Batalla de ${Math.round(e.wheelbase * 1000)} mm, ruedas ${e.rims[1]}/${e.rims[0]} pulgadas y ${e.chain ? "transmisión por cadena" : "conjunto CVT bajo la carrocería"}. Los volúmenes ocultos se estiman.`,
   };
 }

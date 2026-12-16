@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import { studioBuilder } from "./r6-studio-model.js";
 import { makeKoveWheel, tau } from "./kove-450-rally-geometry.js";
 import { studioProfile, studioSideLettering } from "./studio-profile-tools.js";
@@ -345,7 +346,8 @@ function body(b, d) {
   d.oval("red", [99, 287, 0], [3.8, 6, 22], [0, 0, 0.15]);
 }
 
-function mechanics(b, d) {
+function mechanics(b, drawing) {
+  let d = drawing;
   for (const f of [false, true]) {
     const rad = f ? 0.3477 : 0.3199;
     const w = makeKoveWheel(
@@ -362,6 +364,7 @@ function mechanics(b, d) {
     w.name = f ? "Rueda de radios 21 pulgadas" : "Rueda de radios 17 pulgadas";
     b.root.add(w);
   }
+  d = componentTools(b, drawing, "engine");
   d.loft(
     "case",
     [
@@ -374,7 +377,8 @@ function mechanics(b, d) {
     ],
     0.52,
   );
-  d.loft(
+  const head = componentTools(b, drawing, "engine-head");
+  head.loft(
     "cover",
     [
       [392, 314, 357, 31],
@@ -385,7 +389,7 @@ function mechanics(b, d) {
     ],
     0.53,
   );
-  d.loft(
+  head.loft(
     "case",
     [
       [385, 329, 340, 28],
@@ -395,13 +399,17 @@ function mechanics(b, d) {
     ],
     0.48,
   );
+  const cover = componentTools(b, drawing, "engine-cover");
+  const frame = componentTools(b, drawing, "frame");
+  const swing = componentTools(b, drawing, "swingarm");
+  const footpegs = componentTools(b, drawing, "footpegs");
   for (const s of sides) {
-    d.oval("cover", [409, 371, s * 57], [29, 29, 8], [0, 0, -0.11]);
-    d.oval("case", [410, 369, s * 62], [23, 22, 7], [0, 0, -0.11]);
-    d.oval("cover", [450, 379, s * 53], [15, 18, 8], [0, 0, 0.12]);
+    cover.oval("cover", [409, 371, s * 57], [29, 29, 8], [0, 0, -0.11]);
+    cover.oval("case", [410, 369, s * 62], [23, 22, 7], [0, 0, -0.11]);
+    cover.oval("cover", [450, 379, s * 53], [15, 18, 8], [0, 0, 0.12]);
     for (let i = 0; i < 7; i++) {
       const a = (i * tau) / 7;
-      d.disc(
+      cover.disc(
         "rallyMetal",
         410 + 28 * Math.cos(a),
         372 + 27 * Math.sin(a),
@@ -411,7 +419,7 @@ function mechanics(b, d) {
         11,
       );
     }
-    d.tube(
+    frame.tube(
       "frame",
       [
         [357, 357, s * 34],
@@ -427,7 +435,7 @@ function mechanics(b, d) {
       6.4,
       38,
     );
-    d.tube(
+    frame.tube(
       "frame",
       [
         [182, 228, s * 42],
@@ -438,8 +446,8 @@ function mechanics(b, d) {
       5.1,
       28,
     );
-    d.rod("frame", [351, 356, s * 45], [415, 244, s * 51], 5.7, 5.7, 16);
-    d.skin(
+    frame.rod("frame", [351, 356, s * 45], [415, 244, s * 51], 5.7, 5.7, 16);
+    swing.skin(
       "rallyCast",
       [
         [195, 388],
@@ -457,10 +465,10 @@ function mechanics(b, d) {
       (x) => 54 + (356 - x) * 0.12,
       { thickness: 10, n: 6 },
     );
-    d.disc("rallyAxle", 208, 395, s * 75, 7.1, 5, 19);
-    d.disc("rallyAxle", 342, 355, s * 64, 8.6, 5, 18);
-    d.rod("alloy", [352, 368, s * 46], [343, 381, s * 68], 4, 3.8, 12);
-    d.rod("black", [342, 381, s * 62], [342, 381, s * 90], 4.1, 3.9, 13);
+    swing.disc("rallyAxle", 208, 395, s * 75, 7.1, 5, 19);
+    swing.disc("rallyAxle", 342, 355, s * 64, 8.6, 5, 18);
+    footpegs.rod("alloy", [352, 368, s * 46], [343, 381, s * 68], 4, 3.8, 12);
+    footpegs.rod("black", [342, 381, s * 62], [342, 381, s * 90], 4.1, 3.9, 13);
     d.tube(
       "rubber",
       [
@@ -473,6 +481,7 @@ function mechanics(b, d) {
       21,
     );
   }
+  d = componentTools(b, drawing, "rear-suspension");
   d.rod("silver", [335, 267, 0], [321, 351, 0], 4.7, 4, 20);
   d.tube(
     "spring",
@@ -488,6 +497,7 @@ function mechanics(b, d) {
     1.8,
     89,
   );
+  d = componentTools(b, drawing, "exhaust");
   d.tube(
     "rust",
     [
@@ -530,6 +540,7 @@ function mechanics(b, d) {
     [307, 288],
   ])
     d.disc("alloy", x, y, 65, 2.3, 1.6, 10);
+  d = componentTools(b, drawing, "front-suspension");
   for (const s of [-1, 1]) {
     const fork = (t) => [649 + (560 - 649) * t, 389 + (149 - 389) * t, s * 47];
     d.rod("frame", fork(0.012), fork(0.42), 9.3, 9.2, 21);
@@ -547,6 +558,26 @@ function mechanics(b, d) {
     const [x, y, z] = fork(0.25);
     d.oval("amber", [x - 4, y, z + s * 9], [4.6, 14, 2], [0, 0, 0.3]);
   }
+  d = componentTools(b, drawing, "front-caliper");
+  d.oval("frame", [612, 361, -48], [9.4, 14.7, 6.8], [0, 0, -0.32]);
+  for (const [x, y] of [[612, 354], [607, 368]]) {
+    d.disc("case", x, y, -54, 4.4, 2.1, 20);
+    d.disc("alloy", x, y, -55, 2.2, 1.4, 8);
+  }
+}
+
+function radiator(b, d) {
+  b.mechanic("radiator", () => {
+    const core = (u, v, offset = 0) => [535 - v * 31 - u * 13 + offset, 235 + v * 92, -51 + u * 73];
+    d.grid("black", 13, 18, (u, v) => core(u, v));
+    d.grid("frame", 13, 18, (u, v) => core(u, v, -7));
+    for (let i = 1; i < 25; i++)
+      d.rod("rallyMetal", core(0.08, i / 25, 1), core(0.92, i / 25, 1), 0.51, 0.51, 7);
+    for (const u of [0, 1]) d.rod("case", core(u, 0), core(u, 1), 4.6, 4.3, 16);
+    for (const v of [0, 1]) d.rod("frame", core(0, v), core(1, v), 3.9, 3.9, 13);
+    d.rod("black", [514, 282, -15], [503, 282, -15], 19, 19, 29);
+    d.tube("black", [core(0.21, 1), [474, 348, -31], [451, 341, -26], [437, 325, -29]], 4.3, 21);
+  });
 }
 
 function cockpit(b, d) {
@@ -672,6 +703,7 @@ export function buildKlr6502025Model() {
   materials(b);
   body(b, d);
   mechanics(b, d);
+  radiator(b, d);
   cockpit(b, d);
   b.finish();
   b.root.name = "Kawasaki KLR650 2025 · Metallic Matte Old School Green";

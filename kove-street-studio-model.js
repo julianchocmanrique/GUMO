@@ -259,6 +259,10 @@ function upper(ctx, big, naked) {
   ]);
 }
 function radiator(d, x, y, w, hh) {
+  return d.mechanic("cooling", () => radiatorSurfaces(d, x, y, w, hh));
+}
+
+function radiatorSurfaces(d, x, y, w, hh) {
   d.grid("silver", 10, 12, (u, v) => [x - v * 12, y + v * hh, (2 * u - 1) * w]);
   for (let j = 0; j < 21; j++) {
     const t = j / 20;

@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import * as THREE from "./vendor/three.module.js";
 import { studioBuilder } from "./r6-studio-model.js";
 import {
@@ -865,7 +866,8 @@ function tower(b, d) {
   );
 }
 
-function motor(d) {
+function motor(b, drawing) {
+  let d = componentTools(b, drawing, "cooling");
   // Separate split radiators occupy the space between the 49 mm fork legs,
   // the two fuel lobes and the forward-facing intake openings.
   for (const side of [-1, 1]) {
@@ -906,6 +908,9 @@ function motor(d) {
     [385, 278, 306, 15],
     [387, 290, 303, 12],
   ]);
+  d = componentTools(b, drawing, "engine");
+  const frame = componentTools(b, drawing, "frame");
+  const swingarm = componentTools(b, drawing, "swingarm");
   // The single-cylinder engine sits inside two frame cradles and ahead of
   // the swingarm pivot. The two cases and the exhaust differ on each side.
   d.loft("rallyCast", [
@@ -981,7 +986,7 @@ function motor(d) {
       3.6,
       44,
     );
-    d.tube(
+    frame.tube(
       "rallySteel",
       [
         [303, 275, 25 * s],
@@ -1006,7 +1011,7 @@ function motor(d) {
       [182, 330],
       [169, 331],
     ];
-    d.skin("rallyMetal", arm, s, () => 21.7, { thickness: 5.2, n: 3 });
+    swingarm.skin("rallyMetal", arm, s, () => 21.7, { thickness: 5.2, n: 3 });
     d.skin(
       "rallyAxle",
       [
@@ -1038,6 +1043,7 @@ function motor(d) {
         9,
       );
   }
+  d = componentTools(b, drawing, "rear-suspension");
   d.rod("rallyChrome", [273, 279, 0], [312, 219, 0], 2.6, 2.9);
   const coil = [];
   for (let i = 0; i <= 85; i++) {
@@ -1051,6 +1057,7 @@ function motor(d) {
   }
   d.tube("rallyRed", coil, 1.45, 96);
   d.rod("rallyGold", [290, 241, -9], [296, 227, -11], 4.5, 4.5);
+  d = componentTools(b, drawing, "drivetrain");
   const chain = [];
   for (let i = 0; i <= 22; i++) {
     const a = -Math.PI / 2 - (i * Math.PI) / 22;
@@ -1106,6 +1113,7 @@ function motor(d) {
     ],
     1.3,
   );
+  d = componentTools(b, drawing, "exhaust");
   // Heat-discoloured stainless front pipe wraps beneath the case then runs
   // into the high right silencer. Its mouth faces back and slightly upward.
   d.tube(
@@ -1245,9 +1253,9 @@ export function buildKove450RallyModel() {
   materials(b);
   const d = rallyTools(b);
   addRallyWheels(b);
-  motor(d);
+  motor(b, d);
   panels(b, d);
-  suspension(d);
+  b.mechanic("front-suspension", () => suspension(d));
   tower(b, d);
   b.finish();
   b.root.name = "KOVE 450 RALLY RE · Colombia 2027";

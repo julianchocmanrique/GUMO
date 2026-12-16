@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import * as THREE from "./vendor/three.module.js";
 import { studioBuilder } from "./r6-studio-model.js";
 import { rallyTools } from "./kove-450-rally-geometry.js";
@@ -48,7 +49,8 @@ function materials(b){
   b.decal("cbSideWord","CB 650 R","italic bold 123px Arial","#27292f");
 }
 
-function frame(d){
+function frame(b, drawing) {
+  let d = componentTools(b, drawing, "frame");
   for(const s of [-1,1]){
     d.tube("cbGraphite",[[523,120,23],[486,139,38],[439,161,51],[385,189,51],[346,209,45],[306,229,40]].map(p=>side(p,s)),7.1,31);
     d.tube("cbShadow",[[514,135,26],[476,157,38],[422,185,43],[358,218,39],[321,231,35]].map(p=>side(p,s)),4.1,22);
@@ -62,10 +64,12 @@ function frame(d){
     d.rod("cbMetal",[266,209,s*35],[214,223,s*53],2.35,2.35,10);
     d.rod("cbShadow",[216,224,s*53],[201,214,s*62],2,2,10);
   }
+  d = componentTools(b, drawing, "rear-suspension");
   const a=[264,197,0],c=[224,251,0];
   d.rod("cbSteel",a,c,4.4,4.4,18);
   const spring=[];for(let i=0;i<=72;i++){const f=i/72,angle=f*turn*7;spring.push([260-31*f+5.4*Math.cos(angle),203+41*f+3.7*Math.cos(angle),6.3*Math.sin(angle)])}
   d.tube("cbShadow",spring,1.35,71);
+  d = componentTools(b, drawing, "radiator");
   // The thick, canted radiator on the front of the four-cylinder bank.
   for(const s of [-1,1]) d.rod("cbShadow",[511,171,47*s],[489,251,45*s],4.2,4.2,10);
   d.grid("cbEngine",12,18,(u,v)=>[510-22*v,171+81*v,(-1+2*u)*47]);
@@ -76,6 +80,7 @@ function frame(d){
     d.tube("cbShadow",[[484,152,31],[467,163,39],[452,174,37],[437,195,32]].map(p=>side(p,s)),4.2,15);
   }
   d.tube("cbShadow",[[497,246,43],[489,264,42],[475,270,41],[458,267,40]],3.2,17);
+  d = componentTools(b, drawing, "frame");
   d.loft("cbShadow",[[221,171,180,21],[237,172,193,30],[276,173,208,39],[303,177,212,37],[324,174,203,31]],.57);
 }
 
@@ -200,7 +205,7 @@ function lampsAndControls(b,d){
 export function createCb650r2025StudioBike(){
   const b=studioBuilder();materials(b);
   const d=rallyTools(b,at,unit);buildCb650Running(b,d,at,unit);
-  frame(d);tankAndSeats(b,d);bodyDetails(b,d);lampsAndControls(b,d);
+  frame(b,d);tankAndSeats(b,d);bodyDetails(b,d);lampsAndControls(b,d);
   b.finish();b.root.name="Honda CB650R E-Clutch 2025 · Pearl Smoky Gray";
   return {root:b.root,parts:b.parts,dispose:b.dispose,description:"Reconstrucción exterior de la CB650R E-Clutch estadounidense de 2025 en Pearl Smoky Gray. El depósito, el faro y las tomas se trazaron a partir de fotografías del modelo; su batalla es de 57 pulgadas."};
 }

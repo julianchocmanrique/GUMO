@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import * as THREE from "./vendor/three.module.js";
 import { studioBuilder } from "./r6-studio-model.js";
 import { rallyTools, makeKoveWheel, tau } from "./kove-450-rally-geometry.js";
@@ -677,7 +678,8 @@ function front(d) {
   });
 }
 
-function powertrain(d) {
+function powertrain(b, drawing) {
+  let d = componentTools(b, drawing, "engine");
   d.loft(
     "xBlack",
     [
@@ -690,6 +692,8 @@ function powertrain(d) {
     ],
     0.68,
   );
+  const frame = componentTools(b, drawing, "frame");
+  const swingarm = componentTools(b, drawing, "swingarm");
   const block = [
     [311, 308, 317, 11],
     [324, 283, 326, 24],
@@ -727,6 +731,7 @@ function powertrain(d) {
   for (const s of [-1, 1]) {
     // Machined cover perimeters, cast ribs and the rear gearbox keep the
     // broad twin-cylinder engine legible from either side at close range.
+    d = componentTools(b, drawing, "engine");
     const outer = [
       [316, 302],
       [321, 293],
@@ -878,7 +883,7 @@ function powertrain(d) {
         1.0,
         12,
       );
-    d.tube(
+    frame.tube(
       "xFrame",
       [
         [452, 173, 18 * s],
@@ -892,7 +897,7 @@ function powertrain(d) {
       3.7,
       43,
     );
-    d.tube(
+    frame.tube(
       "xFrame",
       [
         [323, 287, 24 * s],
@@ -904,7 +909,7 @@ function powertrain(d) {
       2.9,
       33,
     );
-    d.tube(
+    frame.tube(
       "xFrame",
       [
         [327, 273, 23 * s],
@@ -917,6 +922,7 @@ function powertrain(d) {
     );
     d.disc("xBlack", 327, 297, 28 * s, 6.9, 3.6, 22);
     d.bolt(327, 297, 31 * s, s, 3.1);
+    d = swingarm;
     // The black rectangular, cast-sided swingarm is asymmetric at the brake.
     const arm = [
       [182, 328],
@@ -995,6 +1001,7 @@ function powertrain(d) {
       19,
     );
   }
+  d = componentTools(b, drawing, "cooling");
   // Thick rectangular finned radiator is seen straight through from the front.
   const face = (u, v, dx = 0) => [
     452 - 9 * v + dx,
@@ -1013,6 +1020,7 @@ function powertrain(d) {
       8,
     );
   for (const e of [0, 1]) d.rod("xBlack", face(e, 0), face(e, 1), 1.9, 1.9, 12);
+  d = componentTools(b, drawing, "exhaust");
   for (const z of [-13, 13]) {
     d.tube(
       "xBronze",
@@ -1081,6 +1089,7 @@ function powertrain(d) {
     for (const slot of slots) d.skin("xBlack", slot, s, () => 34.1, { n: 2 });
     d.bolt(397, 336, 35 * s, s, 1.65);
   }
+  d = componentTools(b, drawing, "rear-suspension");
   const shock = [];
   for (let i = 0; i <= 80; i++) {
     const t = i / 80,
@@ -1093,6 +1102,7 @@ function powertrain(d) {
   }
   d.rod("xStainless", [280, 296, 0], [322, 246, 0], 3.1, 3.0);
   d.tube("xBlack", shock, 1.4, 90);
+  d = componentTools(b, drawing, "drivetrain");
   // Lower chain run and its rollers remain exposed on the left.
   const loop = [];
   for (let i = 0; i <= 22; i++) {
@@ -1141,6 +1151,7 @@ function powertrain(d) {
     1.8,
     20,
   );
+  d = componentTools(b, drawing, "exhaust");
   // The angular silencer has a dark cap over a recessed rear-facing bore.
   d.tube(
     "xBronze",
@@ -1212,6 +1223,7 @@ function powertrain(d) {
   );
   d.rod("xStainless", [229, 298, 34], [240, 277, 27], 2.1, 2.2);
   d.bolt(226, 297, 45, 1, 1.6);
+  d = frame;
   // Tubular luggage platform, separate rear fender, tail lamp and indicators.
   for (const s of [-1, 1]) {
     d.rod("xStainless", [126, 186, 15 * s], [152, 186, 18 * s], 1.6, 1.6);
@@ -1271,7 +1283,7 @@ export function buildKove800XModel() {
     wheel.position.set(x, y, 0);
     b.root.add(wheel);
   }
-  powertrain(d);
+  powertrain(b, d);
   body(b, d);
   front(d);
   b.finish();

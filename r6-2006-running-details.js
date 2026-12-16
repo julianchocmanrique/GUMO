@@ -234,6 +234,7 @@ function chain(b, rear) {
   const path = chainPath(new THREE.Vector2(rear.position.x, rear.position.y));
   const group = new THREE.Group();
   group.name = "Transmisión secundaria 525 · 2006";
+  group.userData.mechanicalId = "drivetrain";
   const outer = [],
     inner = [],
     rollers = [],
@@ -309,10 +310,10 @@ export function applyR62006RunningDetails(b, { stock = false } = {}) {
     ["r06RimLine", 0x992527, 0.3, 0.44],
   ])
     b.material(id, col, metal, rough);
-  swingarm(b);
+  b.mechanic("swingarm", () => swingarm(b));
   const rear = b.root.getObjectByName("Rueda trasera YZF-R6");
   const front = b.root.getObjectByName("Rueda delantera YZF-R6");
-  if (rear) chain(b, rear);
+  if (rear) b.mechanic("drivetrain", () => chain(b, rear));
   if (stock) {
     b.mats.r06ChainGold.color.setHex(0x77766d);
     return;

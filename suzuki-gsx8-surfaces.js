@@ -54,6 +54,7 @@ function setup(b, r, c) {
     ["engine", 0x303539, 0.6, 0.48],
     ["cast", 0x373c40, 0.54, 0.43],
     ["case", 0x454749, 0.58, 0.47],
+    ["mutedCase", 0x26292b, 0.36, 0.64],
     ["poly", 0x202228, 0.13, 0.61],
     ["tyre", 0x242425, 0.02, 0.8],
     ["tread", 0x36363a, 0.03, 0.77],
@@ -1187,7 +1188,9 @@ export function buildSuzukiSurface(config) {
   bodySolids(b, d, r, cfg, unit);
   frontAndCockpit(b, d, r, cfg, unit);
   fenderAndTail(d, r, cfg, unit);
-  addEngineSkins(b, std, config.file.startsWith("gsx8"));
+  b.mechanic("engine-cover", () =>
+    addEngineSkins(b, std, config.file.startsWith("gsx8")),
+  );
   b.root.name = config.name;
   b.finish();
   const a = new T.Vector3(),
@@ -1216,5 +1219,30 @@ export function buildSuzukiSurface(config) {
     parts: b.parts,
     dispose: b.dispose,
     description: config.description,
+    mechanicalSources: mechanicalSources(config.file),
+  };
+}
+
+function mechanicalSources(file) {
+  const page = {
+    "gsx8-r": "2026gsx-8r",
+    "gsx8-s": "2026gsx-8s",
+    "gsx8-t": "2027gsx-8t",
+    "gsx8-tt": "2026gsx-8tt",
+    "1000-r": "2027gsx-r1000r",
+    "1000-s": "2026gsx-s1000",
+    "1000-gx": "2026gsx-s1000gx",
+    "hayabusa-2026": "2026hayabusa",
+  }[file];
+  if (!page) return undefined;
+  const source = {
+    label: "Suzuki Global · Motor y refrigeración",
+    url: `https://www.globalsuzuki.com/motorcycle/smgs/products/${page}/`,
+  };
+  return {
+    engine: source,
+    "engine-head": source,
+    "engine-cover": source,
+    cooling: source,
   };
 }

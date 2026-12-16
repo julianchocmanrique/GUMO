@@ -34,12 +34,15 @@ export async function mountStudioBody(builder, url, requiredParts) {
   });
   try {
     for (const mesh of surfaces) {
-      const { materialSlot, paintId } = mesh.userData;
+      const { materialSlot, paintId, mechanicalId } = mesh.userData;
       if (
         !Object.hasOwn(builder.mats, materialSlot) ||
         !mesh.geometry.attributes.position?.count ||
         !mesh.geometry.attributes.normal ||
         (paintId && !paintIds.has(paintId)) ||
+        (mechanicalId !== undefined &&
+          (typeof mechanicalId !== "string" ||
+            !/^[a-z][a-z0-9-]*$/.test(mechanicalId))) ||
         (paintIds.has(materialSlot) && materialSlot !== paintId)
       )
         throw new Error(
@@ -60,13 +63,18 @@ export async function mountStudioBody(builder, url, requiredParts) {
     }
   }
   for (const mesh of surfaces) {
-    const { materialSlot, paintId } = mesh.userData;
+    const { materialSlot, paintId, mechanicalId } = mesh.userData;
     // Clone before baking the transform when glTF nodes share a primitive.
     const geometry = mesh.geometry.clone();
     for (const [name, attribute] of Object.entries(geometry.attributes))
       if (attribute.isInterleavedBufferAttribute)
         geometry.setAttribute(name, unpackAttribute(attribute));
-    builder.add(materialSlot, geometry.applyMatrix4(mesh.matrixWorld), paintId);
+    const part = builder.add(
+      materialSlot,
+      geometry.applyMatrix4(mesh.matrixWorld),
+      paintId,
+    );
+    if (mechanicalId) part.userData.mechanicalId = mechanicalId;
   }
   for (const mesh of surfaces) mesh.geometry.dispose();
 }

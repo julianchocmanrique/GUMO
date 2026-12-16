@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import * as T from "./vendor/three.module.js";
 
 const tau = 2 * Math.PI;
@@ -258,7 +259,8 @@ function fork(b, d, data) {
   );
 }
 
-function engine(d, data) {
+function engine(b, drawing, data) {
+  let d = componentTools(b, drawing, "engine");
   const {
     caseAt: [x, y],
     size: [a, c, w],
@@ -354,7 +356,7 @@ function engine(d, data) {
       [x - a * 0.28, y + c * 0.88, s * w * 0.74],
       [data.link.swing[0], data.link.swing[1], s * w * 0.94],
     ];
-    d.tube("frame", path, a * 0.086, 24);
+    componentTools(b, drawing, "frame").tube("frame", path, a * 0.086, 24);
     d.tube(
       "frame",
       [
@@ -365,7 +367,7 @@ function engine(d, data) {
       a * 0.095,
       22,
     );
-    d.rod(
+    componentTools(b, drawing, "swingarm").rod(
       "frame",
       [data.rear[0], data.rear[1], s * w * 1.24],
       [data.link.swing[0], data.link.swing[1], s * w],
@@ -374,6 +376,7 @@ function engine(d, data) {
       10,
     );
   }
+  d = componentTools(b, drawing, "exhaust");
   d.tube("header", data.pipe, a * 0.1, 28);
   const m = data.muffler;
   for (let i = 0; i < m.length - 1; i++)
@@ -406,7 +409,9 @@ function engine(d, data) {
       Math.sin(ang) * a * 0.23,
     ]);
   }
+  d = componentTools(b, drawing, "rear-suspension");
   d.tube("shock", spring, a * 0.042, 88);
+  d = componentTools(b, drawing, "drivetrain");
   const z = -w * 1.28,
     radius = a * 0.49,
     [rx, ry] = data.rear,
@@ -448,8 +453,8 @@ function engine(d, data) {
 }
 
 export function buildTrail150Chassis(b, d, data) {
-  wheel(b, data, true);
-  wheel(b, data, false);
-  fork(b, d, data);
-  engine(d, data);
+  b.mechanic("front-wheel", () => wheel(b, data, true));
+  b.mechanic("rear-wheel", () => wheel(b, data, false));
+  b.mechanic("front-suspension", () => fork(b, d, data));
+  engine(b, d, data);
 }

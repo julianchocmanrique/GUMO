@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import * as T from "./vendor/three.module.js";
 import { studioBuilder } from "./r6-studio-model.js";
 import { makeR6Wheel } from "./r6-studio-wheels.js";
@@ -446,11 +447,16 @@ function bodywork(b, d, e, newer) {
   }
 }
 
-function engineAndFrame(d, e, newer) {
+function engineAndFrame(b, drawing, e, newer) {
+  let d = componentTools(b, drawing, "engine");
   const [x, y] = e.caseAt,
     [px, py] = e.pivot,
     [nx, ny] = e.neck;
   const yLow = y + 46;
+  const frame = componentTools(b, drawing, "frame");
+  const swing = componentTools(b, drawing, "swingarm");
+  const footpegs = componentTools(b, drawing, "footpegs");
+  const cover = componentTools(b, drawing, "engine-cover");
   d.loft(
     "cast",
     [
@@ -473,7 +479,7 @@ function engineAndFrame(d, e, newer) {
     ],
     0.54,
   );
-  d.loft(
+  componentTools(b, drawing, "engine-head").loft(
     "cast",
     [
       [x - 21, y - 70, y - 54, 45],
@@ -484,12 +490,12 @@ function engineAndFrame(d, e, newer) {
     0.47,
   );
   for (const s of [-1, 1]) {
-    d.oval("cover", [x + 6, y - 3, s * 58], [27, 28, 9], [0, 0, -0.12]);
-    d.oval("cast", [x + 8, y - 3, s * 63], [20, 20, 6], [0, 0, -0.12]);
+    cover.oval("cover", [x + 6, y - 3, s * 58], [27, 28, 9], [0, 0, -0.12]);
+    cover.oval("cast", [x + 8, y - 3, s * 63], [20, 20, 6], [0, 0, -0.12]);
     const r = s > 0 ? 26 : 22;
     for (let i = 0; i < 7; i++) {
       const a = (i * tau) / 7;
-      d.disc(
+      cover.disc(
         "steel",
         x + 6 + r * Math.cos(a),
         y - 3 + r * Math.sin(a),
@@ -541,7 +547,7 @@ function engineAndFrame(d, e, newer) {
       3.2,
       15,
     );
-    d.tube(
+    frame.tube(
       "frame",
       [
         [nx + 3, ny + 8, s * 33],
@@ -552,7 +558,7 @@ function engineAndFrame(d, e, newer) {
       12.0,
       24,
     );
-    d.tube(
+    frame.tube(
       "frame",
       [
         [e.tail[1][0], e.tail[1][2], s * 42],
@@ -563,7 +569,7 @@ function engineAndFrame(d, e, newer) {
       24,
     );
     const [rx, ry] = e.rear;
-    d.skin(
+    swing.skin(
       "frame",
       [
         [rx - 12, ry - 8],
@@ -580,9 +586,9 @@ function engineAndFrame(d, e, newer) {
       (u, v) => 66 + (11 * (px - u)) / (px - rx) + 3 * Math.cos((v - ry) / 15),
       { thickness: 10, n: 5 },
     );
-    d.disc("cast", rx, ry, s * 82, 9.5, 3, 20);
-    d.disc("silver", rx, ry, s * 85, 5, 3, 12);
-    d.skin(
+    swing.disc("cast", rx, ry, s * 82, 9.5, 3, 20);
+    swing.disc("silver", rx, ry, s * 85, 5, 3, 12);
+    footpegs.skin(
       "cast",
       [
         [px + 5, py - 18],
@@ -596,7 +602,7 @@ function engineAndFrame(d, e, newer) {
       (x, y) => 69 + Math.min(14, (y - py + 18) * 0.25),
       { thickness: 7, n: 4 },
     );
-    d.rod(
+    footpegs.rod(
       "silver",
       [px - 10, py + 23, s * 65],
       [px - 11, py + 40, s * 100],
@@ -604,7 +610,7 @@ function engineAndFrame(d, e, newer) {
       4.3,
       8,
     );
-    d.rod(
+    footpegs.rod(
       "black",
       [px - 11, py + 40, s * 83],
       [px - 12, py + 41, s * 115],
@@ -634,6 +640,7 @@ function engineAndFrame(d, e, newer) {
       13,
     );
   }
+  d = componentTools(b, drawing, "rear-suspension");
   d.rod("shock", [px - 52, py - 33, 0], [px + 9, py - 76, 0], 10, 7);
   for (let i = 0; i < 12; i++) {
     const t = (i + 0.5) / 12;
@@ -646,6 +653,7 @@ function engineAndFrame(d, e, newer) {
       14,
     );
   }
+  d = componentTools(b, drawing, "drivetrain");
   const [aX, aY] = e.rear;
   d.disc("steel", aX, aY, -75, 31, 6, 50);
   for (const s of [-1, 1])
@@ -657,6 +665,7 @@ function engineAndFrame(d, e, newer) {
       3.6,
       12,
     );
+  d = componentTools(b, drawing, "radiator");
   const radiator = [nx - 7, ny + 76];
   d.loft(
     "rack",
@@ -759,6 +768,7 @@ function engineAndFrame(d, e, newer) {
       7,
     );
   }
+  d = componentTools(b, drawing, "exhaust");
   const [ax, ay, az] = e.muffler.at(-1);
   d.rod("muffler", [ax + 69, ay + 23, az - 5], [ax, ay, az], 14, 15, 24);
   d.rod("cover", [ax, ay, az], [ax - 13, ay - 4, az], 15, 13, 22);
@@ -766,6 +776,7 @@ function engineAndFrame(d, e, newer) {
 }
 
 function frontEnd(b, d, e, newer) {
+  const fork = componentTools(b, d, "front-suspension");
   const [fx, fy] = e.front,
     [sx, sy, w] = e.forkTop,
     [x, y, span] = e.bars;
@@ -791,7 +802,7 @@ function frontEnd(b, d, e, newer) {
       fy + (sy - fy) * t,
       s * (w + off),
     ];
-    d.rod(
+    fork.rod(
       newer ? "chrome" : "black",
       limb(0.03),
       limb(newer ? 0.45 : 0.55),
@@ -799,13 +810,13 @@ function frontEnd(b, d, e, newer) {
       newer ? 7.4 : 9.3,
       20,
     );
-    if (newer) d.rod("black", limb(0.42), limb(1.07), 10, 9.8, 22);
+    if (newer) fork.rod("black", limb(0.42), limb(1.07), 10, 9.8, 22);
     else {
-      d.rod("chrome", limb(0.52), limb(0.7), 6.3, 6.3, 22);
-      d.rod("cover", limb(0.67), limb(1.07), 7.5, 7.25, 22);
+      fork.rod("chrome", limb(0.52), limb(0.7), 6.3, 6.3, 22);
+      fork.rod("cover", limb(0.67), limb(1.07), 7.5, 7.25, 22);
     }
-    d.rod("frame", limb(0.04), limb(0.23), 9, 8, 16);
-    d.tube(
+    fork.rod("frame", limb(0.04), limb(0.23), 9, 8, 16);
+    fork.tube(
       "rubber",
       [limb(0.21, 5), limb(0.57, 9), limb(0.97, 4), [sx - 18, sy - 19, s * 20]],
       1.15,
@@ -862,8 +873,8 @@ function frontEnd(b, d, e, newer) {
     );
     d.grid("nose", 2, 26, (u, v) => point(s, v, -u * 14), "nose");
   }
-  d.rod("frame", [sx - 7, sy, w], [sx - 7, sy, -w], 7, 7, 18);
-  d.rod("frame", [sx + 8, sy + 23, w], [sx + 8, sy + 23, -w], 8, 8, 18);
+  fork.rod("frame", [sx - 7, sy, w], [sx - 7, sy, -w], 7, 7, 18);
+  fork.rod("frame", [sx + 8, sy + 23, w], [sx + 8, sy + 23, -w], 8, 8, 18);
   const p = point(0, newer ? 0.62 : 0.57, 3);
   const c = [p[0], p[1], 0];
   d.oval(
@@ -934,7 +945,7 @@ export function buildMT07Model(m) {
     b.root.add(wheel);
   }
   bodywork(b, d, e, newer);
-  engineAndFrame(d, e, newer);
+  engineAndFrame(b, d, e, newer);
   frontEnd(b, d, e, newer);
   b.finish();
   b.root.name = newer

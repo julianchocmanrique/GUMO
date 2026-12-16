@@ -1,9 +1,11 @@
+import { componentTools } from "./mechanical-tags.js";
 // Section coordinates refer to the right elevation used in nmax-2026-model.
 import * as THREE from "./vendor/three.module.js";
 
 const turn = 2 * Math.PI;
 
-function wheel(b, d, at, unit, front) {
+function wheel(b, drawing, at, unit, front) {
+  let d = drawing;
   const x = front ? 487 : 124, y = front ? 311.4 : 308.0;
   const radius = (front ? 0.2421 : 0.2561) / unit;
   const half = (front ? 0.055 : 0.065) / unit;
@@ -51,6 +53,8 @@ function wheel(b, d, at, unit, front) {
   }
   d.disc(rim,x,y,0,9,half*1.65,32);
   const rotorSide=front ? 1 : -1;
+  const discId = front ? "front-disc" : "rear-disc";
+  d = componentTools(b, drawing, discId);
   const z=rotorSide*(half*.78+1.5), outer=front?31.4:30.4;
   // Perforations are open holes through the annulus, with separate dark carrier arms.
   const shape = new THREE.Shape();
@@ -60,7 +64,7 @@ function wheel(b, d, at, unit, front) {
     const a=i*turn/30, r=(outer-3+(i%2?1:-1))*unit;
     const hole=new THREE.Path();hole.absarc(r*Math.cos(a),r*Math.sin(a),.86*unit,0,turn,true);shape.holes.push(hole);
   }
-  const rotor=b.add("rotor",new THREE.ExtrudeGeometry(shape,{depth:.0013,bevelEnabled:false,curveSegments:5}));
+  const rotor=b.mechanic(discId, () => b.add("rotor",new THREE.ExtrudeGeometry(shape,{depth:.0013,bevelEnabled:false,curveSegments:5})));
   rotor.position.copy(at([x,y,z]));
   for(let i=0;i<5;i++){
     const a=i*turn/5+.18;
@@ -69,14 +73,21 @@ function wheel(b, d, at, unit, front) {
   }
   d.disc("hardware",x,y,z,5.8,3,24);
   d.disc("carrier",x,y,z+rotorSide*1.9,3.6,1.8,6);
+  d = componentTools(b, drawing, front ? "front-caliper" : "rear-caliper");
   d.oval("caliper",[x+(front?-24:23),y-13,z+rotorSide*3],[5.3,9.2,3.9],[0,0,front?-.25:.24]);
 }
 
-function drivetrain(b,d) {
+function drivetrain(b,drawing) {
+  let d = componentTools(b, drawing, "engine");
   // The engine and CVT housing pivot together; there is no exposed final-drive chain.
   d.oval("engine",[211,300,0],[35,26,26],[0,0,-.1]);
   d.rod("engine",[201,299,0],[244,276,0],17,12.5,16);
   for(let i=0;i<6;i++) d.rod("cast",[215+i*3.3,293-i*1.7,0],[216+i*3.3,292-i*1.7,0],17-i*.45,17-i*.45,18);
+  const head = componentTools(b, drawing, "engine-head");
+  head.loft("cast", [[231,268,284,10],[238,261,292,16],[249,256,289,16],[258,259,283,11]],0.57);
+  head.rod("cast",[246,268,12],[246,268,17],9,8,18);
+  for (const x of [236,255]) for (const y of [264,281]) head.disc("hardware",x,y,16,1.4,1,8);
+  d = componentTools(b, drawing, "rear-suspension");
   for(const s of [-1,1]){
     const bot=[132,297,21*s],top=[153,204,31*s];
     d.rod("cast",bot,top,3.1,3.2,16);
@@ -89,6 +100,7 @@ function drivetrain(b,d) {
     d.tube("spring",spring,1,84);
     for(const q of [bot,top])d.disc("hardware",q[0],q[1],q[2],3,3,12);
   }
+  d = componentTools(b, drawing, "cvt");
   const left=-1;
   const cvtShape=[[91,294],[102,280],[132,268],[162,269],[180,272],[213,273],[235,283],[241,300],[233,317],[215,326],[188,325],[160,327],[136,327],[114,325],[99,319],[90,309]];
   const cvtZ=(x,y)=>34+3.2*Math.cos((x-163)/80)+2.5*Math.cos((y-300)/27);
@@ -100,8 +112,10 @@ function drivetrain(b,d) {
   const filter=[[82,256],[97,246],[122,240],[150,240],[182,244],[197,252],[199,261],[191,275],[168,280],[141,276],[117,270],[99,268],[83,263]];
   d.skin("polymer",filter,-1,(x,y)=>31+2.5*Math.cos((x-140)/60),{thickness:15,n:5});
   d.rod("polymer",[179,260,-27],[215,253,-18],6,4.8,16);
+  d = componentTools(b, drawing, "swingarm");
   // Short swingarm and angular exhaust shield are visible on the right.
   d.skin("cast",[[117,305],[129,301],[180,302],[211,294],[221,302],[205,318],[174,324],[127,319]],1,()=>25,{thickness:8,n:3});
+  d = componentTools(b, drawing, "exhaust");
   d.tube("exPipe",[[239,279,7],[239,307,14],[226,321,21],[207,321,28],[176,310,36],[148,297,39]],3.2,28);
   d.rod("engine",[65,251,37],[177,311,39],9.2,13.8,20);
   const sh=[[52,241],[55,237],[66,240],[85,247],[110,259],[150,276],[181,291],[189,299],[184,310],[176,315],[158,311],[121,296],[83,277],[58,260],[52,254]];
@@ -109,6 +123,7 @@ function drivetrain(b,d) {
   d.skin("muffler",sh,1,iz,{thickness:11,n:5});
   d.skin("cast",[[56,242],[59,242],[66,248],[66,252],[62,254],[57,252]],1,(x,y)=>iz(x,y)+.45,{owner:"muffler",n:2});
   for(const [x,y] of [[71,252],[148,289],[177,302]])d.disc("hardware",x,y,iz(x,y)+.6,1.65,1.15,10);
+  d = componentTools(b, drawing, "frame");
   for(const s of [-1,1]) {
     d.rod("spring",[195,323,17*s],[177,347,21*s],2.25);
     d.rod("spring",[177,347,21*s],[157,347,21*s],2);
@@ -117,13 +132,33 @@ function drivetrain(b,d) {
 }
 
 export function buildNmaxRunning(b,d,at,unit) {
-  wheel(b,d,at,unit,true);wheel(b,d,at,unit,false);
+  b.mechanic("front-wheel", () => wheel(b,d,at,unit,true));
+  b.mechanic("rear-wheel", () => wheel(b,d,at,unit,false));
+  const fork = componentTools(b, d, "front-suspension");
   for(const s of [-1,1]){
-    d.rod("cast",[487,309,s*20],[471,263,s*21],5.6,5.7,16);
-    d.rod("chrome",[471,264,s*21],[448,202,s*22],3.6,3.6,20);
-    d.rod("polymer",[451,214,s*22],[431,154,s*20],5.7,5.5,16);
-    d.tube("spring",[[459,198,21*s],[459,225,23*s],[473,252,23*s],[465,284,24*s],[460,297,24*s]],.72,20);
+    fork.rod("cast",[487,309,s*20],[471,263,s*21],5.6,5.7,16);
+    fork.rod("chrome",[471,264,s*21],[448,202,s*22],3.6,3.6,20);
+    fork.rod("polymer",[451,214,s*22],[431,154,s*20],5.7,5.5,16);
+    fork.tube("spring",[[459,198,21*s],[459,225,23*s],[473,252,23*s],[465,284,24*s],[460,297,24*s]],.72,20);
   }
-  d.rod("cast",[448,201,-23],[448,201,23],4);
+  fork.rod("cast",[448,201,-23],[448,201,23],4);
   drivetrain(b,d);
+  radiator(b,d);
+}
+
+
+// BUB1 uses a right-side radiator mounted next to the unit-swing engine.
+function radiator(b, drawing) {
+  const d = componentTools(b, drawing, "radiator");
+  const outline = [[182,267],[187,256],[211,251],[234,255],[244,265],[245,293],[239,300],[190,298],[182,291]];
+  d.skin("polymer", outline, 1, () => 37, { n: 6, thickness: 5 });
+  d.grid("engine", 12, 10, (u,v) => [190 + 45*u, 259 + 34*v, 40.3]);
+  for (let i=0; i<15; i++) {
+    const y=260 + 2.2*i;
+    d.rod("cast", [191,y,40.7], [234,y,40.7], 0.42, 0.42, 7);
+  }
+  for (const x of [191,235]) d.rod("carrier", [x,259,41], [x,293,41], 1.35, 1.35, 12);
+  for (const x of [185,241]) for (const y of [266,288]) d.disc("hardware",x,y,40,1.55,1.2,9);
+  d.tube("polymer", [[236,257,37],[231,247,30],[238,242,22],[252,254,17]], 2.8, 18);
+  d.tube("inner", [[190,294,36],[191,302,26],[209,302,17],[226,284,15]], 2.5, 18);
 }

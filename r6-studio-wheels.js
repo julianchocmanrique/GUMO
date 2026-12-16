@@ -459,7 +459,10 @@ function brushedTrack(radius) {
   });
 }
 
-function brake(group, front, sign, face, mat, radius) {
+function brake(group, front, sign, face, mat, radius, paired = false) {
+  const first = group.children.length;
+  const end = front ? "front" : "rear";
+  const suffix = paired ? sign < 0 ? "-left" : "-right" : "";
   const inner = radius * (front ? 0.745 : 0.58);
   const z = sign * face,
     track = annulus(radius, inner);
@@ -611,6 +614,9 @@ function brake(group, front, sign, face, mat, radius) {
   if (front) caliper.position.set(-0.133, 0.024, z);
   else caliper.position.set(-0.044, 0.087, z);
   caliper.rotation.z = front ? -0.24 : -0.78;
+  for (const object of group.children.slice(first))
+    object.userData.mechanicalId = end + "-disc" + suffix;
+  caliper.userData.mechanicalId = end + "-caliper" + suffix;
   group.add(caliper);
 }
 
@@ -679,6 +685,7 @@ export function makeR6Wheel({
   finalDrive = "chain",
 }) {
   const group = new THREE.Group();
+  group.userData.mechanicalId = front ? "front-wheel" : "rear-wheel";
   group.name = front ? "Rueda delantera YZF-R6" : "Rueda trasera YZF-R6";
   const half = width / 2,
     height = radius - bead;
@@ -725,10 +732,15 @@ export function makeR6Wheel({
   };
   if (front) {
     for (const side of frontRotorSides)
-      brake(group, true, side, 0.067, mat, frontRotor);
+      brake(group, true, side, 0.067, mat, frontRotor, frontRotorSides.length > 1);
   } else {
     brake(group, false, 1, width * 0.48, mat, rearRotor);
-    if (finalDrive === "chain") sprocket(group, width, mat);
+    if (finalDrive === "chain") {
+      const first = group.children.length;
+      sprocket(group, width, mat);
+      for (const object of group.children.slice(first))
+        object.userData.mechanicalId = "drivetrain";
+    }
   }
   return group;
 }

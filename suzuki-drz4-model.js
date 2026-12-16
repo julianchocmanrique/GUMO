@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import { studioBuilder } from "./r6-studio-model.js";
 import { makeKoveWheel, tau } from "./kove-450-rally-geometry.js";
 import { studioProfile, studioSideLettering } from "./studio-profile-tools.js";
@@ -348,7 +349,8 @@ function bodywork(b, d, e) {
   }
 }
 
-function runningGear(b, d, e) {
+function runningGear(b, drawing, e) {
+  let d = drawing;
   const [rx, ry] = e.rear,
     [fx, fy] = e.front,
     [px, py] = e.pivot,
@@ -380,6 +382,7 @@ function runningGear(b, d, e) {
         : "Rueda de radios 18 pulgadas";
     b.root.add(wheel);
   }
+  d = componentTools(b, drawing, "engine");
   d.loft(
     "case",
     [
@@ -402,6 +405,7 @@ function runningGear(b, d, e) {
     ],
     0.52,
   );
+  d = componentTools(b, drawing, "engine-head");
   d.loft(
     "silver",
     [
@@ -412,11 +416,14 @@ function runningGear(b, d, e) {
     ],
     0.52,
   );
+  d = componentTools(b, drawing, "engine-cover");
   d.oval("case", [x + 4, y + 14, 41], [25, 25, 8], [0, 0, 0.1]);
   d.oval("silver", [x + 6, y + 14, 47], [19, 19, 5], [0, 0, 0.13]);
   d.oval("case", [x - 5, y + 8, -41], [23, 23, 8]);
+  const swingarm = componentTools(b, drawing, "swingarm");
+  const frame = componentTools(b, drawing, "frame");
   for (const s of [-1, 1]) {
-    d.skin(
+    swingarm.skin(
       "swing",
       [
         [rx - 10, ry - 6],
@@ -434,7 +441,7 @@ function runningGear(b, d, e) {
     );
     d.disc("rallyAxle", rx, ry, s * 56, 5, 4, 12);
     d.disc("rallyAxle", px, py, s * 51, 6.2, 5, 12);
-    d.tube(
+    frame.tube(
       "frame",
       [
         [px - 10, py + 15, s * 29],
@@ -447,7 +454,7 @@ function runningGear(b, d, e) {
       5.6,
       32,
     );
-    d.tube(
+    frame.tube(
       "frame",
       [
         [rx + 20, ry - 136, s * 25],
@@ -511,6 +518,7 @@ function runningGear(b, d, e) {
       17,
     );
   }
+  d = componentTools(b, drawing, "rear-suspension");
   const shockFoot = [px - 12, py + 6, 0],
     top = e.shockTop;
   d.rod("silver", top, shockFoot, 4.9, 3.8, 19);
@@ -528,6 +536,7 @@ function runningGear(b, d, e) {
     1.5,
     84,
   );
+  d = componentTools(b, drawing, "exhaust");
   const [tx, ty] = e.tail[0];
   d.tube(
     "header",
@@ -572,6 +581,7 @@ function runningGear(b, d, e) {
   );
   d.disc("rallyAxle", x + 16, y - 23, 53, 2.6, 1.7, 10);
   d.disc("rallyAxle", x + 39, y - 21, 53, 2.4, 1.7, 10);
+  d = componentTools(b, drawing, "drivetrain");
   for (const branch of [-1, 1]) {
     const start = [rx - 5, ry + branch * 25, -55];
     const end = [px + 6, py + 9 + branch * 10, -52];
@@ -587,6 +597,7 @@ function runningGear(b, d, e) {
       d.disc("rallyChain", a, b, z, 1.55, 4.1, 7);
     }
   }
+  d = componentTools(b, drawing, "exhaust");
   d.skin(
     "muffler",
     [
@@ -605,6 +616,7 @@ function runningGear(b, d, e) {
   d.rod("case", [tx + 13, ty + 45, 49], [tx + 126, ty + 63, 52], 10, 10.7, 15);
   d.rod("black", [tx + 8, ty + 45, 49], [tx + 15, ty + 46, 49], 10.5, 10.2, 18);
   d.rod("header", [tx + 6, ty + 45, 49], [tx + 8, ty + 45, 49], 4.4, 4.4, 18);
+  d = componentTools(b, drawing, "front-suspension");
   const [hx, hy, w] = e.head;
   for (const s of [-1, 1]) {
     const fork = (u, extra = 0) => [
@@ -633,6 +645,23 @@ function runningGear(b, d, e) {
   }
   const link = fy - (e.ground - e.r[1] / d.scale);
   d.rod("rallyCast", [fx, fy - link, 40], [fx, fy - link, -40], 7.9, 7.9, 18);
+}
+
+function cooling(b, d, e) {
+  const [x, y] = e.engine;
+  for (const side of [-1, 1]) {
+    b.mechanic(side === -1 ? "left-radiator" : "right-radiator", () => {
+      const core = (u, v, offset = 0) => [x + 60 - v * 15 - u * 5 + offset, y - 100 + v * 78, side * (14 + u * 30)];
+      d.grid("frame", 10, 14, (u, v) => core(u, v));
+      for (let i = 1; i < 22; i++)
+        d.rod("silver", core(0.09, i / 22, 1), core(0.91, i / 22, 1), 0.5, 0.5, 7);
+      for (const u of [0, 1]) d.rod("black", core(u, 0), core(u, 1), 2.6, 2.6, 13);
+      for (const v of [0, 1]) d.rod("case", core(0, v), core(1, v), 2.5, 2.5, 11);
+      d.tube("black", [core(0.18, 1), [x + 44, y - 13, side * 23], [x + 23, y - 37, side * 19]], 2.8, 18);
+      if (side === -1)
+        d.rod("black", [x + 50, y - 61, -29], [x + 43, y - 61, -29], 14, 15, 23);
+    });
+  }
 }
 
 function cockpit(b, d, e) {
@@ -725,6 +754,7 @@ export function buildSuzukiDrz4Model(model) {
   b.mats.rubber = b.mats.rallyRubber;
   bodywork(b, d, e);
   runningGear(b, d, e);
+  cooling(b, d, e);
   cockpit(b, d, e);
   b.finish();
   b.root.name = e.name;

@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import { side, flank } from "./qjmotor-studio-chassis.js";
 import {
   controls,
@@ -935,7 +936,8 @@ function tour(ctx) {
   });
 }
 function scooter(ctx) {
-  const { d } = ctx;
+  const { b } = ctx, drawing = ctx.d;
+  let d = drawing;
   // Inner rear wheel arch, rear hub carrier and the slotted heat shield.
   fender(d, "plastic", [
     [52, 219, 3],
@@ -976,6 +978,7 @@ function scooter(ctx) {
       16,
     );
   }
+  d = componentTools(b, drawing, "cvt");
   // Long CVT cover and a horizontal cylinder sit with the unit swing engine.
   d.loft(
     "black",
@@ -1028,6 +1031,10 @@ function scooter(ctx) {
       0.87,
       9,
     );
+  d = componentTools(b, drawing, "engine");
+  d.loft("cast", [[211, 256, 299, 17], [229, 245, 304, 23], [252, 236, 292, 20], [267, 241, 271, 16]], 0.54);
+  d.rod("iron", [243, 268, 0], [276, 254, 0], 14, 11, 21);
+  d = componentTools(b, drawing, "rear-suspension");
   for (const s of [-1, 1]) {
     const path = [];
     d.rod("steel", [128, 212, s * 27], [115, 278, s * 25], 3, 3, 15);
@@ -1043,6 +1050,7 @@ function scooter(ctx) {
     d.tube("rubber", path, 1.0, 60);
     d.rod("gold", [117, 221, s * 30], [113, 238, s * 30], 3.7, 3.7, 13);
   }
+  d = drawing;
   d.loft(
     "center",
     [

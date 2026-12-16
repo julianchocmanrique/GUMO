@@ -197,6 +197,16 @@
   border-left: 1px solid #3e474a;
   background: linear-gradient(150deg, #262d30 0%, #202527 51%, #1a2022 100%);
 }
+.gpaint-side {
+  min-width: 0;
+  background: #202527;
+}
+.gpaint-side > [hidden] {
+  display: none;
+}
+.gpaint-layout[data-expanded="true"] .gpaint-side {
+  display: none;
+}
 .gpaint-panel-head {
   display: flex;
   gap: 10px;

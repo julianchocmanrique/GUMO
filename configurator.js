@@ -465,6 +465,7 @@ function startStudio(
   renderFailed,
   preparedBike,
   paintSuffix,
+  takeInitialComponent,
 ) {
   resources.push(() => preparedBike.dispose());
   const listen = new AbortController();
@@ -474,10 +475,14 @@ function startStudio(
   const frame = element("div", "gpaint-layout");
   const stage = element("div", "gpaint-stage");
   const panel = element("div", "gpaint-panel");
+  const sidePanel = element("div", "gpaint-side");
+  const mechanicalPanel = element("div", "gpaint-mechanical");
+  mechanicalPanel.hidden = true;
+  sidePanel.append(mechanicalPanel, panel);
   const workspace = element("div", "gpaint-workspace");
   const rail = element("div", "gpaint-rail");
   workspace.append(stage, rail);
-  frame.append(workspace, panel);
+  frame.append(workspace, sidePanel);
   root.append(frame);
   resources.push(() => {
     renderer.dispose();
@@ -665,6 +670,7 @@ function startStudio(
   fill.target.position.copy(center);
   scene.add(fill, fill.target);
   let reflection;
+  const groundShadows = [];
   if (!software) {
     const floorY = box.min.y - length * 0.0008;
     // The matte catches the same physical shadows at every camera angle. Its transparent
@@ -681,6 +687,7 @@ function startStudio(
     floor.position.set(center.x, floorY, center.z);
     floor.receiveShadow = true;
     scene.add(floor);
+    groundShadows.push(floor);
     reflection =
       softwareGpu || neutralStudio
         ? null
@@ -718,6 +725,7 @@ function startStudio(
     contactShadow.layers.set(1);
     contactShadow.renderOrder = 1;
     scene.add(contactShadow);
+    groundShadows.push(contactShadow);
     // The two tire contact patches anchor the small area where each wheel actually meets the surface.
     const patchGeometry = new THREE.PlaneGeometry(
       length * 0.173,
@@ -747,6 +755,7 @@ function startStudio(
       patch.layers.set(1);
       patch.renderOrder = 3;
       scene.add(patch);
+      groundShadows.push(patch);
     });
     resources.push(() => {
       patchGeometry.dispose();
@@ -763,6 +772,12 @@ function startStudio(
   let lastSpinTime = 0;
   let spinButton;
   let dead = false;
+  let explorer,
+    mode = "paint",
+    explorerRequest = 0,
+    explorerRetry = 0;
+  const studioGround = scene.userData.studioGround;
+  let groundState;
   const stageCam = new THREE.Vector3();
   const markerPoint = new THREE.Vector3();
   const projectedPoint = new THREE.Vector3();
@@ -771,7 +786,16 @@ function startStudio(
   marker.hidden = true;
   stage.append(marker);
   function renderStudio(viewCamera, interactive = false) {
-    reflection?.render(renderer, viewCamera, interactive);
+    const isolated = Boolean(stage.dataset.mechanicalIsolated);
+    const state = isolated ? "isolated" : stage.dataset.mechanicalState;
+    if (groundState !== state) {
+      groundState = state;
+      for (const ground of groundShadows) ground.visible = !isolated;
+      if (software)
+        scene.userData.studioGround = isolated ? undefined : studioGround;
+      if (!software) renderer.shadowMap.needsUpdate = true;
+    }
+    if (!isolated) reflection?.render(renderer, viewCamera, interactive);
     if (software) renderer.render(scene, viewCamera, interactive);
     else renderer.render(scene, viewCamera);
   }
@@ -916,6 +940,7 @@ function startStudio(
       b.setAttribute("aria-pressed", String(idx === currentPreset));
   }
   function switchView(index) {
+    explorer?.cancelCamera();
     stopSpin();
     currentPreset = index;
     showActivePreset();
@@ -973,6 +998,11 @@ function startStudio(
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    if (mode === "assembly" && referenceDistance) {
+      orbit.update();
+      draw();
+      return;
+    }
     const direction = referenceDistance
       ? camera.position.clone().sub(orbit.target).normalize()
       : openingView;
@@ -1035,6 +1065,7 @@ function startStudio(
   cameraBar.setAttribute("aria-label", "Cámara del modelo");
   rail.append(cameraBar);
   function turn(dx, dy) {
+    explorer?.cancelCamera();
     stopSpin();
     const sph = new THREE.Spherical().setFromVector3(
       camera.position.clone().sub(orbit.target),
@@ -1051,6 +1082,7 @@ function startStudio(
     orbit.update();
   }
   function zoom(multiplier) {
+    explorer?.cancelCamera();
     stopSpin();
     const offset = camera.position.clone().sub(orbit.target);
     const dist = THREE.MathUtils.clamp(
@@ -1440,7 +1472,18 @@ function startStudio(
       1 - ((e.clientY - rect.top) / rect.height) * 2,
     );
     ray.setFromCamera(pointer, camera);
-    const [hit] = ray.intersectObjects(pickSurfaces, false);
+    const [hit] = ray.intersectObjects(
+      pickSurfaces.filter((mesh) => {
+        for (let node = mesh; node; node = node.parent)
+          if (!node.visible) return false;
+        return true;
+      }),
+      false,
+    );
+    if (mode === "assembly") {
+      if (hit) explorer?.selectMesh(hit.object);
+      return;
+    }
     let obj = hit?.object;
     while (obj && obj !== bike.root) {
       if (parts.has(obj.userData.paintId)) {
@@ -1460,6 +1503,8 @@ function startStudio(
   if (primaryPaint)
     resources.push(() => {
       // Capture while the geometry and context still exist. Store only the persistent, primary finish.
+      explorer?.dispose();
+      explorer = null;
       const saved = readPaint(key);
       const recordedFinishes = readPaint(finishKey);
       const changed = bike.parts.some(
@@ -1501,15 +1546,109 @@ function startStudio(
         /* Painting and closing continue when the browser cannot capture the canvas. */
       }
     });
+  resources.push(() => {
+    explorer?.dispose();
+    explorer = null;
+    explorerRequest++;
+  });
+  on(canvas, "pointerdown", () => explorer?.cancelCamera());
+  on(canvas, "wheel", () => explorer?.cancelCamera());
+  return {
+    setMode(next) {
+      if (mode === next) return;
+      mode = next;
+      const request = ++explorerRequest;
+      stopSpin();
+      markerActive = false;
+      marker.hidden = true;
+      clearTimeout(highlightTimer);
+      undoHighlight();
+      undoHighlight = () => {};
+      const exploring = mode === "assembly";
+      mechanicalPanel.hidden = !exploring;
+      panel.hidden = exploring;
+      if (!exploring) {
+        explorer?.deactivate();
+        draw();
+        return;
+      }
+      if (explorer) {
+        explorer.activate();
+        return;
+      }
+      const status = element(
+        "p",
+        "gpaint-description",
+        "Preparando los conjuntos de esta edición…",
+      );
+      status.setAttribute("role", "status");
+      mechanicalPanel.replaceChildren(status);
+      const module = new URL("./mechanical-explorer.js", import.meta.url);
+      if (explorerRetry) module.searchParams.set("retry", explorerRetry);
+      import(module.href)
+        .then(({ mountMechanicalExplorer }) => {
+          if (dead || request !== explorerRequest) return;
+          mechanicalPanel.replaceChildren();
+          explorer = mountMechanicalExplorer({
+            panel: mechanicalPanel,
+            bike,
+            moto,
+            orbit,
+            camera,
+            draw,
+            stage,
+            software,
+            reducedMotion: window.matchMedia(
+              "(prefers-reduced-motion: reduce)",
+            ),
+            onSelection() {
+              panel.hidden = true;
+            },
+            onPaintPart(id) {
+              panel.hidden = false;
+              boundsByPart.clear();
+              selectPart(id);
+              select.focus();
+            },
+          });
+          explorer.activate();
+          const id = takeInitialComponent();
+          if (id) explorer.inspectComponent(id);
+        })
+        .catch(() => {
+          if (dead || request !== explorerRequest) return;
+          status.textContent = "No se pudo abrir el despiece de esta edición.";
+          const retry = element("button", "gpaint-retry", "Volver a intentar");
+          retry.type = "button";
+          retry.onclick = () => {
+            explorerRetry++;
+            mode = "paint";
+            this.setMode("assembly");
+          };
+          mechanicalPanel.replaceChildren(status, retry);
+        });
+    },
+  };
 }
 
-export function mountConfigurator(container, moto, { openReference } = {}) {
+export function mountConfigurator(
+  container,
+  moto,
+  { openReference, initialMode = "paint", initialComponent = null } = {},
+) {
   const root = element("section", "gpaint");
   root.setAttribute("aria-label", "Configurador de pintura 3D");
   const host = element("div", "gpaint-host");
   root.append(host);
   container.append(root);
   let variant;
+  let controlled,
+    mode = initialMode;
+  function takeInitialComponent() {
+    const id = initialComponent;
+    initialComponent = null;
+    return id;
+  }
   function offerVariants(alternative) {
     if (variant) return;
     const label = element("label", "gpaint-variants", "Modelo en el visor");
@@ -1517,6 +1656,7 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
     variant.add(new Option("Reconstrucción de " + moto.year, "current"));
     variant.add(new Option(alternative, "previous"));
     variant.onchange = () => start();
+    label.hidden = mode === "assembly";
     label.append(variant);
     root.prepend(label);
   }
@@ -1524,6 +1664,7 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
   let closed = false;
   let sequence = 0;
   function clear() {
+    controlled = null;
     const jobs = resources;
     resources = [];
     for (const dispose of jobs.reverse()) {
@@ -1546,7 +1687,7 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
     const box = element("div", "gpaint-fallback");
     const preview = element("div", "gpaint-fallback-preview");
     preview.setAttribute("aria-hidden", "true");
-    const title = element("h3", "", "No se pudo activar la pintura 3D");
+    const title = element("h3", "", "No se pudo activar el visor 3D");
     const detail = element(
       "p",
       "",
@@ -1590,7 +1731,10 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
       if (closed || token !== sequence) return;
       if (hasOptionalLicensedBike?.(moto))
         offerVariants(licensedVariantTitle(moto));
-      if (supportsLicensedBike(moto) || variant?.value === "previous")
+      if (
+        mode !== "assembly" &&
+        (supportsLicensedBike(moto) || variant?.value === "previous")
+      )
         prepared = await createLicensedBike(moto);
     } catch {
       /* The local procedural model is available for every record. */
@@ -1643,7 +1787,7 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
     loading.remove();
     try {
       if (optionalWasChosen && !useOptional) variant.value = "current";
-      startStudio(
+      controlled = startStudio(
         host,
         moto,
         resources,
@@ -1652,7 +1796,9 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
         handleFailure,
         prepared,
         useOptional ? ":previous" : "",
+        takeInitialComponent,
       );
+      controlled.setMode(mode);
       if (optionalWasChosen && !useOptional)
         host.querySelector(".gpaint-live").textContent =
           "Se abrió la reconstrucción de " +
@@ -1663,10 +1809,24 @@ export function mountConfigurator(container, moto, { openReference } = {}) {
     }
   }
   start();
-  return () => {
+  const dispose = () => {
     closed = true;
     sequence++;
     clear();
     root.remove();
   };
+  dispose.setMode = (next) => {
+    if (mode === next) return;
+    mode = next;
+    if (variant) {
+      variant.parentElement.hidden = mode === "assembly";
+      if (mode === "assembly" && variant.value === "previous") {
+        variant.value = "current";
+        start();
+        return;
+      }
+    }
+    controlled?.setMode(next);
+  };
+  return dispose;
 }

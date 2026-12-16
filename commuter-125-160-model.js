@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import { studioBuilder } from "./r6-studio-model.js";
 import { makeKoveWheel, tau } from "./kove-450-rally-geometry.js";
 import { studioProfile, studioSideLettering } from "./studio-profile-tools.js";
@@ -574,7 +575,8 @@ function body(b, d, e) {
   );
 }
 
-function running(b, d, e) {
+function running(b, drawing, e) {
+  let d = drawing;
   const [rx, ry] = e.rear,
     [fx, fy] = e.front,
     [px, py] = e.pivot,
@@ -608,6 +610,11 @@ function running(b, d, e) {
         disc,
       });
   }
+  const frame = componentTools(b, drawing, "frame");
+  const fork = componentTools(b, drawing, "front-suspension");
+  const rear = componentTools(b, drawing, "rear-suspension");
+  const swingarm = componentTools(b, drawing, "swingarm");
+  d = componentTools(b, drawing, "engine");
   d.loft(
     "cover",
     [
@@ -646,7 +653,7 @@ function running(b, d, e) {
         13,
       );
     }
-    d.tube(
+    frame.tube(
       "frame",
       [
         [px - 10, py + 11, s * 26],
@@ -659,7 +666,7 @@ function running(b, d, e) {
       4.7,
       30,
     );
-    d.tube(
+    frame.tube(
       "frame",
       [
         [e.seat[1][0], e.seat[1][2], s * 22],
@@ -669,7 +676,7 @@ function running(b, d, e) {
       4.0,
       23,
     );
-    d.skin(
+    swingarm.skin(
       "case",
       [
         [rx - 10, ry - 6],
@@ -699,8 +706,8 @@ function running(b, d, e) {
     if (!e.trail || s === 1) {
       const axle = e.trail ? [px - 11, py + 2, 0] : [rx + 5, ry - 11, s * 52];
       const top = [sx, sy, ss * 46];
-      d.rod("chrome", top, axle, 3.2, 4, 17);
-      d.tube(
+      rear.rod("chrome", top, axle, 3.2, 4, 17);
+      rear.tube(
         "steel",
         Array.from({ length: 70 }, (_, i) => {
           const t = i / 69,
@@ -717,9 +724,9 @@ function running(b, d, e) {
     }
     const [hx, hy, w] = e.fork;
     const limb = (t) => [fx + (hx - fx) * t, fy + (hy - fy) * t, s * w];
-    d.rod("case", limb(0.01), limb(0.42), 6.4, 6.2, 19);
-    d.rod("chrome", limb(0.32), limb(0.94), 4.3, 4.3, 22);
-    d.rod("frame", limb(0.73), limb(1.04), 5.8, 5.9, 20);
+    fork.rod("case", limb(0.01), limb(0.42), 6.4, 6.2, 19);
+    fork.rod("chrome", limb(0.32), limb(0.94), 4.3, 4.3, 22);
+    fork.rod("frame", limb(0.73), limb(1.04), 5.8, 5.9, 20);
     if (e.trail || e.style === "gn160") {
       d.rod("rubber", limb(0.41), limb(0.68), 6, 6, 18);
       for (let i = 0; i < 8; i++)
@@ -733,6 +740,7 @@ function running(b, d, e) {
         );
     }
   }
+  d = componentTools(b, drawing, "exhaust");
   const [a, c] = e.muff;
   d.rod(
     "black",
@@ -764,6 +772,9 @@ function running(b, d, e) {
     4.2,
     32,
   );
+  d = componentTools(b, drawing, "drivetrain");
+  d.disc("steel", rx, ry, -49, 19, 3.4, 26);
+  d.disc("case", px + 14, py, -39, 9, 4, 22);
   for (const s of [-1, 1])
     d.tube(
       "case",

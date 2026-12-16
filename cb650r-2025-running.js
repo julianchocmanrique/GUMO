@@ -1,10 +1,12 @@
+import { componentTools } from "./mechanical-tags.js";
 import * as THREE from "./vendor/three.module.js";
 
 const TAU=2*Math.PI;
 
 // Both cast wheels are 17 inch with different tyre sections. Rear drive is by
 // chain on the rider's left; the E-Clutch motor and short exhaust are on the right.
-function wheel(b,d,at,unit,front){
+function wheel(b,drawing,at,unit,front){
+  let d = drawing;
   const x=front?615:129,y=front?316:313, r=(front?.2999:.3149)/unit,
     half=(front?.060:.090)/unit, bead=.2159/unit, rim=front?"front-rim":"rear-rim";
   const polar=(rr,a,z)=>[x+rr*Math.cos(a),y-rr*Math.sin(a),z];
@@ -30,6 +32,8 @@ function wheel(b,d,at,unit,front){
       d.tube(rim,[polar(31,a+.15,0),polar(45,a+.19+sign*.11,1),polar(62,a+.19+sign*.20,1.7),polar(bead-4,a+.15+sign*.25,1.8)],2.05,14);
   }
   d.disc(rim,x,y,0,10.7,half*1.65,32);
+  const discId = front ? "front-disc" : "rear-disc";
+  d = componentTools(b, drawing, discId);
   for(const s of front?[-1,1]:[1]){
     const z=s*(half*.82+2), outer=(front?.155:.12)/unit,inner=outer-8.4;
     const sh=new THREE.Shape();sh.absarc(0,0,outer*unit,0,TAU,false);
@@ -37,7 +41,7 @@ function wheel(b,d,at,unit,front){
     for(let i=0;i<45;i++){const a=i*TAU/45,rr=(outer-2-(i%3)*1.8)*unit;
       const h=new THREE.Path();h.absarc(rr*Math.cos(a),rr*Math.sin(a),unit*.86,0,TAU,true);sh.holes.push(h)}
     const g=new THREE.ExtrudeGeometry(sh,{depth:.0015,bevelEnabled:false,curveSegments:5});
-    b.add("cbRotor",g).position.copy(at([x,y,z]));
+    b.mechanic(discId, () => b.add("cbRotor",g)).position.copy(at([x,y,z]));
     for(let j=0;j<7;j++){
       const a=j*TAU/7+.1,rs=front?"cbCast":"cbMetal";
       d.rod(rs,polar(9,a,z),polar(inner+2,a+.33,z),3.3,2.8,10);
@@ -48,6 +52,7 @@ function wheel(b,d,at,unit,front){
     d.disc("cbMetal",x,y,z+s*2,5.6,2.6,6);
   }
   if(!front){
+    d = componentTools(b, drawing, "drivetrain");
     d.disc("cbChain",x,y,-half-1,24,1.8,42);
     for(let i=0;i<8;i++){const [xx,yy]=polar(16,i*TAU/8,-half-1);d.disc("cbShadow",xx,yy,-half-2.3,4.2,1,14)}
     const points=[[331,258,-32],[129,286,-31],[112,293,-31],[105,308,-31],[106,323,-31],[117,335,-31],[135,337,-31],[329,293,-32],[342,283,-32],[341,270,-32],[331,258,-32]];
@@ -55,7 +60,8 @@ function wheel(b,d,at,unit,front){
   }
 }
 
-function engine(b,d){
+function engine(b,drawing){
+  let d = componentTools(b, drawing, "engine");
   d.loft("cbEngine",[[291,244,258,17],[304,232,292,41],[329,219,314,49],[365,215,331,54],[394,219,337,50],[424,232,326,42],[444,247,311,35],[454,251,281,18]],.58);
   // Transversely mounted, forward-canted inline-four and its visible coolant passages.
   for(const z of [-40,-14,14,40]){
@@ -74,13 +80,14 @@ function engine(b,d){
     const jacket=[[371,281],[382,252],[405,211],[423,194],[447,193],[467,206],[466,217],[448,240],[419,282],[404,295],[386,296]];
     d.skin("cbEngine",jacket,s,(x,y)=>51.8+2.8*Math.cos((y-239)/45),{thickness:8,n:5});
     const head=[[415,205],[420,193],[430,189],[447,190],[465,198],[472,205],[469,215],[457,218],[450,209],[430,202],[425,212]];
-    d.skin("cbBronze",head,s,()=>55.2,{thickness:8,n:4});
+    componentTools(b, drawing, "engine-head").skin("cbBronze",head,s,()=>55.2,{thickness:8,n:4});
     for(const [x,y] of [[424,200],[464,209],[401,246],[387,276],[420,270],[440,230]])d.disc("cbGraphite",x,y,57*s,2.15,1.7,9);
     for(let i=0;i<4;i++)
       d.tube("cbCast",[[420+i*7,210+i*.6,55],[410+i*6.5,231+i*.8,55.4],[400+i*6,252+i,56],[389+i*6,274+i*.8,54]].map(p=>[p[0],p[1],p[2]*s]),1.1,20);
     for(let i=0;i<3;i++)d.tube("cbGraphite",[[405-i*5,230+i*9,55.7],[417-i*6,236+i*8,56.2],[435-i*6,241+i*8,55.6]].map(p=>[p[0],p[1],p[2]*s]),.7,10);
     d.rod("cbShadow",[444,202,35*s],[434,185,33*s],5.7,5,12);
   }
+  d = componentTools(b, drawing, "engine-cover");
   // Bolt-on end covers, the right actuator casting and two servo cylinders.
   for(const s of [-1,1]){
     const cap=[[332,249],[343,236],[370,229],[389,235],[403,244],[414,265],[431,269],[439,282],[435,299],[421,309],[406,313],[398,326],[374,330],[353,322],[338,307],[331,283]];
@@ -100,6 +107,7 @@ function engine(b,d){
   d.tube("cbGraphite",[[391,230,61],[393,220,57],[402,213,52],[409,205,45]],1.3,14);
   d.tube("cbShadow",[[413,312,44],[413,324,40],[395,334,37],[361,335,29],[348,326,27]],2,18);
   for(const [x,y] of [[349,255],[384,230],[397,261]])d.disc("cbMetal",x,y,69,1.5,1.6,8);
+  d = componentTools(b, drawing, "exhaust");
   // All four primary headers leave separate ports and bend toward a common collector under the engine.
   for(const [i,z] of [-41,-14,14,41].entries()){
     const ofs=i*4.3;
@@ -118,19 +126,23 @@ function engine(b,d){
 }
 
 export function buildCb650Running(b,d,at,unit){
-  wheel(b,d,at,unit,true);wheel(b,d,at,unit,false);
+  b.mechanic("front-wheel", () => wheel(b,d,at,unit,true));
+  b.mechanic("rear-wheel", () => wheel(b,d,at,unit,false));
+  const swing = componentTools(b, d, "swingarm");
+  const fork = componentTools(b, d, "front-suspension");
+  const caliper = componentTools(b, d, "front-caliper");
   for(const s of [-1,1]){
     const shape=[[123,309],[202,281],[260,261],[291,254],[305,256],[306,265],[279,288],[238,302],[184,313],[129,326],[116,323]];
-    d.skin("cbGraphite",shape,s,(x,y)=>34+(x-120)*.05,{thickness:12,n:5});
-    d.disc("cbMetal",129,313,37*s,5.4,3,6);
-    d.rod("cbGold",[514,106,31*s],[575,248,32*s],6.7,7.3,24);
-    d.rod("cbChrome",[574,244,32*s],[598,293,32*s],4.6,4.6,20);
-    d.rod("cbCast",[591,276,32*s],[615,318,30*s],6.9,6,16);
-    d.disc("cbAmber",580,291,39*s,6.5,2.7,24);
-    d.oval("cbCast",[570,308,32*s],[8.2,13,4.5],[0,0,-.38]);
-    d.tube("cbShadow",[[518,117,35*s],[555,181,33*s],[567,212,33*s],[569,249,38*s],[578,276,38*s],[571,301,36*s]],1.15,25);
-    for(const [x,y] of [[574,301],[566,318]])d.disc("cbSteel",x,y,38*s,2.1,1.2,8);
+    swing.skin("cbGraphite",shape,s,(x,y)=>34+(x-120)*.05,{thickness:12,n:5});
+    swing.disc("cbMetal",129,313,37*s,5.4,3,6);
+    fork.rod("cbGold",[514,106,31*s],[575,248,32*s],6.7,7.3,24);
+    fork.rod("cbChrome",[574,244,32*s],[598,293,32*s],4.6,4.6,20);
+    fork.rod("cbCast",[591,276,32*s],[615,318,30*s],6.9,6,16);
+    fork.disc("cbAmber",580,291,39*s,6.5,2.7,24);
+    caliper.oval("cbCast",[570,308,32*s],[8.2,13,4.5],[0,0,-.38]);
+    caliper.tube("cbShadow",[[518,117,35*s],[555,181,33*s],[567,212,33*s],[569,249,38*s],[578,276,38*s],[571,301,36*s]],1.15,25);
+    for(const [x,y] of [[574,301],[566,318]])caliper.disc("cbSteel",x,y,38*s,2.1,1.2,8);
   }
-  for(const [x,y] of [[518,119],[536,156]])d.rod("cbCast",[x,y,-35],[x,y,35],5.6);
+  for(const [x,y] of [[518,119],[536,156]])fork.rod("cbCast",[x,y,-35],[x,y,35],5.6);
   engine(b,d);
 }

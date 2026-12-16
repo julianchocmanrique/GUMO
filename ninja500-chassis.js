@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import * as THREE from "./vendor/three.module.js";
 
 // The 960-pixel right elevation has axles (233,418) and (740,422).
@@ -434,7 +435,7 @@ function wheel(b, d, front) {
     10,
   );
   d.shaft("n5c-hardware", x, y, 0, 3.1, front ? 64 : 94, 16);
-  disk(d, x, y, front);
+  b.mechanic(front ? "front-disc" : "rear-disc", () => disk(d, x, y, front));
 }
 function disk(d, x, y, front) {
   const R = (front ? 155 : 110) / (SCALE * 1000),
@@ -520,7 +521,7 @@ function disk(d, x, y, front) {
     });
   }
 }
-function forkAndGuard(d) {
+function forkAndGuard(b, d) {
   const upper = [636, 163],
     lower = [740, 422.8],
     z = 30.3;
@@ -677,6 +678,7 @@ function forkAndGuard(d) {
     d.bolt(717, 346, s * 26.0, 1.25, s);
   }
   const zc = 20.9;
+  b.mechanic("front-caliper", () => {
   d.plate(
     "n5c-iron",
     [
@@ -706,6 +708,7 @@ function forkAndGuard(d) {
   }
   d.bolt(700, 379, 27.6, 1.62);
   d.bolt(683, 403, 27.6, 1.51);
+  });
   d.tube(
     "n5c-rubber",
     [
@@ -736,7 +739,8 @@ function forkAndGuard(d) {
     26,
   );
 }
-function swingarmAndChain(d) {
+function swingarmAndChain(b, drawing) {
+  let d = componentTools(b, drawing, "swingarm");
   for (const s of [-1, 1]) {
     const z = s * 35;
     d.plate(
@@ -787,6 +791,7 @@ function swingarmAndChain(d) {
     );
   }
   d.rod("n5c-enamel", [415, 382, -35], [415, 382, 35], 10.8);
+  d = componentTools(b, drawing, "rear-suspension");
   d.rod("n5c-oxide", [341, 372, 0], [389, 305, 0], 5.7, 6.0, 20);
   const spring = [];
   for (let i = 0; i <= 95; i++) {
@@ -799,6 +804,7 @@ function swingarmAndChain(d) {
     ]);
   }
   d.tube("n5c-iron", spring, 1.31, 100);
+  d = componentTools(b, drawing, "drivetrain");
   // The thin chain guard and black rectangular swingarm are clearly visible on the left elevation.
   d.plate(
     "n5c-recess",
@@ -922,6 +928,7 @@ function swingarmAndChain(d) {
     d.shaft("n5c-roller", a[0], a[1], z - 1.8, 0.77, 1.4, 9);
     a = c;
   }
+  d = componentTools(b, drawing, "rear-caliper");
   // Rear caliper is above the disc and inside the silencer on the exhaust side.
   d.plate(
     "n5c-case",
@@ -1048,7 +1055,8 @@ function trellisAndUnderseat(d) {
   d.rod("n5c-enamel", [622, 224, 0], [639, 179, 0], 10.2);
   d.ellipsoid("n5c-recess", [435, 303, 0], [46, 20, 33]);
 }
-function engine(d) {
+function engine(b, drawing) {
+  let d = componentTools(b, drawing, "engine");
   // Parallel twin crankcase, staggered clutch and alternator covers in the side-panel cut-outs.
   const outline = [
     [428, 377],
@@ -1067,6 +1075,7 @@ function engine(d) {
     [431, 409],
   ];
   d.plate("n5c-case", outline, 0, 69, { bevel: 2 });
+  d = componentTools(b, drawing, "engine-cover");
   d.plate(
     "n5c-iron",
     [
@@ -1219,6 +1228,7 @@ function engine(d) {
     [443, 390],
   ])
     d.bolt(x, y, -40.6, 1.5, -1);
+  d = componentTools(b, drawing, "engine");
   d.plate(
     "n5c-case",
     [
@@ -1248,6 +1258,7 @@ function engine(d) {
       52,
       { bevel: 0.6 },
     );
+  d = componentTools(b, drawing, "engine-head");
   const cylinder = [
     [474, 344],
     [480, 317],
@@ -1316,6 +1327,7 @@ function engine(d) {
     );
     d.rod("n5c-hardware", [509, 307, 31.5 * s], [507, 313, 31.5 * s], 1.55);
   }
+  d = componentTools(b, drawing, "radiator");
   // Rectangular radiator with a finned core, end tanks and formed coolant hoses.
   for (const s of [-1, 1])
     d.rod("n5c-iron", [607, 304, s * 39], [596, 366, s * 39], 3.45, 3.2, 16);
@@ -1842,12 +1854,12 @@ function controls(d) {
 export function buildNinja500Chassis(b) {
   materials(b);
   const d = drawing(b);
-  wheel(b, d, true);
-  wheel(b, d, false);
-  forkAndGuard(d);
-  swingarmAndChain(d);
-  trellisAndUnderseat(d);
-  engine(d);
-  muffler(d);
-  controls(d);
+  b.mechanic("front-wheel", () => wheel(b, d, true));
+  b.mechanic("rear-wheel", () => wheel(b, d, false));
+  b.mechanic("front-suspension", () => forkAndGuard(b, d));
+  swingarmAndChain(b, d);
+  b.mechanic("frame", () => trellisAndUnderseat(d));
+  engine(b, d);
+  b.mechanic("exhaust", () => muffler(d));
+  b.mechanic("controls", () => controls(d));
 }

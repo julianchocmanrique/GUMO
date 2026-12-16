@@ -1,6 +1,11 @@
 import { comparisonHref, createComparison } from "./comparison.js";
 import { icon } from "./icons.js";
 import {
+  r62006OemCatalogue,
+  r62006OemEdition,
+  r62006OemOccurrences,
+} from "./r6-2006-oem.js";
+import {
   paintPreviewKey,
   yamahaR62006,
   yamahaR62014,
@@ -78,6 +83,7 @@ let comparison,
   searchState = {},
   disposeViewer,
   activatePaintViewer,
+  studioView,
   viewerTicket = 0;
 try {
   saved = new Set(
@@ -905,11 +911,21 @@ function drawParts() {
     number(matches.length) +
     (matches.length === 1 ? " posición" : " posiciones");
   const visible = matches.slice(0, partsLimit);
+  const linked =
+    current.id === r62006OemEdition && data.code === r62006OemCatalogue;
   box.innerHTML = matches.length
     ? '<table class="part-table"><thead><tr><th>Pieza / referencia OEM</th><th>Cant.</th><th>Lámina</th></tr></thead><tbody>' +
       visible
-        .map(
-          (p) =>
+        .map((p) => {
+          const matches3d = linked
+            ? r62006OemOccurrences.filter(
+                (part) =>
+                  part.figure === p.figure &&
+                  part.position === p.position &&
+                  part.number === p.number,
+              )
+            : [];
+          return (
             '<tr><td><span class="part-name">' +
             esc(p.name.toLocaleLowerCase("es")) +
             "</span><br><code>" +
@@ -922,8 +938,23 @@ function drawParts() {
               "Fig. " + p.figure + " · " + p.position,
               "text-link",
             ) +
-            "</td></tr>",
-        )
+            matches3d
+              .map(
+                (part) =>
+                  '<br><a class="text-link" href="' +
+                  esc(
+                    bikeHref(current, "despiece-3d") +
+                      "?conjunto=" +
+                      encodeURIComponent(part.componentId),
+                  ) +
+                  '">' +
+                  esc(part.label || "Ver en 3D") +
+                  "</a>",
+              )
+              .join("") +
+            "</td></tr>"
+          );
+        })
         .join("") +
       "</tbody></table>"
     : '<p class="subtle">Sin piezas que coincidan con esta búsqueda.</p>';
@@ -973,7 +1004,7 @@ function partsPanel() {
         "</button></div>"
       : '<div class="box detail-box"><div class="details-title">' +
         icon("cube") +
-        '<h3>Conjuntos mecánicos en 3D</h3></div><p class="panel-desc">Gira la moto y separa sus conjuntos en un esquema didáctico de taller.</p><button class="btn" data-act="assembly">' +
+        '<h3>Conjuntos mecánicos en 3D</h3></div><p class="panel-desc">Busca un conjunto de esta edición, sepáralo y examínalo desde el visor.</p><button class="btn" data-act="assembly">' +
         icon("layers", 16) +
         "Abrir despiece interactivo</button></div>";
   return (
@@ -1440,10 +1471,18 @@ function routeToPage() {
         );
       return;
     }
-    const openStudio = ["3d", "360", "galeria"].includes(parts[2]);
+    const openStudio = ["3d", "despiece-3d", "360", "galeria"].includes(
+      parts[2],
+    );
     activeTab = openStudio ? "ficha" : parts[2] || "ficha";
     renderDetail();
-    if (openStudio) open3D(parts[2] === "3d" ? "paint" : "angles");
+    if (openStudio)
+      open3D(
+        { "3d": "paint", "despiece-3d": "assembly" }[parts[2]] || "angles",
+        parts[2] === "despiece-3d"
+          ? new URLSearchParams(query).get("conjunto")
+          : null,
+      );
   } else {
     current = null;
     if (route === "comparar") comparison.open(query);
@@ -1464,6 +1503,7 @@ function routeToPage() {
 function cleanupViewer() {
   viewerTicket++;
   activatePaintViewer = null;
+  studioView = null;
   disposePhotos?.();
   disposePhotos = null;
   if (disposeViewer) {
@@ -1499,9 +1539,10 @@ modal.addEventListener("close", () => {
     [
       bikeHref(current, "3d"),
       bikeHref(current) + "/3d",
+      bikeHref(current) + "/despiece-3d",
       bikeHref(current) + "/360",
       bikeHref(current) + "/galeria",
-    ].includes(location.hash)
+    ].includes(location.hash.split("?")[0])
   ) {
     history.replaceState(null, "", bikeHref(current));
     main.querySelector('[data-act="viewer"]')?.focus({ preventScroll: true });
@@ -1644,12 +1685,9 @@ function studioMedia(m) {
   return { reference, photo: studioPhoto(m), turntable };
 }
 function studioSwitches(m, mode, { reference, photo, turntable }) {
-  if (!reference && !photo && !turntable?.embed && !catalogViews[m.id])
-    return "";
   const options = [
-    m.id === yamahaR62006
-      ? ["paint", "cube", "Modelo 3D"]
-      : ["paint", "sliders", "Pintura 3D"],
+    ["paint", "sliders", "Pintura 3D"],
+    ["assembly", "layers", "Despiece 3D"],
   ];
   if (reference) options.push(["scan", "cube", "Referencia 3D"]);
   if (turntable?.embed) options.push(["spin", "rotate", "Foto 360°"]);
@@ -1698,18 +1736,25 @@ function switchStudioView(mode) {
   const paintPanel = modalContent.querySelector("#studio-paint");
   const referencePanel = modalContent.querySelector("#studio-reference");
   if (!paintPanel || !referencePanel || !current) return;
+  studioView = mode;
+  const modelMode = mode === "paint" || mode === "assembly";
   const sources = studioMedia(current);
   for (const button of modalContent.querySelectorAll("[data-studio-mode]"))
     button.setAttribute(
       "aria-pressed",
       String(button.dataset.studioMode === mode),
     );
-  paintPanel.hidden = mode !== "paint";
-  referencePanel.hidden = mode === "paint";
+  paintPanel.hidden = !modelMode;
+  referencePanel.hidden = modelMode;
   disposePhotos?.();
   disposePhotos = null;
   referencePanel.replaceChildren();
-  if (mode === "paint") activatePaintViewer?.();
+  if (modelMode) {
+    activatePaintViewer?.();
+    disposeViewer?.setMode(mode);
+    return;
+  }
+  disposeViewer?.setMode("paint");
   if (mode === "angles" && catalogViews[current.id]) {
     mountPhotoReference(referencePanel, catalogViews[current.id]);
     return;
@@ -1780,12 +1825,11 @@ function mountPhotoReference(host, doc) {
         studioSource(doc.title, doc.source, doc.credit);
     });
 }
-function open3D(mode = "paint") {
+function open3D(mode = "paint", initialComponent = null) {
   const m = current;
   if (!m) return;
-  const assembly = mode === "assembly";
   const name = m.brand + " " + m.model + " " + m.year;
-  if (!assembly && m.visualMode === "documentary") {
+  if (m.visualMode === "documentary") {
     const angles = catalogViews[m.id];
     if (!angles) {
       photoModal();
@@ -1819,40 +1863,33 @@ function open3D(mode = "paint") {
   const loading =
     '<div class="viewer-loading" role="status">Preparando la moto…</div>';
   showDialog(
-    (assembly ? "Despiece didáctico · " : "Estudio 3D · ") + name,
-    assembly
-      ? '<div id="viewer-body">' + loading + "</div>"
-      : studioSwitches(m, mode, studioMedia(m)) +
-          '<div id="viewer-body"><div id="studio-paint" class="studio-preview" style="--studio-poster:url(&quot;' +
-          esc(studioPoster(m)) +
-          '&quot;)">' +
-          loading +
-          '</div><div id="studio-reference" hidden></div></div>',
+    "Estudio 3D · " + name,
+    studioSwitches(m, mode, studioMedia(m)) +
+      '<div id="viewer-body"><div id="studio-paint" class="studio-preview" style="--studio-poster:url(&quot;' +
+      esc(studioPoster(m)) +
+      '&quot;)">' +
+      loading +
+      '</div><div id="studio-reference" hidden></div></div>',
     true,
   );
-  const box = modalContent.querySelector(
-      assembly ? "#viewer-body" : "#studio-paint",
-    ),
+  const box = modalContent.querySelector("#studio-paint"),
     ticket = viewerTicket;
-  modal.classList.toggle("paint-dialog", !assembly);
+  modal.classList.add("paint-dialog");
   const mount = () => {
     activatePaintViewer = null;
-    const module = assembly
-      ? import("./assembly.js")
-      : import("./configurator.js");
-    module
+    import("./configurator.js")
       .then((viewer) => {
         if (ticket !== viewerTicket || !modal.open) return;
         box.replaceChildren();
-        disposeViewer = assembly
-          ? viewer.mountAssembly(box)
-          : viewer.mountConfigurator(box, m, {
-              openReference: catalogViews[m.id]
-                ? () => switchStudioView("angles")
-                : studioPhoto(m)
-                  ? () => switchStudioView("photo")
-                  : undefined,
-            });
+        disposeViewer = viewer.mountConfigurator(box, m, {
+          initialMode: studioView === "assembly" ? "assembly" : "paint",
+          initialComponent,
+          openReference: catalogViews[m.id]
+            ? () => switchStudioView("angles")
+            : studioPhoto(m)
+              ? () => switchStudioView("photo")
+              : undefined,
+        });
       })
       .catch(() => {
         if (ticket !== viewerTicket) return;
@@ -1862,17 +1899,14 @@ function open3D(mode = "paint") {
             "El visor no pudo abrirse",
             "Vuelve a cargar el modelo para iniciar el visor 3D.",
             '<button class="btn" data-act="' +
-              (assembly ? "assembly" : "viewer") +
+              (studioView === "assembly" ? "assembly" : "viewer") +
               '">Volver a intentar</button>',
           ) +
           "</div>";
       });
   };
-  if (assembly) mount();
-  else {
-    activatePaintViewer = mount;
-    switchStudioView(mode === "angles" && !catalogViews[m.id] ? "paint" : mode);
-  }
+  activatePaintViewer = mount;
+  switchStudioView(mode === "angles" && !catalogViews[m.id] ? "paint" : mode);
 }
 
 function credits() {

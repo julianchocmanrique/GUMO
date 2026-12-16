@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import { studioBuilder } from "./r6-studio-model.js";
 import { makeR6Wheel } from "./r6-studio-wheels.js";
 import { tau } from "./kove-450-rally-geometry.js";
@@ -113,7 +114,11 @@ function declare(b, s) {
   b.grain(b.mats.seat, 7, 4, 0.00017);
 }
 
-function runningGear(b, d, s) {
+function runningGear(b, drawing, s) {
+  let d = drawing;
+  const frame = componentTools(b, drawing, "frame");
+  const headers = componentTools(b, drawing, "exhaust");
+  const suspension = componentTools(b, drawing, "front-suspension");
   for (const front of [false, true]) {
     const width = front ? 0.12 : 0.2,
       radius = 0.2159 + width * (front ? 0.7 : 0.6);
@@ -136,6 +141,7 @@ function runningGear(b, d, s) {
       : "Rin fundido de cinco radios en Y";
     b.root.add(wheel);
   }
+  d = componentTools(b, drawing, "engine");
   d.loft(
     "cast",
     [
@@ -174,7 +180,7 @@ function runningGear(b, d, s) {
         10,
       );
     }
-    d.skin(
+    componentTools(b, drawing, "swingarm").skin(
       "frame",
       [
         [90, 231],
@@ -221,7 +227,7 @@ function runningGear(b, d, s) {
       { thickness: 4.5, n: 5 },
     );
     d.rod("silver", [204, 215, side * 47], [207, 224, side * 68], 2.7, 2.5, 14);
-    d.skin(
+    frame.skin(
       "frame",
       [
         [196, 163],
@@ -251,8 +257,9 @@ function runningGear(b, d, s) {
       19,
     );
   }
-  d.rod("chrome", [203, 164, 0], [173, 217, 0], 3.3, 3.6, 18);
-  d.tube(
+  const damper = componentTools(b, drawing, "rear-suspension");
+  damper.rod("chrome", [203, 164, 0], [173, 217, 0], 3.3, 3.6, 18);
+  damper.tube(
     "spring",
     Array.from({ length: 81 }, (_, i) => {
       const t = i / 80,
@@ -267,7 +274,7 @@ function runningGear(b, d, s) {
     87,
   );
   for (const side of sides) {
-    d.tube(
+    headers.tube(
       "tube",
       [
         [310, 199, side * 26],
@@ -294,16 +301,51 @@ function runningGear(b, d, s) {
       (x) => 45 + 6 * Math.sin(((x - 168) * Math.PI) / 110),
       { thickness: 6, n: 5 },
     );
-    d.rod("black", [175, 256, side * 43], [205, 257, side * 47], 6.9, 6.1, 17);
+    headers.rod("black", [175, 256, side * 43], [205, 257, side * 47], 6.9, 6.1, 17);
     const fork = (t) => [
       398 + (343 - 398) * t,
       243 + (128 - 243) * t,
       side * 30,
     ];
-    d.rod("cast", fork(0.01), fork(0.2), 7.4, 6.9, 18);
-    d.rod("stem", fork(0.13), fork(0.73), 5.5, 5.6, 21);
-    d.rod("fork", fork(0.66), fork(1.17), 7.2, 6.8, 23);
-    d.oval("reflector", [385, 216, side * 38], [3, 6.8, 1.6], [0, 0, 0.22]);
+    suspension.rod("cast", fork(0.01), fork(0.2), 7.4, 6.9, 18);
+    suspension.rod("stem", fork(0.13), fork(0.73), 5.5, 5.6, 21);
+    suspension.rod("fork", fork(0.66), fork(1.17), 7.2, 6.8, 23);
+    suspension.oval("reflector", [385, 216, side * 38], [3, 6.8, 1.6], [0, 0, 0.22]);
+  }
+}
+
+function engineHeads(b, d) {
+  b.mechanic("engine-head", () => {
+    const banks = [
+      [[250, 207], [233, 186], [219, 166], [213, 152]],
+      [[266, 208], [284, 195], [310, 188], [322, 176]],
+    ];
+    for (const [base, middle, head, cover] of banks) {
+      const at = (station, z = 0) => [...station, z];
+      d.rod("cast", at(base), at(middle), 14, 16, 21);
+      for (const z of [-16, 16]) {
+        d.rod("case", at(middle, z), at(head, z), 14.5, 13.8, 24);
+        d.rod("case-light", at(head, z), at(cover, z), 11.8, 10.2, 24);
+        d.rod("black", at(cover, z), [cover[0] + 4, cover[1] - 3, z], 10.3, 9.2, 21);
+      }
+      d.rod("case", [cover[0], cover[1], -26], [cover[0], cover[1], 26], 5.2, 5.4, 20);
+      for (const z of [-26, -8, 8, 26])
+        d.rod("silver", [cover[0], cover[1] - 5, z], [cover[0], cover[1] - 6.2, z], 1.5, 1.4, 9);
+    }
+  });
+}
+
+function heatExchangers(b, d) {
+  for (const [id, x, y, w, h] of [["radiator", 336, 151, 41, 53], ["oil-cooler", 327, 204, 31, 25]]) {
+    b.mechanic(id, () => {
+      const p = (u, v, dx = 0) => [x - v * 16 - 9 * (2 * u - 1) ** 2 + dx, y + h * v, w * (2 * u - 1)];
+      d.grid("black", 14, 12, (u, v) => p(u, v));
+      d.grid("frame", 14, 12, (u, v) => p(u, v, -4));
+      for (let i = 1; i < 19; i++)
+        d.rod("silver", p(.04, i / 19, .65), p(.96, i / 19, .65), .32, .32, 7);
+      for (const u of [0, 1]) d.rod("case", p(u, 0), p(u, 1), 2.3, 2.2, 13);
+      for (const v of [0, 1]) d.rod("frame", p(0, v), p(1, v), 2.1, 2.1, 13);
+    });
   }
 }
 
@@ -614,6 +656,8 @@ export function buildDucatiPanigaleV42025Model(model) {
     d = studioProfile(b, elevation);
   declare(b, s);
   runningGear(b, d, s);
+  engineHeads(b, d);
+  heatExchangers(b, d);
   bodywork(b, d, s);
   nose(b, d);
   b.finish();

@@ -5,6 +5,7 @@ import {
 } from "./paint-preview-key.js";
 import { addRunningGear } from "./motorcycle-running-gear.js";
 import { lengthInMillimetres, motorcycleFamily } from "./motorcycle-routing.js";
+import { mechanicalTags } from "./mechanical-tags.js";
 import * as THREE from "./vendor/three.module.js";
 
 // An original, configurable exterior study. Dimensions are used when the catalogue supplies them.
@@ -239,6 +240,8 @@ function makeBuilder() {
     materials = new Map(),
     parts = [];
   const gl = new Map();
+  const { tag, mechanic } = mechanicalTags(root);
+  const paintIds = new Set();
   function mat(key, color, metalness = 0.45, roughness = 0.29, settings = {}) {
     const material = new THREE.MeshStandardMaterial({
       color,
@@ -265,13 +268,18 @@ function makeBuilder() {
     material.name = id;
     materials.set(id, material);
     parts.push({ id, label, material });
+    paintIds.add(id);
     return id;
   }
   function add(key, g, at = [0, 0, 0]) {
-    if (!gl.has(key)) gl.set(key, []);
     const m = new THREE.Mesh(g, materials.get(key));
+    m.name = key;
+    if (paintIds.has(key)) m.userData.paintId = key;
+    tag(m);
+    const batch = key + " " + (m.userData.mechanicalId || "");
+    if (!gl.has(batch)) gl.set(batch, []);
     m.position.set(...at);
-    gl.get(key).push(m);
+    gl.get(batch).push(m);
     return m;
   }
   function rod(key, a, b, r, rt = r, n = 12) {
@@ -454,8 +462,7 @@ function makeBuilder() {
   }
   // Each material becomes one draw call. Every paintable mesh keeps its public part id.
   function finish() {
-    const ids = new Set(parts.map((x) => x.id));
-    for (const [key, meshes] of gl) {
+    for (const meshes of gl.values()) {
       let vertices = 0,
         faces = 0;
       for (const m of meshes) {
@@ -496,9 +503,9 @@ function makeBuilder() {
       if (uvs) geom.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
       geom.setIndex(new THREE.BufferAttribute(indices, 1));
       geom.computeBoundingSphere();
-      const result = new THREE.Mesh(geom, materials.get(key));
-      result.name = key;
-      if (ids.has(key)) result.userData.paintId = key;
+      const result = new THREE.Mesh(geom, meshes[0].material);
+      result.name = meshes[0].name;
+      Object.assign(result.userData, meshes[0].userData);
       root.add(result);
     }
   }
@@ -506,6 +513,7 @@ function makeBuilder() {
     root,
     parts,
     mat,
+    mechanic,
     add,
     part,
     rod,

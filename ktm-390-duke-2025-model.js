@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import { studioBuilder } from "./r6-studio-model.js";
 import { makeR6Wheel } from "./r6-studio-wheels.js";
 import { tau } from "./kove-450-rally-geometry.js";
@@ -319,7 +320,8 @@ function plastics(b, d) {
   d.rod("alloy", [498, 169, -4], [498, 166, -4], 15.2, 15, 28, "tank");
 }
 
-function mechanics(b, d) {
+function mechanics(b, drawing) {
+  let d = drawing;
   for (const f of [false, true]) {
     const radius = f ? 0.2929 : 0.3059,
       colorId = f ? "front-rim" : "rear-rim";
@@ -345,6 +347,7 @@ function mechanics(b, d) {
     });
     b.root.add(wheel);
   }
+  d = componentTools(b, drawing, "engine");
   d.loft(
     "cast",
     [
@@ -378,6 +381,7 @@ function mechanics(b, d) {
     ],
     0.49,
   );
+  const frame = componentTools(b, drawing, "frame");
   for (const s of sides) {
     d.oval("dark", [454, 431, s * 75], [35, 37, 11], [0, 0, -0.17]);
     d.oval("cast", [458, 431, s * 83], [26, 26, 8], [0, 0, -0.17]);
@@ -421,7 +425,7 @@ function mechanics(b, d) {
       26,
     );
     d.rod("frame", [428, 335, s * 65], [447, 369, s * 73], 4.9, 4.9, 15);
-    d.skin(
+    componentTools(b, drawing, "swingarm").skin(
       "cast",
       [
         [154, 429],
@@ -511,6 +515,7 @@ function mechanics(b, d) {
     4.8,
     23,
   );
+  d = componentTools(b, drawing, "exhaust");
   const start = [389, 326, 47],
     stop = [326, 371, 49];
   d.rod("chrome", start, stop, 5.5, 6.2, 18);
@@ -528,6 +533,8 @@ function mechanics(b, d) {
     2.3,
     112,
   );
+  d = componentTools(b, drawing, "cooling");
+  d.grid("black", 8, 14, (u, v) => [593 - 16 * v, 302 + 53 * v, (2 * u - 1) * 48]);
   for (const s of sides) {
     d.skin(
       "guard",
@@ -558,6 +565,7 @@ function mechanics(b, d) {
 }
 
 function frontEnd(b, d) {
+  const suspension = componentTools(b, d, "front-suspension");
   const [ax, ay] = dimensions.front;
   const fork = (s, t, offset = 0) => [
     ax + (606 - ax) * t,
@@ -566,8 +574,8 @@ function frontEnd(b, d) {
   ];
   for (const s of sides) {
     d.rod("black-fork", fork(s, 0.43), fork(s, 1.04), 11, 10.4, 26);
-    d.rod("chrome", fork(s, 0.1), fork(s, 0.54), 8.3, 8.4, 25);
-    d.rod("guard", fork(s, 0.01), fork(s, 0.28), 11.5, 11, 21);
+    suspension.rod("chrome", fork(s, 0.1), fork(s, 0.54), 8.3, 8.4, 25);
+    suspension.rod("guard", fork(s, 0.01), fork(s, 0.28), 11.5, 11, 21);
     d.oval("amber", fork(s, 0.14, 13), [9.5, 10.3, 2.5], [0, 0, 0.1]);
     d.tube(
       "rubber",

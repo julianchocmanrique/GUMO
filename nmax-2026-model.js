@@ -264,5 +264,6 @@ export function createNmax2026StudioBike(){
   b.finish();
   b.root.name="Yamaha NMAX Connected 2026 · Colombia · GPD155-A BUB1";
   return {root:b.root,parts:b.parts,dispose:b.dispose,
+    mechanicalSources: { radiator: { label: "Catálogo Yamaha BUB1 · Figura 6", url: "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2021/03/N-MAX-BUB1_2026.pdf#page=12" } },
     description:"Reconstrucción exterior de la NMAX Connected colombiana GPD155-A BUB1 en rojo VRC1. Se tomaron como referencia el carenado, las luces y las ruedas de 13 pulgadas de Yamaha y la distancia entre ejes de 1.340 mm."};
 }

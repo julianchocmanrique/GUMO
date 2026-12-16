@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import * as T from "./vendor/three.module.js";
 
 const tau = Math.PI * 2,
@@ -298,9 +299,11 @@ function rolling(b, d, point, unit, front, radius) {
     (front ? 0.185 : 0.215) / unit,
     16,
   );
-  if (front) for (const s of sides) braking(b, center, true, s * 0.064, s);
+  if (front) b.mechanic("front-disc", () => {
+    for (const s of sides) braking(b, center, true, s * 0.064, s);
+  });
   else {
-    braking(b, center, false, 0.083, 1);
+    b.mechanic("rear-disc", () => braking(b, center, false, 0.083, 1));
     const holes = [circle(30, 0.029)],
       outer = [];
     for (let i = 0; i < 42; i++)
@@ -326,12 +329,13 @@ function rolling(b, d, point, unit, front, radius) {
         ].map(([r, t]) => [r * Math.cos(a + t), r * Math.sin(a + t)]),
       );
     }
-    const m = b.add("nxBolt", drillProfile(outer, holes, 0.005));
+    const m = b.mechanic("drivetrain", () => b.add("nxBolt", drillProfile(outer, holes, 0.005)));
     m.position.copy(center);
     m.position.z = -0.092;
   }
 }
-function frontEnd(d) {
+function frontEnd(b, d) {
+  const caliper = componentTools(b, d, "front-caliper");
   // Conventional 41 mm fork: chrome tubes above the long graphite sliders.
   for (const s of sides) {
     const z = 37 * s;
@@ -371,19 +375,19 @@ function frontEnd(d) {
       1,
       26,
     );
-    d.oval("nxCase", [730, 413, 32 * s], [11, 18, 6], [0, 0, -0.36]);
-    d.oval("nxGraphite", [724, 420, 34 * s], [11, 11, 4], [0, 0, -0.5]);
+    caliper.oval("nxCase", [730, 413, 32 * s], [11, 18, 6], [0, 0, -0.36]);
+    caliper.oval("nxGraphite", [724, 420, 34 * s], [11, 11, 4], [0, 0, -0.5]);
     for (const [xx, yy] of [
       [724, 424],
       [733, 405],
     ])
-      d.disc("nxCase", xx, yy, 35 * s, 4.8, 3);
+      caliper.disc("nxCase", xx, yy, 35 * s, 4.8, 3);
     for (const [xx, yy] of [
       [719, 415],
       [733, 396],
       [742, 418],
     ])
-      d.disc("nxBolt", xx, yy, 36 * s, 1.65, 2, 8);
+      caliper.disc("nxBolt", xx, yy, 36 * s, 1.65, 2, 8);
   }
   const arc = (u, v) => {
     const a = 1.1 + 1.79 * u,
@@ -443,7 +447,8 @@ function frontEnd(d) {
       d.disc("nxBolt", x, y, s * (z(x, y) + 0.7), 1.8, 1.6, 8);
   }
 }
-function drivetrain(d) {
+function drivetrain(b, drawing) {
+  let d = componentTools(b, drawing, "swingarm");
   // Asymmetric cast box section: the right arm rises over the exhaust,
   // and the left longitudinal face clears the chain and rear sprocket.
   for (const s of sides) {
@@ -662,6 +667,7 @@ function drivetrain(d) {
     () => 36,
     { thickness: 3 },
   );
+  d = componentTools(b, drawing, "drivetrain");
   // Sealed chain follows both common tangents, with individual exposed rivets.
   const rear = [244, 434],
     r = 42.35;
@@ -715,7 +721,11 @@ function drivetrain(d) {
   d.rod("nxBlack", [449, 408, -47], [417, 463, -66], 3, 3.1);
   d.oval("nxBlack", [416, 464, -66], [6, 2.5, 4]);
 }
-function engineAndExhaust(d) {
+function engineAndExhaust(b, drawing) {
+  let d = componentTools(b, drawing, "engine");
+  const frame = componentTools(b, drawing, "frame");
+  const head = componentTools(b, drawing, "engine-head");
+  const exhaust = componentTools(b, drawing, "exhaust");
   d.loft(
     "nxCase",
     [
@@ -730,7 +740,7 @@ function engineAndExhaust(d) {
     ],
     0.57,
   );
-  d.loft(
+  frame.loft(
     "nxDark",
     [
       [361, 300, 312, 29],
@@ -755,8 +765,8 @@ function engineAndExhaust(d) {
       [404, 367],
       [392, 350],
     ];
-    d.skin("nxBlack", under, s, () => 44, { thickness: 9 });
-    d.skin(
+    frame.skin("nxBlack", under, s, () => 44, { thickness: 9 });
+    frame.skin(
       "nxGraphite",
       [
         [375, 313],
@@ -772,7 +782,7 @@ function engineAndExhaust(d) {
       () => 46,
       { thickness: 4 },
     );
-    d.skin(
+    frame.skin(
       "nxCase",
       [
         [391, 319],
@@ -800,9 +810,9 @@ function engineAndExhaust(d) {
       24,
     );
     d.rod("nxCase", [510, 343, 18 * s], [534, 306, 18 * s], 14, 14, 20);
-    d.rod("nxCase", [531, 307, 18 * s], [538, 298, 18 * s], 15, 15);
+    head.rod("nxCase", [531, 307, 18 * s], [538, 298, 18 * s], 15, 15);
     for (let i = 0; i < 4; i++)
-      d.rod(
+      head.rod(
         "nxCover",
         [521 + i * 2.2, 329 - i * 4.1, 19 * s],
         [523 + i * 2.2, 325 - i * 4.1, 19 * s],
@@ -810,8 +820,8 @@ function engineAndExhaust(d) {
         14.1,
         16,
       );
-    d.rod("nxBronze", [558, 327, 17 * s], [566, 334, 17 * s], 6.1, 6.2, 18);
-    d.tube(
+    exhaust.rod("nxBronze", [558, 327, 17 * s], [566, 334, 17 * s], 6.1, 6.2, 18);
+    exhaust.tube(
       "nxBronze",
       [
         [559, 327, 17 * s],
@@ -851,6 +861,7 @@ function engineAndExhaust(d) {
       29,
     );
   }
+  d = componentTools(b, drawing, "engine-cover");
   // Right clutch cover, with the fan ribs cast into its face; the
   // smaller left alternator and polygonal sprocket cover differ visibly.
   d.skin(
@@ -996,6 +1007,7 @@ function engineAndExhaust(d) {
     [479, 349],
   ])
     d.disc("nxBolt", x, y, -55, 1.95, 2, 7);
+  d = componentTools(b, drawing, "radiator");
   // The dark radiator and the return of the belly join the nose to the
   // crankcase; the rider should see the cooling stack through the open vent.
   d.loft(
@@ -1091,6 +1103,12 @@ function engineAndExhaust(d) {
     ])
       d.disc("nxBolt", x, y, 49 * side, 1.7, 1.6, 8);
   }
+  const coolingFace = (u, v) => [654 - 26 * v - 8 * u * u, 291 + 76 * v, 44 * u];
+  for (let fin = 0; fin < 31; fin++) {
+    const v = fin / 30;
+    d.tube("nxGraphite", [-1, -0.66, -0.33, 0, 0.33, 0.66, 1].map(u => coolingFace(u, v)), 0.68, 14);
+  }
+  d = exhaust;
   // Broad low 2-into-1 chamber tapering forward, rear-facing mouth on
   // the right, two stainless seams and the separate stamped heat shield.
   const stations = [
@@ -1237,9 +1255,9 @@ function engineAndExhaust(d) {
 export function addNinja650Chassis(b, d, point, unit, frontRadius, rearRadius) {
   b.material("nxRotorSteel", 0xc1c7c9, 0.52, 0.38);
   b.material("nxCastRib", 0x4a4d51, 0.32, 0.49);
-  rolling(b, d, point, unit, true, frontRadius);
-  rolling(b, d, point, unit, false, rearRadius);
-  frontEnd(d);
-  drivetrain(d);
-  engineAndExhaust(d);
+  b.mechanic("front-wheel", () => rolling(b, d, point, unit, true, frontRadius));
+  b.mechanic("rear-wheel", () => rolling(b, d, point, unit, false, rearRadius));
+  b.mechanic("front-suspension", () => frontEnd(b, d));
+  drivetrain(b, d);
+  engineAndExhaust(b, d);
 }

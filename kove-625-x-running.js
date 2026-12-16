@@ -1,15 +1,20 @@
+import { componentTools } from "./mechanical-tags.js";
 // 625X Pro, black factory elevation. All points use the projection and scale
 // of the 625 model, including its twin-spar frame, two headers and right can.
 const reflect = (p, s) => [p[0], p[1], p[2] * s];
 const blend = (a, b, v) => a.map((n, i) => n + (b[i] - n) * v);
 const tau = 2 * Math.PI;
-export function build625RunningGear(b, d, h) {
-  const { hull, blade } = h;
+export function build625RunningGear(b, drawing, h) {
+  let d = componentTools(b, drawing, "frame");
+  let stage = "frame";
+  const hull = (...args) => b.mechanic(stage, () => h.hull(...args));
+  const swingarm = componentTools(b, drawing, "swingarm");
+  const { blade } = h;
   // Swingarm pivots at the lower rear engine lug. A separate upper crossmember
   // spans the wheel, with the drive on the left and caliper on the right.
   for (const s of [-1, 1]) {
     const skin = (tag, poly, z, params = {}) =>
-      d.skin(tag, poly, s, typeof z === "number" ? () => z : z, {
+      swingarm.skin(tag, poly, s, typeof z === "number" ? () => z : z, {
         n: 4,
         ...params,
       });
@@ -61,6 +66,8 @@ export function build625RunningGear(b, d, h) {
     ])
       d.disc("k6Metal", x, y, 54 * s, 3.3, 2.8, 8);
   }
+  stage = "engine";
+  d = componentTools(b, drawing, stage);
   hull(
     "k6Under",
     [
@@ -189,6 +196,8 @@ export function build625RunningGear(b, d, h) {
       12,
     );
   }
+  stage = "cooling";
+  d = componentTools(b, drawing, stage);
   // Radiator, shroud, hoses and crosshatched core remain visible below the tank.
   hull(
     "k6Under",
@@ -229,6 +238,8 @@ export function build625RunningGear(b, d, h) {
     4.2,
     18,
   );
+  stage = "front-suspension";
+  d = componentTools(b, drawing, stage);
   // Inverted KYB fork, black outer sleeves at the upper bridge, exposed lower sliders.
   const A = [792, 489, 0],
     B = [680, 215, 0];
@@ -438,7 +449,7 @@ export function build625RunningGear(b, d, h) {
     11,
     34,
   );
-  exhaust(d);
+  b.mechanic("exhaust", () => exhaust(drawing));
 }
 function exhaust(d) {
   // The long oblique case is a flat-sided stamped can with a true recessed mouth.

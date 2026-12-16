@@ -419,12 +419,14 @@ export function applyR62006Livery(b) {
         mesh.material = b.mats.belly;
         mesh.name = "belly";
         mesh.userData.paintId = "belly";
+        mesh.userData.mechanicalId = "belly";
       }
     }
     if (mat === b.mats.seat && modelX(bounds.max.x) < 230) {
       mesh.material = b.mats.tail;
       mesh.name = "tail";
       mesh.userData.paintId = "tail";
+      mesh.userData.mechanicalId = "tail";
     }
     if (mat === b.mats.stitch && modelX(bounds.max.x) < 225)
       b.root.remove(mesh);

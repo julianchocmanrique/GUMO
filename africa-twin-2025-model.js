@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import * as T from "./vendor/three.module.js";
 import { makeKoveWheel, rallyTools, tau } from "./kove-450-rally-geometry.js";
 import { studioBuilder } from "./r6-studio-model.js";
@@ -285,7 +286,8 @@ function body(b, d) {
   d.rod("black", [494, 255, 0], [492, 250, 0], 15, 13, 30, "tank");
 }
 
-function mechanics(b, d) {
+function mechanics(b, drawing) {
+  let d = drawing;
   for (const front of [true, false]) {
     const radius = front ? 0.3477 : 0.3336,
       width = front ? 0.09 : 0.15;
@@ -301,6 +303,13 @@ function mechanics(b, d) {
     wheel.position.set((front ? 1 : -1) * wheelbase * 0.5, radius, 0);
     b.root.add(wheel);
   }
+  const frame = componentTools(b, drawing, "frame");
+  const covers = componentTools(b, drawing, "engine-cover");
+  const swing = componentTools(b, drawing, "swingarm");
+  const front = componentTools(b, drawing, "front-suspension");
+  const exhaust = componentTools(b, drawing, "exhaust");
+  const footpegs = componentTools(b, drawing, "footpegs");
+  d = componentTools(b, drawing, "engine");
   d.loft(
     "cast",
     [
@@ -313,7 +322,8 @@ function mechanics(b, d) {
     ],
     0.58,
   );
-  d.loft(
+  const head = componentTools(b, drawing, "engine-head");
+  head.loft(
     "cast",
     [
       [416, 373, 433, 57],
@@ -325,9 +335,9 @@ function mechanics(b, d) {
     0.51,
   );
   for (const s of sides) {
-    d.oval("case", [451, 437, s * 66], [43, 31, 12], [0, 0, 0.15]);
-    d.oval("case", [430, 422, s * 71], [29, 24, 12], [0, 0, 0.14]);
-    d.oval("fine-metal", [487, 436, s * 60], [22, 19, 8], [0, 0, -0.2]);
+    covers.oval("case", [451, 437, s * 66], [43, 31, 12], [0, 0, 0.15]);
+    covers.oval("case", [430, 422, s * 71], [29, 24, 12], [0, 0, 0.14]);
+    covers.oval("fine-metal", [487, 436, s * 60], [22, 19, 8], [0, 0, -0.2]);
     for (let i = 0; i < 8; i++) {
       const x = 461 + i * 5;
       d.rod(
@@ -352,7 +362,7 @@ function mechanics(b, d) {
     );
     for (let i = 0; i < 9; i++) {
       const a = (i * tau) / 9;
-      d.disc(
+      covers.disc(
         "steel",
         431 + Math.cos(a) * 25,
         425 + Math.sin(a) * 22,
@@ -362,7 +372,7 @@ function mechanics(b, d) {
         9,
       );
     }
-    d.tube(
+    frame.tube(
       "rallyCast",
       [
         [558, 297, s * 30],
@@ -375,7 +385,7 @@ function mechanics(b, d) {
       10.8,
       27,
     );
-    d.tube(
+    frame.tube(
       "red-frame",
       [
         [290, 342, s * 55],
@@ -385,11 +395,11 @@ function mechanics(b, d) {
       8.6,
       20,
     );
-    d.rod("red-frame", [323, 366, s * 59], [387, 375, s * 70], 7.2);
-    d.rod("cast", [225, 470, s * 77], [378, 417, s * 64], 18, 25, 8);
-    d.rod("fine-metal", [373, 426, s * 65], [370, 442, s * 107], 4.6, 4.4, 10);
-    d.rod("black", [371, 442, s * 87], [370, 443, s * 111], 6.4, 6.3, 12);
-    d.tube(
+    frame.rod("red-frame", [323, 366, s * 59], [387, 375, s * 70], 7.2);
+    swing.rod("cast", [225, 470, s * 77], [378, 417, s * 64], 18, 25, 8);
+    footpegs.rod("fine-metal", [373, 426, s * 65], [370, 442, s * 107], 4.6, 4.4, 10);
+    footpegs.rod("black", [371, 442, s * 87], [370, 443, s * 111], 6.4, 6.3, 12);
+    exhaust.tube(
       "header",
       [
         [505, 382, s * 45],
@@ -410,12 +420,13 @@ function mechanics(b, d) {
       466 + (251 - 466) * t,
       s * (49 + z),
     ];
-    d.rod("fine-metal", f(0.03), f(0.5), 8.1, 8.0, 20);
-    d.rod("black", f(0.43), f(1.09), 12.3, 10.4, 24);
-    d.rod("cast", f(0.01), f(0.31), 10.4, 10.2, 18);
-    d.oval("amber", f(0.24, 14), [9, 5.4, 2.3], [0, 0, -0.24]);
-    d.tube("rubber", [f(0.14, 10), f(0.52, 15), f(0.81, 18), f(1, 7)], 1.5, 21);
-    d.tube(
+    front.rod("fine-metal", f(0.03), f(0.5), 8.1, 8.0, 20);
+    front.rod("black", f(0.43), f(1.09), 12.3, 10.4, 24);
+    front.rod("cast", f(0.01), f(0.31), 10.4, 10.2, 18);
+    front.oval("amber", f(0.24, 14), [9, 5.4, 2.3], [0, 0, -0.24]);
+    front.tube("rubber", [f(0.14, 10), f(0.52, 15), f(0.81, 18), f(1, 7)], 1.5, 21);
+    const radiator = componentTools(b, drawing, s > 0 ? "right-radiator" : "left-radiator");
+    radiator.tube(
       "black",
       [
         [553, 333, s * 51],
@@ -427,6 +438,7 @@ function mechanics(b, d) {
       17,
     );
   }
+  d = componentTools(b, drawing, "belly");
   d.loft(
     "steel",
     [
@@ -456,14 +468,17 @@ function mechanics(b, d) {
       (x, y) => 60 + 9 * Math.sin(((y - 438) / 71) * Math.PI),
       { thickness: 4.5, n: 5 },
     );
+  d = componentTools(b, drawing, "exhaust");
   d.rod("jacket", [314, 422, 76], [228, 369, 91], 25, 26, 21);
   d.rod("muffler", [309, 414, 89], [230, 366, 105], 22.6, 26.2, 6);
   d.rod("fine-metal", [291, 436, 86], [220, 380, 99], 10, 10.5, 12);
   d.rod("jacket", [229, 369, 94], [208, 356, 94], 30, 22, 20);
   d.rod("inlet", [211, 358, 92], [207, 355, 92], 10.5, 10.2, 18);
+  d = componentTools(b, drawing, "rear-suspension");
   d.rod("fine-metal", [370, 398, 0], [383, 346, 0], 9, 8, 18);
   for (let i = 0; i < 9; i++)
     d.disc("steel", 370 + i * 1.44, 395 - i * 5.14, 0, 11, 2.1, 18);
+  d = componentTools(b, drawing, "drivetrain");
   for (const k of [-1, 1])
     d.rod(
       "header",
@@ -473,7 +488,31 @@ function mechanics(b, d) {
       2.9,
       10,
     );
-  d.rod("black", [562, 249, -49], [562, 249, 49], 10, 10, 19);
+  front.rod("black", [562, 249, -49], [562, 249, 49], 10, 10, 19);
+}
+
+function liquidCooling(b, drawing) {
+  for (const side of [-1, 1]) {
+    const d = componentTools(b, drawing, side > 0 ? "right-radiator" : "left-radiator");
+    const core = (u, v, dx = 0) => [560 - 14 * u - 26 * v + dx, 270 + v * 95, side * (27 + u * 39)];
+    d.grid("black", 14, 18, (u, v) => core(u, v));
+    d.grid("cast", 10, 17, (u, v) => core(u, v, -7));
+    for (let i = 1; i < 25; i++)
+      d.rod("fine-metal", core(0.05, i / 25, 1.1), core(0.95, i / 25, 1.1), 0.57, 0.57, 7);
+    for (const u of [0, 1]) d.rod("cast", core(u, 0), core(u, 1), 4.3, 4.3, 12);
+    for (const v of [0, 1]) d.rod("black", core(0, v), core(1, v), 3.8, 3.4, 12);
+    d.tube("rubber", [core(0.3, 1, -2), [511, 367, side * 38], [496, 361, side * 39], [486, 357, side * 47]], 3.3, 19);
+    d.rod("cast", [537, 318, side * 43], [528, 318, side * 43], 18, 17.5, 27);
+    if (side > 0) d.rod("fine-metal", [552, 274, 55], [552, 268, 55], 5.4, 6.9, 16);
+  }
+  for (const side of sides) {
+    const d = componentTools(b, drawing, "front-caliper");
+    d.oval("cast", [625, 421, side * 54], [10.1, 18, 6.9], [0, 0, -0.36]);
+    for (const [x, y] of [[626, 413], [620, 428]]) {
+      d.disc("fine-metal", x, y, side * 60, 4.25, 2.3, 16);
+      d.disc("cast", x, y, side * 61, 2.8, 1.25, 10);
+    }
+  }
 }
 
 function cockpit(b, d) {
@@ -658,6 +697,7 @@ export function buildAfricaTwin2025Model() {
   b.material("rack", 0x272a2c, 0.31, 0.52);
   body(b, d);
   mechanics(b, d);
+  liquidCooling(b, d);
   cockpit(b, d);
   b.finish();
   b.root.name = "Honda Africa Twin CRF1100L 2025 · Matte Black Metallic";

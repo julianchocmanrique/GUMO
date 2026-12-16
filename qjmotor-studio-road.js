@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import { side, flank } from "./qjmotor-studio-chassis.js";
 import {
   controls,
@@ -477,15 +478,16 @@ function cruiser(ctx) {
       d.rod("steel", at(0.28, s * 13.5), at(0.84, s * 14), 1.05, 1.05, 10);
     }
   }
+  const cooler = componentTools(ctx.b, d, "radiator");
   // Compact upright radiator between the front cylinder and the down tubes.
-  d.grid("iron", 10, 12, (u, v) => [
+  cooler.grid("iron", 10, 12, (u, v) => [
     355 - 21 * v,
     192 + 77 * v,
     (2 * u - 1) * 23,
   ]);
   for (let j = 0; j < 22; j++) {
     const f = j / 21;
-    d.rod(
+    cooler.rod(
       "plastic",
       [355 - 21 * f, 194 + 73 * f, -23],
       [355 - 21 * f, 194 + 73 * f, 23],
@@ -495,8 +497,8 @@ function cruiser(ctx) {
     );
   }
   for (const s of [-1, 1]) {
-    d.rod("black", [355, 191, s * 24], [334, 270, s * 24], 2.6, 2.6, 13);
-    d.tube(
+    cooler.rod("black", [355, 191, s * 24], [334, 270, s * 24], 2.6, 2.6, 13);
+    cooler.tube(
       "black",
       [
         [332, 264, 20],

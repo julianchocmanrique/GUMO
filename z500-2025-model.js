@@ -215,7 +215,7 @@ export function createZ5002025StudioBike(){
   // wheel/tyre sizes, conventional fork and 310/220-mm disc arrangement.
   buildNinja500Chassis(b);
   const d=rallyTools(b,point,unit);
-  body(b,d);cooling(d);faceAndBars(b,d);b.finish();
+  body(b,d);b.mechanic("cooling", () => cooling(d));faceAndBars(b,d);b.finish();
   b.root.name="Kawasaki Z500 ABS 2025 · ER500E";
   return {root:b.root,parts:b.parts,dispose:b.dispose,description:"Reconstrucción exterior de la Z500 ABS estadounidense de 2025, en Metallic Spark Black y Metallic Matte Graphenesteel Gray. La máscara, el depósito, los deflectores y el colín siguen los perfiles de fábrica de la ER500E."};
 }

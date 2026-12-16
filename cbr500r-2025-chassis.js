@@ -1,3 +1,4 @@
+import { componentTools } from "./mechanical-tags.js";
 import * as T from "./vendor/three.module.js";
 const tau = 2 * Math.PI;
 function revolved(points, sections = 104) {
@@ -288,6 +289,7 @@ function wheel(b, d, project, scale, front, radius) {
     g.translate(0, 0, -thickness / 2);
     return wheelSurface(k, g, z);
   }
+  b.mechanic(front ? "front-disc" : "rear-disc", () => {
   for (const s of front ? [-1, 1] : [1]) {
     const ro = front ? 0.148 : 0.12,
       ri = front ? 0.109 : 0.069,
@@ -351,16 +353,18 @@ function wheel(b, d, project, scale, front, radius) {
       metalPlate("hcBlack", sensor, z - 0.0033 * s, 0.0015);
     }
   }
-  if (!front) {
+  });
+  if (!front) b.mechanic("drivetrain", () => {
     const cog = ring(0.107, 0.032, 41);
     polarCut(cog, 0.069, 0.016, 5, 0.54);
     metalPlate("hcDie", cog, -0.084, 0.005);
-  }
+  });
   d.disc("hcDie", x, y, 0, 7.0, (front ? 0.146 : 0.197) / scale, 21);
   for (const s of [-1, 1])
     d.disc("hcBolt", x, y, (front ? 25 : 31) * s, 3.3, 1.8, 8);
 }
-function engine(d) {
+function engine(b, drawing) {
+  let d = componentTools(b, drawing, "engine");
   d.loft(
     "hcEngine",
     [
@@ -385,7 +389,7 @@ function engine(d) {
     ],
     0.57,
   );
-  d.loft(
+  componentTools(b, drawing, "engine-head").loft(
     "hcUnder",
     [
       [468, 351, 376, 23],
@@ -395,6 +399,8 @@ function engine(d) {
     ],
     0.63,
   );
+  const cover = componentTools(b, drawing, "engine-cover");
+  const exhaust = componentTools(b, drawing, "exhaust");
   for (const s of [-1, 1]) {
     for (const [x, y, r, z] of [
       [465, 417, 33, 47],
@@ -402,12 +408,12 @@ function engine(d) {
       [485, 398, 10, 45],
       [444, 438, 14, 42],
     ]) {
-      d.disc("hcUnder", x, y, z * s, r, 5.2, 34);
-      d.disc("hcEngine", x, y, (z + 2.4) * s, r * 0.96, 3.4, 34);
-      d.disc("hcDie", x, y, (z + 4.3) * s, r * 0.75, 2.2, 34);
+      cover.disc("hcUnder", x, y, z * s, r, 5.2, 34);
+      cover.disc("hcEngine", x, y, (z + 2.4) * s, r * 0.96, 3.4, 34);
+      cover.disc("hcDie", x, y, (z + 4.3) * s, r * 0.75, 2.2, 34);
       for (let i = 0; i < (r > 25 ? 10 : 5); i++) {
         const a = (tau * i) / (r > 25 ? 10 : 5);
-        d.disc(
+        cover.disc(
           "hcBolt",
           x + Math.cos(a) * (r - 2.6),
           y + Math.sin(a) * (r - 2.6),
@@ -418,9 +424,9 @@ function engine(d) {
         );
       }
     }
-    d.oval("hcEngine", [465, 417, 52 * s], [28, 27, 6], [0, 0, -0.06]);
-    d.disc("hcDie", 465, 417, 58 * s, 11.3, 1.5, 32);
-    d.disc("hcEngine", 465, 417, 59 * s, 10.4, 1.1, 32);
+    cover.oval("hcEngine", [465, 417, 52 * s], [28, 27, 6], [0, 0, -0.06]);
+    cover.disc("hcDie", 465, 417, 58 * s, 11.3, 1.5, 32);
+    cover.disc("hcEngine", 465, 417, 59 * s, 10.4, 1.1, 32);
     for (const [x, y] of [
       [442, 397],
       [452, 392],
@@ -431,7 +437,7 @@ function engine(d) {
     ]) {
       const dx = x - 465,
         dy = y - 417;
-      d.tube(
+      cover.tube(
         "hcDie",
         [
           [x, y, 53 * s],
@@ -464,7 +470,7 @@ function engine(d) {
       2.1,
       20,
     );
-    d.tube(
+    exhaust.tube(
       "hcExPipe",
       [
         [502, 363, 11],
@@ -479,7 +485,7 @@ function engine(d) {
       31,
     );
   }
-  d.loft(
+  exhaust.loft(
     "hcExPipe",
     [
       [378, 483, 493, 13],
@@ -490,6 +496,7 @@ function engine(d) {
     ],
     0.63,
   );
+  d = componentTools(b, drawing, "radiator");
   d.loft(
     "hcUnder",
     [
@@ -529,7 +536,8 @@ function engine(d) {
     24,
   );
 }
-function suspension(d) {
+function suspension(b, drawing) {
+  let d = componentTools(b, drawing, "swingarm");
   for (const s of [-1, 1]) {
     d.skin(
       "hcBlack",
@@ -612,6 +620,7 @@ function suspension(d) {
       6.9,
       20,
     );
+    d = componentTools(b, drawing, "front-suspension");
     const A = [699, 462, 27 * s],
       B = [602, 252, 27 * s],
       pos = (f) => A.map((n, i) => n + f * (B[i] - n));
@@ -620,6 +629,7 @@ function suspension(d) {
     d.rod("hcBlack", pos(0.425), pos(1), 6.7, 7.3, 24);
     d.rod("hcDie", pos(0.425), pos(0.45), 7.1, 7.4, 20);
     d.rod("hcSatin", pos(0.97), pos(1.025), 6.6, 6.6, 22);
+    d = componentTools(b, drawing, "front-caliper");
     d.oval("hcBlack", [657, 448, 22 * s], [6.7, 12.4, 3.5], [0, 0, -0.23]);
     d.oval("hcDie", [655, 448, 25 * s], [5.4, 9.0, 2.4], [0, 0, -0.23]);
     for (const [x, y] of [
@@ -643,6 +653,7 @@ function suspension(d) {
       1.1,
       28,
     );
+    d = componentTools(b, drawing, "front-suspension");
     d.rod("hcDie", [661, 428, 26 * s], [661, 428, 33 * s], 4.9, 5.5, 16);
     d.disc("hcAmber", 661, 428, 34 * s, 4.7, 1.4, 24);
     d.skin(
@@ -665,6 +676,7 @@ function suspension(d) {
       { n: 4, thickness: 2.2 },
     );
     d.disc("hcBolt", 694, 427, 24.2 * s, 1.6, 1.4, 6);
+    d = componentTools(b, drawing, "frame");
     d.skin(
       "hcSatin",
       [
@@ -724,7 +736,9 @@ function suspension(d) {
       [405, 392, 44],
     ])
       d.disc("hcBolt", x, y, z * s, 2.1, 1.5, 8);
+    d = componentTools(b, drawing, "swingarm");
   }
+  d = componentTools(b, drawing, "front-suspension");
   d.rod("hcBlack", [602, 256, -32], [602, 256, 32], 5.7, 5.7, 17);
   d.rod("hcDie", [623, 304, -30], [623, 304, 30], 5.8, 5.8, 18);
   d.loft(
@@ -742,6 +756,7 @@ function suspension(d) {
     ],
     0.62,
   );
+  d = componentTools(b, drawing, "rear-suspension");
   d.rod("hcDie", [341, 398, 0], [386, 359, 0], 5.6, 7.1, 16);
   const spring = [];
   for (let j = 0; j < 115; j++) {
@@ -754,6 +769,7 @@ function suspension(d) {
     ]);
   }
   d.tube("hcBlack", spring, 1.9, 113);
+  d = componentTools(b, drawing, "drivetrain");
   for (const y of [434, 482])
     d.tube(
       "hcExPipe",
@@ -972,10 +988,10 @@ export function buildCbrRunningGear(
   frontRadius,
   rearRadius,
 ) {
-  wheel(b, d, project, scale, true, frontRadius);
-  wheel(b, d, project, scale, false, rearRadius);
-  suspension(d);
-  engine(d);
-  muffler(d);
+  b.mechanic("front-wheel", () => wheel(b, d, project, scale, true, frontRadius));
+  b.mechanic("rear-wheel", () => wheel(b, d, project, scale, false, rearRadius));
+  suspension(b, d);
+  engine(b, d);
+  b.mechanic("exhaust", () => muffler(d));
   undertail(d);
 }
