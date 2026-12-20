@@ -1567,7 +1567,7 @@ function startStudio(
       undoHighlight = () => {};
       const exploring = mode === "assembly";
       mechanicalPanel.hidden = !exploring;
-      panel.hidden = exploring;
+      panel.hidden = exploring || expanded;
       if (!exploring) {
         explorer?.deactivate();
         draw();
@@ -1603,7 +1603,7 @@ function startStudio(
               "(prefers-reduced-motion: reduce)",
             ),
             onSelection() {
-              panel.hidden = true;
+              if (mode === "assembly") panel.hidden = true;
             },
             onPaintPart(id) {
               panel.hidden = false;

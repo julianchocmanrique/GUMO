@@ -3511,6 +3511,7 @@
     "market": "Colombia",
     "specs": {
       "Cilindrada": "421 cm³",
+      "Configuración del motor": "Cuatro cilindros en línea, DOHC, 16 válvulas",
       "Potencia máxima": "76.4 HP a 14.000 rpm",
       "Par máximo": "39 Nm a 13.000 rpm",
       "Embrague": "Multidisco húmedo",
@@ -3520,7 +3521,7 @@
       "Refrigeración": "LIQUIDO",
       "Instrumentación": "Pantalla TFT",
       "Suspensión delantera": "Horquilla invertida telescópica",
-      "Freno delantero": "Disco 300 mm ABS hidráulico",
+      "Freno delantero": "Doble disco de 300 mm con ABS",
       "Llanta delantera": "120/70/R17",
       "Suspensión trasera": "Amortiguación hidráulica con muelle helicoidal telescópio",
       "Freno trasero": "Disco 240 mm ABS hidráulico",
@@ -3536,12 +3537,16 @@
     },
     "sources": [
       {
-        "url": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+        "url": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
         "label": "Ficha del modelo · QJMOTOR Colombia"
       },
       {
         "url": "https://qjmotorcolombia.com/es/precios",
         "label": "Gama colombiana 2027 · Carrera Motos"
+      },
+      {
+        "url": "https://publimotos.com/actualidad/qj-motor-srk-450rr-revoluciona-el-pais-como-la-tetracilindrica-mas-accesible-del-mercado/",
+        "label": "SRK 450 RR en Expo 2 Ruedas · configuración y frenos"
       }
     ],
     "manuals": [

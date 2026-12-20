@@ -17310,7 +17310,7 @@
       "variant": "SRK 450 RR",
       "family": "sport",
       "studioRoute": "#/moto/qjmotor-srk-450-rr-2027-co/3d",
-      "poster": "assets/studio/catalog/qjmotor-srk-450-rr-2027-co.webp?rev=a2e3bc9ab863c788",
+      "poster": "assets/studio/catalog/qjmotor-srk-450-rr-2027-co.webp?rev=4f3c8ba72ed066a8",
       "modes": {
         "primary": "estudio de pintura 3D",
         "external3D": null,
@@ -17338,8 +17338,9 @@
           "Altura del asiento": "795 mm"
         },
         "sourceUrls": [
-          "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
-          "https://qjmotorcolombia.com/es/precios"
+          "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
+          "https://qjmotorcolombia.com/es/precios",
+          "https://publimotos.com/actualidad/qj-motor-srk-450rr-revoluciona-el-pais-como-la-tetracilindrica-mas-accesible-del-mercado/"
         ],
         "verifiedFromManufacturer": null,
         "builderCalibration": null,
@@ -17348,13 +17349,18 @@
       "references": [
         {
           "type": "ficha",
-          "url": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+          "url": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
           "label": "Ficha del modelo · QJMOTOR Colombia"
         },
         {
           "type": "ficha",
           "url": "https://qjmotorcolombia.com/es/precios",
           "label": "Gama colombiana 2027 · Carrera Motos"
+        },
+        {
+          "type": "ficha",
+          "url": "https://publimotos.com/actualidad/qj-motor-srk-450rr-revoluciona-el-pais-como-la-tetracilindrica-mas-accesible-del-mercado/",
+          "label": "SRK 450 RR en Expo 2 Ruedas · configuración y frenos"
         },
         {
           "type": "manual",
@@ -17440,63 +17446,63 @@
         "reference": "referencia fotográfica parcial",
         "visual": "cotejo visual documentado; fidelidad integral pendiente"
       },
-      "signature": "bf0ca4ee863d3bd1f1a6099ac44e2b4561c9a40f22b6474127c3b193159a3e15",
-      "description": "Reconstrucción exterior de la QJMOTOR SRK 450 RR de Colombia. El perfil de la carrocería sigue las fotos del distribuidor, con las medidas de batalla y neumáticos de la ficha.",
+      "signature": "586561d4a251e9664305baada05dffad460c7d523290019f6fa59b728e4f6c0d",
+      "description": "SRK 450 RR 2027 de Colombia en negro y rojo. Reconstrucción 3D con luces, alerones, colín y doble disco delantero basados en las fotografías y la ficha de la edición.",
       "paint": [
         {
           "id": "tank",
           "label": "Depósito",
           "material": "MeshPhysicalMaterial",
-          "color": "#39393d",
+          "color": "#4a4a4e",
           "objects": 3
         },
         {
           "id": "left-panel",
           "label": "Pasta lateral izquierda",
           "material": "MeshPhysicalMaterial",
-          "color": "#39393d",
-          "objects": 4
+          "color": "#4a4a4e",
+          "objects": 6
         },
         {
           "id": "right-panel",
           "label": "Pasta lateral derecha",
           "material": "MeshPhysicalMaterial",
-          "color": "#39393d",
-          "objects": 4
+          "color": "#4a4a4e",
+          "objects": 6
         },
         {
           "id": "nose",
           "label": "Máscara del faro",
           "material": "MeshPhysicalMaterial",
-          "color": "#39393d",
-          "objects": 8
+          "color": "#4a4a4e",
+          "objects": 1
         },
         {
           "id": "tail",
           "label": "Colín",
           "material": "MeshPhysicalMaterial",
-          "color": "#39393d",
+          "color": "#4a4a4e",
           "objects": 2
         },
         {
           "id": "fender",
           "label": "Guardabarros delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#39393d",
+          "color": "#4a4a4e",
           "objects": 1
         },
         {
           "id": "front-rim",
           "label": "Rin delantero",
           "material": "MeshPhysicalMaterial",
-          "color": "#333438",
+          "color": "#25272a",
           "objects": 1
         },
         {
           "id": "rear-rim",
           "label": "Rin trasero",
           "material": "MeshPhysicalMaterial",
-          "color": "#333438",
+          "color": "#25272a",
           "objects": 1
         },
         {
@@ -17510,14 +17516,14 @@
           "id": "muffler",
           "label": "Protector del silenciador",
           "material": "MeshPhysicalMaterial",
-          "color": "#55575a",
+          "color": "#343639",
           "objects": 3
         },
         {
           "id": "belly",
           "label": "Quilla",
           "material": "MeshPhysicalMaterial",
-          "color": "#292a2e",
+          "color": "#38383a",
           "objects": 3
         }
       ],
@@ -17528,13 +17534,13 @@
         "lacquer"
       ],
       "geometryAudit": {
-        "triangles": 75554,
-        "meshes": 83,
+        "triangles": 90628,
+        "meshes": 100,
         "instancedMeshes": 0,
         "sceneExtentXYZ": [
           2.043,
-          1.1675,
-          0.7594
+          1.1969,
+          0.7429
         ],
         "wheelbase": {
           "method": "Centro horizontal de los límites de cada rin en la geometría ensamblada",
@@ -17564,7 +17570,7 @@
               "seat",
               "belly"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17580,7 +17586,7 @@
             "paint": [
               "left-panel"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17596,7 +17602,7 @@
             "paint": [
               "right-panel"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17612,7 +17618,35 @@
             "paint": [
               "nose"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "windscreen",
+            "label": "Cúpula",
+            "parent": "nose",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headlights",
+            "label": "Ópticas delanteras",
+            "parent": "nose",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17628,7 +17662,7 @@
             "paint": [
               "tail"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17644,7 +17678,7 @@
             "paint": [
               "belly"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17660,7 +17694,7 @@
             "paint": [
               "seat"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17676,7 +17710,7 @@
             "paint": [
               "fender"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17692,7 +17726,7 @@
             "paint": [
               "tank"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17706,7 +17740,7 @@
             "parent": null,
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17720,7 +17754,7 @@
             "parent": null,
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17734,7 +17768,7 @@
             "parent": null,
             "status": "exterior",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17748,7 +17782,7 @@
             "parent": "engine",
             "status": "exterior",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17762,7 +17796,7 @@
             "parent": null,
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17776,7 +17810,7 @@
             "parent": "cooling",
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17792,7 +17826,21 @@
             "paint": [
               "muffler"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "headers",
+            "label": "Colectores de escape",
+            "parent": "exhaust",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17808,7 +17856,7 @@
             "paint": [
               "muffler"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17822,7 +17870,7 @@
             "parent": null,
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17836,7 +17884,7 @@
             "parent": null,
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17850,7 +17898,7 @@
             "parent": null,
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17864,7 +17912,7 @@
             "parent": null,
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17880,7 +17928,7 @@
             "paint": [
               "front-rim"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17896,7 +17944,7 @@
             "paint": [
               "rear-rim"
             ],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17910,7 +17958,7 @@
             "parent": "front-wheel",
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17924,7 +17972,7 @@
             "parent": "rear-wheel",
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17938,7 +17986,35 @@
             "parent": "front-brake",
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "front-disc-left",
+            "label": "Disco delantero izquierdo",
+            "parent": "front-disc",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "front-disc-right",
+            "label": "Disco delantero derecho",
+            "parent": "front-disc",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17952,7 +18028,7 @@
             "parent": "rear-brake",
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17966,7 +18042,35 @@
             "parent": "front-brake",
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "front-caliper-left",
+            "label": "Pinza delantera izquierda",
+            "parent": "front-caliper",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
+            "actions": [
+              "inspeccionar",
+              "enfocar",
+              "aislar",
+              "ocultar"
+            ]
+          },
+          {
+            "id": "front-caliper-right",
+            "label": "Pinza delantera derecha",
+            "parent": "front-caliper",
+            "status": "modeled",
+            "paint": [],
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -17980,7 +18084,7 @@
             "parent": "rear-brake",
             "status": "modeled",
             "paint": [],
-            "source": "https://qjmotorcolombia.com/es/modelos/srk-450-rr-326",
+            "source": "https://qjmotorcolombia.com/es/modelos/srk-450rr-326",
             "actions": [
               "inspeccionar",
               "enfocar",
@@ -18041,7 +18145,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "línea base previa a la comprobación del cargador final"
+        "timingRevision": "carga diferida actual"
       },
       "visualReview": {
         "diagnosis": "La implementación de la familia dependía de paneles y chasis reutilizados. Se separaron la cara, el asiento, las ruedas y la transmisión visibles según las fotos de la edición.",

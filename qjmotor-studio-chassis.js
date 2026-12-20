@@ -108,8 +108,16 @@ export function buildReferenceStudio(m, edition, body) {
   b.mechanic("front-wheel", () => wheel(ctx, 444, front, true));
   chassis(ctx);
   body(ctx);
-  if (m.id.startsWith("qjmotor-") && !/srv-300/.test(m.id) &&
-      /liquid/.test(String(m.specs?.["Refrigeración"]).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()))
+  if (
+    m.id.startsWith("qjmotor-") &&
+    !/srv-300/.test(m.id) &&
+    /liquid/.test(
+      String(m.specs?.["Refrigeración"])
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase(),
+    )
+  )
     radiator(ctx);
   b.finish();
   b.root.name = m.brand + " " + m.model + " " + m.year;
@@ -118,12 +126,15 @@ export function buildReferenceStudio(m, edition, body) {
     parts: b.parts,
     dispose: b.dispose,
     description: edition.description,
+    mechanicalSources: edition.mechanicalSources,
   };
 }
 function radiator({ b, d, e }) {
   const [engineX, engineY] = e.engine ?? [278, 260];
   const dimension = e.engineSize ?? 1;
-  const width = e.step ? 23 : (e.cyl === 4 ? 42 : e.cyl === 2 ? 31 : 21) * dimension;
+  const width = e.step
+    ? 23
+    : (e.cyl === 4 ? 42 : e.cyl === 2 ? 31 : 21) * dimension;
   const tall = e.step ? 42 : 51 + e.cyl * 3;
   const x = e.step ? 348 : engineX + 85 - e.cyl * 2;
   const y = e.step ? 184 : engineY - tall - 13;
@@ -136,11 +147,27 @@ function radiator({ b, d, e }) {
     d.grid("black", 14, 17, (u, v) => core(u, v));
     d.grid("iron", 14, 17, (u, v) => core(u, v, -5));
     for (let i = 1; i <= 21; i++)
-      d.rod("steel", core(0.06, i / 22, 0.65), core(0.94, i / 22, 0.65), 0.38, 0.38, 6);
+      d.rod(
+        "steel",
+        core(0.06, i / 22, 0.65),
+        core(0.94, i / 22, 0.65),
+        0.38,
+        0.38,
+        6,
+      );
     for (const u of [0, 1]) d.rod("iron", core(u, 0), core(u, 1), 2.3, 2.5, 14);
-    for (const v of [0, 1]) d.rod("black", core(0, v), core(1, v), 2.1, 2.3, 13);
-    d.tube("black", [core(0.87, 1), [x - 27, y + tall + 11, width * 0.71],
-      [engineX + 28, engineY - 17, width * 0.67]], 2, 22);
+    for (const v of [0, 1])
+      d.rod("black", core(0, v), core(1, v), 2.1, 2.3, 13);
+    d.tube(
+      "black",
+      [
+        core(0.87, 1),
+        [x - 27, y + tall + 11, width * 0.71],
+        [engineX + 28, engineY - 17, width * 0.67],
+      ],
+      2,
+      22,
+    );
   });
 }
 
@@ -184,9 +211,11 @@ function turning(ctx, key, x, profile, owner = key) {
   obj.rotation.x = Math.PI / 2;
 }
 function disk(ctx, x, r, z, s, front) {
-  const { b } = ctx, drawing = ctx.d;
+  const { b, e, d: drawing } = ctx;
   const end = front ? "front" : "rear";
-  let d = componentTools(b, drawing, end + "-disc");
+  const radial = front && e.radialCalipers;
+  const occurrence = radial ? (s < 0 ? "-left" : "-right") : "";
+  let d = componentTools(b, drawing, end + "-disc" + occurrence);
   const circle = (rad, angle) => [x + rad * cos(angle), 288 - rad * sin(angle)];
   const n = 56;
   const edge = Array.from({ length: n }, (_, i) =>
@@ -215,8 +244,42 @@ function disk(ctx, x, r, z, s, front) {
     d.rod("iron", [a1, a2, s * z], [b1, b2, s * z], 2.1, 1.75, 9);
     d.disc("steel", b1, b2, s * (z + 0.65), 1.35, 0.85, 10);
   }
-  d = componentTools(b, drawing, end + "-caliper");
+  d = componentTools(b, drawing, end + "-caliper" + occurrence);
   const [cx, cy] = circle(r * 0.88, front ? 2.58 : 0.84);
+  if (radial) {
+    const shape = [
+      [-5, -8],
+      [0, -8.8],
+      [3, -6.4],
+      [4.9, -1.8],
+      [4, 6.1],
+      [0.8, 8],
+      [-3, 7],
+      [-5.2, 4.3],
+      [-6, -3],
+    ].map(([x, y]) => [cx + x + y * 0.45, cy + y]);
+    d.skin("iron", shape, s, () => z + 4.3, { n: 3, thickness: 7.3 });
+    for (const dy of [-4, 3.5]) {
+      const px = cx - 0.8 + dy * 0.45;
+      d.disc("steel", px, cy + dy, (z + 4.8) * s, 1.25, 1.1, 9);
+      d.rod(
+        "iron",
+        [px, cy + dy, s * (z + 1)],
+        [px + 6.3, cy + dy + 1.4, s * (z + 0.2)],
+        1.1,
+        1.35,
+        9,
+      );
+    }
+    d.rod(
+      "black",
+      [cx - 0.5, cy - 6, s * (z + 1)],
+      [cx - 2.5, cy - 9, s * (z + 2.2)],
+      1.25,
+      0.9,
+    );
+    return;
+  }
   d.oval(
     "iron",
     [cx, cy, z * s],
@@ -266,7 +329,7 @@ function wheel(ctx, x, tyre, front) {
   ]);
   if (e.rimStripe)
     for (const s of [-1, 1])
-      turning(ctx, "graphic", x, [
+      turning(ctx, e.rimStripe === "metal" ? "polish" : "graphic", x, [
         [s * axleWidth * 0.995, rim - 0.5],
         [s * axleWidth, rim + 0.15],
         [s * axleWidth * 1.01, rim + 0.2],
@@ -348,7 +411,8 @@ function wheel(ctx, x, tyre, front) {
 }
 
 function chassis(ctx) {
-  const { b, e } = ctx, drawing = ctx.d;
+  const { b, e } = ctx,
+    drawing = ctx.d;
   const d = componentTools(b, drawing, "frame");
   const leg = componentTools(b, drawing, "front-suspension");
   const rear = componentTools(b, drawing, "swingarm");
@@ -556,7 +620,8 @@ function chassis(ctx) {
   if (!e.step) engine(ctx);
 }
 function engine(ctx) {
-  const { b, e } = ctx, drawing = ctx.d;
+  const { b, e } = ctx,
+    drawing = ctx.d;
   let d = componentTools(b, drawing, "engine");
   const [x, y] = e.engine ?? [278, 260],
     size = e.engineSize ?? 1,
@@ -733,7 +798,7 @@ function engine(ctx) {
       0.48,
     );
   }
-  d = componentTools(b, drawing, "exhaust");
+  d = componentTools(b, drawing, e.body === "race" ? "headers" : "exhaust");
   if (e.forwardHeader !== false)
     for (let j = 0; j < e.cyl; j++) {
       const width = e.cyl > 1 ? Math.min(17, engineSide * 0.7) : 0,

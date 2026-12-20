@@ -2,6 +2,10 @@ import { travelEditions, travelBuilders } from "./qjmotor-studio-travel.js";
 import { roadEditions, roadBuilders } from "./qjmotor-studio-road.js";
 import { buildReferenceStudio, flank, side } from "./qjmotor-studio-chassis.js";
 import {
+  buildSrk450Front,
+  buildSrk450Stop,
+} from "./qjmotor-srk450rr-detail.js";
+import {
   controls,
   exhaust,
   fairing,
@@ -62,11 +66,14 @@ const specs = {
   "qjmotor-srk-450-rr-2027-co": {
     body: "race",
     wheelbase: 1385,
-    base: 0x39393d,
-    graphic: 0xb7232b,
+    base: 0x4a4a4e,
+    graphic: 0xca2832,
     ink: 0x191c21,
     cyl: 4,
     discs: [300, 240],
+    dual: true,
+    radialCalipers: true,
+    rimStripe: "metal",
     fork: [385, 135],
     pivot: [235, 264],
     subframe: [145, 161],
@@ -77,7 +84,14 @@ const specs = {
     upperFork: "gold",
     splitSpokes: true,
     belly: true,
-    colours: { belly: 0x292a2e, muffler: 0x55575a },
+    colours: {
+      belly: 0x38383a,
+      muffler: 0x343639,
+      "front-rim": 0x25272a,
+      "rear-rim": 0x25272a,
+    },
+    description:
+      "SRK 450 RR 2027 de Colombia en negro y rojo. Reconstrucción 3D con luces, alerones, colín y doble disco delantero basados en las fotografías y la ficha de la edición.",
   },
   "qjmotor-srt500rx-2027-co": {
     body: "tour",
@@ -710,93 +724,8 @@ function race(ctx) {
       ],
     ],
   });
-  // The full upper cowl returns from the broad shoulders into the clear
-  // windscreen lip. The reflector is recessed inside this shell.
+  buildSrk450Front(ctx);
   for (const s of [-1, 1]) {
-    ribbons(
-      d,
-      "nose",
-      [
-        [
-          [339, 150, 17],
-          [366, 148, 18],
-          [392, 146, 20],
-          [403, 136, 19],
-          [416, 117, 17],
-          [423, 109, 12],
-        ],
-        [
-          [340, 157, 31],
-          [365, 157, 37],
-          [394, 161, 38],
-          [409, 149, 33],
-          [423, 132, 24],
-          [426, 120, 14],
-        ],
-        [
-          [350, 165, 34],
-          [381, 167, 41],
-          [410, 170, 42],
-          [432, 164, 37],
-          [443, 158, 27],
-          [431, 129, 17],
-        ],
-      ],
-      s,
-    );
-    ribbons(
-      d,
-      "nose",
-      [
-        [
-          [423, 114, 10],
-          [429, 127, 13],
-          [439, 146, 16],
-          [450, 162, 13],
-          [462, 177, 7],
-          [471, 191, 0],
-        ],
-        [
-          [421, 119, 18],
-          [430, 137, 26],
-          [443, 153, 31],
-          [453, 167, 28],
-          [465, 178, 21],
-          [472, 188, 9],
-        ],
-        [
-          [416, 134, 20],
-          [424, 148, 30],
-          [434, 162, 36],
-          [448, 174, 35],
-          [463, 183, 27],
-          [474, 193, 11],
-        ],
-      ],
-      s,
-    );
-    ribbons(
-      d,
-      "ink",
-      [
-        [
-          [391, 170, 38],
-          [409, 172, 41],
-          [427, 173, 40],
-          [445, 179, 33],
-          [465, 186, 22],
-        ],
-        [
-          [390, 173, 38],
-          [408, 177, 41],
-          [427, 180, 40],
-          [444, 184, 33],
-          [465, 189, 22],
-        ],
-      ],
-      s,
-      "nose",
-    );
     d.skin(
       "iron",
       [
@@ -904,6 +833,7 @@ function race(ctx) {
           [274, 206],
           [254, 197],
         ],
+        0.42,
       ],
       [
         "graphic",
@@ -921,6 +851,7 @@ function race(ctx) {
           [273, 207],
           [259, 201],
         ],
+        1.45,
       ],
       [
         "graphic",
@@ -979,27 +910,39 @@ function race(ctx) {
       s,
     );
   }
-  fairing(d, {
+  const vent = [
+    [359, 236],
+    [380, 224],
+    [374, 255],
+    [369, 282],
+    [355, 294],
+    [358, 262],
+  ];
+  const lower = fairing(d, {
     owner: "panels",
     cx: 352,
     cy: 238,
-    depth: 36,
-    tip: 4,
+    depth: 38,
+    tip: 7,
+    slope: -4,
+    holes: [vent],
     outline: [
       [306, 221],
       [333, 208],
       [361, 202],
-      [428, 204],
-      [412, 216],
-      [395, 226],
-      [380, 248],
-      [372, 274],
-      [369, 294],
-      [366, 313],
-      [345, 310],
-      [342, 278],
-      [336, 252],
-      [324, 243],
+      [428, 200],
+      [419, 217],
+      [399, 228],
+      [389, 242],
+      [383, 277],
+      [380, 300],
+      [374, 321],
+      [346, 319],
+      [332, 292],
+      [327, 269],
+      [316, 252],
+      [297, 242],
+      [287, 236],
     ],
     graphics: [
       [
@@ -1024,13 +967,32 @@ function race(ctx) {
       ],
     ],
   });
+  ctx.b.decal("rr-flank", "SRK", "italic bold 108px Arial", "#da343f");
   for (const s of [-1, 1]) {
+    const owner = flank(s);
+    d.skin("rr-duct", vent, s, (x, y) => lower(x, y) - 5, {
+      n: 5,
+      thickness: 1.1,
+      owner,
+    });
+    for (const x of [365, 371])
+      d.tube(
+        "plastic",
+        [
+          [x, 238],
+          [x - 1, 252],
+          [x - 4, 266],
+        ].map(([x, y]) => [x, y, s * (lower(x, y) - 2.1)]),
+        0.97,
+        12,
+        owner,
+      );
     textDecal(
       ctx,
       "SRK",
       "rr-flank",
-      [370, 195, upper(370, 195) + 1.1],
-      33,
+      [356, 188, upper(356, 188) + 2.1],
+      38,
       10,
       s,
       flank(s),
@@ -1108,32 +1070,6 @@ function race(ctx) {
       ],
     ],
   });
-  headlight(d, {
-    x: 473,
-    y: 197,
-    width: 30,
-    height: 35,
-    rake: 27,
-    form: "sport",
-    depth: 16,
-  });
-  screen(
-    d,
-    [
-      [449, 169, 24],
-      [443, 144, 26],
-      [429, 121, 24],
-      [411, 103, 20],
-      [390, 83, 12],
-    ],
-    "nose",
-  );
-  controls(d, {
-    base: [392, 147],
-    ends: [-12, -11, 55],
-    mirrors: false,
-    noGauge: false,
-  });
   fender(
     d,
     "fender",
@@ -1159,24 +1095,16 @@ function race(ctx) {
     ],
   );
   exhaust(d, {
-    from: [231, 314, 20],
-    to: [190, 302, 26],
-    width: 8.4,
+    from: [241, 316, 21],
+    to: [209, 306, 29],
+    width: 6.4,
     pipe: [
       [266, 315, 10],
       [249, 317, 14],
-      [232, 314, 20],
+      [241, 316, 21],
     ],
   });
-  d.loft(
-    "red",
-    [
-      [69, 134, 136, 3],
-      [84, 140, 144, 12],
-      [104, 148, 155, 17],
-    ],
-    0.57,
-  );
+  buildSrk450Stop(ctx);
   plate(d, [
     [40, 181, 186, 7],
     [50, 177, 182, 10],
@@ -1586,9 +1514,10 @@ export function createQjStudioBike(m) {
     {
       ...profile,
       description:
+        profile.description ??
         "Reconstrucción exterior de la QJMOTOR " +
-        m.model +
-        " de Colombia. El perfil de la carrocería sigue las fotos del distribuidor, con las medidas de batalla y neumáticos de la ficha.",
+          m.model +
+          " de Colombia. El perfil de la carrocería sigue las fotos del distribuidor, con las medidas de batalla y neumáticos de la ficha.",
     },
     builders[profile.body],
   );
