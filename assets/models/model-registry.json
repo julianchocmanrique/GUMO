@@ -6708,7 +6708,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "comparisonSheet": "docs/modeling/comparativas/cbr500r-2025-grand-prix-red.webp",
@@ -8763,7 +8763,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "comparisonSheet": "docs/modeling/comparativas/ninja-500-abs-2025.webp",
@@ -10225,7 +10225,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "comparisonSheet": "docs/modeling/comparativas/z500-2025-grafeno.webp",
@@ -18145,7 +18145,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "diagnosis": "La implementación de la familia dependía de paneles y chasis reutilizados. Se separaron la cara, el asiento, las ruedas y la transmisión visibles según las fotos de la edición.",
@@ -51820,7 +51820,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "comparisonSheet": "docs/modeling/comparativas/nmax-connected-bub1.webp",
@@ -58899,7 +58899,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "comparisonSheet": "docs/modeling/comparativas/r6-2006-blanco-rojo.webp",
@@ -59855,7 +59855,7 @@
           "detalle-frontal",
           "geometria-neutra"
         ],
-        "timingRevision": "carga diferida actual"
+        "timingRevision": "línea base previa a la comprobación del cargador final"
       },
       "visualReview": {
         "diagnosis": "Las superficies de la primera reconstrucción R6 se compartían con perfiles simplificados. Faltaba separar las formas por generación y la carrocería del acabado anual.",
