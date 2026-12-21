@@ -289,7 +289,7 @@ function disk(ctx, x, r, z, s, front) {
   d.disc("black", cx, cy, (z + 3.65) * s, 2.25, 1.1, 16);
 }
 function wheel(ctx, x, tyre, front) {
-  const { d, e, scale } = ctx,
+  const { b, d, e, scale } = ctx,
     r = tyre.radius / (scale * 1000),
     rim = tyre.rim / (scale * 1000),
     w = tyre.width / (2000 * scale);
@@ -304,13 +304,19 @@ function wheel(ctx, x, tyre, front) {
     [w * 0.96, rim + 3],
     [w * 0.83, rim - 0.6],
   ];
-  turning(ctx, "rubber", x, [
-    ...half
-      .slice(1)
-      .reverse()
-      .map(([z, r]) => [-z, r]),
-    ...half,
-  ]);
+  const tireId = front ? "front-tire" : "rear-tire";
+  b.mechanic(tireId, () =>
+    turning(ctx, "rubber", x, [
+      ...half
+        .slice(1)
+        .reverse()
+        .map(([z, r]) => [-z, r]),
+      ...half,
+      [w * 0.8, rim - 2.6],
+      [-w * 0.8, rim - 2.6],
+      [-w * 0.83, rim - 0.6],
+    ]),
+  );
   const face = [
     [0, rim - 4.6],
     [axleWidth * 0.57, rim - 3.9],
@@ -328,12 +334,14 @@ function wheel(ctx, x, tyre, front) {
     ...face,
   ]);
   if (e.rimStripe)
-    for (const s of [-1, 1])
-      turning(ctx, e.rimStripe === "metal" ? "polish" : "graphic", x, [
-        [s * axleWidth * 0.995, rim - 0.5],
-        [s * axleWidth, rim + 0.15],
-        [s * axleWidth * 1.01, rim + 0.2],
-      ]);
+    b.mechanic(key, () => {
+      for (const s of [-1, 1])
+        turning(ctx, e.rimStripe === "metal" ? "polish" : "graphic", x, [
+          [s * axleWidth * 0.995, rim - 0.5],
+          [s * axleWidth, rim + 0.15],
+          [s * axleWidth * 1.01, rim + 0.2],
+        ]);
+    });
   const spokes = e.wire ? 36 : (e.spokes ?? 5);
   for (let j = 0; j < spokes; j++) {
     const a = (turn * j) / spokes + 0.16;
@@ -401,6 +409,7 @@ function wheel(ctx, x, tyre, front) {
           "rubber",
           new T.BoxGeometry(5.4 * scale, 2.45 * scale, w * 0.63 * scale),
         );
+        block.userData.mechanicalId = tireId;
         block.position.copy(
           ctx.world([x + sin(a) * rr, 288 - cos(a) * rr, col * w * 0.62]),
         );
@@ -798,7 +807,7 @@ function engine(ctx) {
       0.48,
     );
   }
-  d = componentTools(b, drawing, e.body === "race" ? "headers" : "exhaust");
+  d = componentTools(b, drawing, "headers");
   if (e.forwardHeader !== false)
     for (let j = 0; j < e.cyl; j++) {
       const width = e.cyl > 1 ? Math.min(17, engineSide * 0.7) : 0,

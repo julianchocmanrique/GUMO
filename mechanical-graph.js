@@ -99,16 +99,12 @@ const definitions = {
     "transmisión cadena correa cardán corona",
   ],
   cvt: ["Conjunto CVT", "drivetrain", "variador transmisión automática"],
-  "front-wheel": [
-    "Rueda delantera",
-    null,
-    "llanta delantera rin delantero neumático delantero",
-  ],
-  "rear-wheel": [
-    "Rueda trasera",
-    null,
-    "llanta trasera rin trasero neumático trasero",
-  ],
+  "front-wheel": ["Rueda delantera", null, "llanta delantera rueda frontal"],
+  "rear-wheel": ["Rueda trasera", null, "llanta trasera rueda posterior"],
+  "front-tire": ["Neumático delantero", "front-wheel", "goma caucho cubierta"],
+  "rear-tire": ["Neumático trasero", "rear-wheel", "goma caucho cubierta"],
+  "front-rim": ["Rin delantero", "front-wheel", "aro rueda delantera"],
+  "rear-rim": ["Rin trasero", "rear-wheel", "aro rueda trasera"],
   "front-brake": ["Freno delantero", "front-wheel", "frenos delanteros"],
   "rear-brake": ["Freno trasero", "rear-wheel", "frenos traseros"],
   "front-disc": [
@@ -165,6 +161,12 @@ const internal = [
   ["valves", "Válvulas", "válvula valvula válvulas de admisión"],
 ];
 const graphByRoot = new WeakMap();
+const componentSpecs = {
+  "front-tire": /(?:llanta|neumático).*delanter/i,
+  "rear-tire": /(?:llanta|neumático).*traser/i,
+  "front-brake": /freno.*delanter/i,
+  "rear-brake": /freno.*traser/i,
+};
 const fans = ["cooling-fan", "left-cooling-fan", "right-cooling-fan"];
 
 function formGroups(root) {
@@ -409,6 +411,10 @@ export function buildMechanicalGraph(bike, moto) {
       ? "exterior"
       : "modeled";
     const edition = moto.model + " " + moto.year;
+    const pattern = componentSpecs[id];
+    const spec =
+      pattern &&
+      Object.entries(moto.specs || {}).find(([name]) => pattern.test(name));
     component.description =
       id === "engine"
         ? "Conjunto exterior del motor de la " +
@@ -419,6 +425,8 @@ export function buildMechanicalGraph(bike, moto) {
           " en la " +
           edition +
           ".";
+    if (spec)
+      component.description = spec[1] + " según la ficha de la edición.";
   }
   if (components.has("engine")) {
     for (const [id, label, aliases] of internal)

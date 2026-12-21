@@ -191,7 +191,17 @@ export function rallyTools(b, projection = point, scale = unit) {
     disc("rallyWasher", x, y, z, r * 1.25, 0.85, 15);
     disc("rallyMetal", x, y, z + 0.6 * side, r, 0.75, 6);
   }
-  return { rod, disc, tube, oval, grid, loft, skin, bolt, mechanic: b.mechanic };
+  return {
+    rod,
+    disc,
+    tube,
+    oval,
+    grid,
+    loft,
+    skin,
+    bolt,
+    mechanic: b.mechanic,
+  };
 }
 
 export function makeKoveWheel(
@@ -208,7 +218,8 @@ export function makeKoveWheel(
   } = {},
 ) {
   const group = new THREE.Group();
-  group.userData.mechanicalId = front ? "front-wheel" : "rear-wheel";
+  const end = front ? "front" : "rear";
+  group.userData.mechanicalId = end + "-wheel";
   group.name = front
     ? "Rueda delantera 21 pulgadas"
     : "Rueda trasera 18 pulgadas";
@@ -243,7 +254,9 @@ export function makeKoveWheel(
   );
   const tireG = new THREE.LatheGeometry(profile, 96);
   tireG.rotateX(Math.PI / 2);
-  mesh("rallyRubber", tireG).name = "Carcasa del neumático";
+  const tyre = mesh("rallyRubber", tireG);
+  tyre.name = "Carcasa del neumático";
+  tyre.userData.mechanicalId = end + "-tire";
   // Alternating crown and shoulder blocks: broad truncated, chamfered lugs
   // follow the radial profile; the narrow front uses a different tread pitch.
   const rows = streetTread ? 0 : adventure ? 48 : front ? 43 : 37,
@@ -271,6 +284,7 @@ export function makeKoveWheel(
       tread.setMatrixAt(k++, dummy.matrix);
     }
   tread.name = "Tacos alternos de campo";
+  tread.userData.mechanicalId = end + "-tire";
   tread.instanceMatrix.needsUpdate = true;
   if (rows) group.add(tread);
   else lug.dispose();
@@ -305,8 +319,7 @@ export function makeKoveWheel(
     g.rotateX(Math.PI / 2);
     const m = mesh(k, g);
     m.position.z = z;
-    m.userData.mechanicalId = k === "rallySprocket" ? "drivetrain" :
-      front ? "front-disc" : "rear-disc";
+    m.userData.mechanicalId = end + "-rim";
     return m;
   };
   axis("rallyCast", 0.034, 0.034, front ? 0.091 : 0.124, 0);
@@ -349,6 +362,8 @@ export function makeKoveWheel(
   }
   sp.name = "Radios cruzados";
   nipples.name = "Cabecillas";
+  sp.userData.mechanicalId = end + "-rim";
+  nipples.userData.mechanicalId = end + "-rim";
   group.add(sp, nipples);
   function perforated(k, ro, ri, z, holes, count, wave = 0, teeth = 0) {
     const s = new THREE.Shape();
@@ -389,6 +404,14 @@ export function makeKoveWheel(
     g.translate(0, 0, -0.00175);
     const m = mesh(k, g);
     m.position.z = z;
+    m.userData.mechanicalId =
+      k === "rallySprocket"
+        ? "drivetrain"
+        : front && adventure
+          ? z < 0
+            ? "front-disc-left"
+            : "front-disc-right"
+          : end + "-disc";
   }
   if (front && adventure) {
     for (const z of [-0.06, 0.06]) {
@@ -452,7 +475,9 @@ export function makeKoveWheel(
         12,
         0.004,
       );
-    else axis("rallyCast", 0.071, 0.071, 0.066, 0.022).userData.mechanicalId = "rear-drum";
+    else
+      axis("rallyCast", 0.071, 0.071, 0.066, 0.022).userData.mechanicalId =
+        "rear-drum";
     perforated(
       "rallySprocket",
       0.114,

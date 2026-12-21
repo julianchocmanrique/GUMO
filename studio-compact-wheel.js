@@ -40,20 +40,23 @@ export function studioCompactWheel(
     mesh.position.copy(d.point([x, y]));
   };
   b.mechanic(wheel, () => {
-    ring("tire", [
-      [bead, -half * 0.73],
-      [bead + h * 0.18, -half * 0.92],
-      [bead + h * 0.42, -half],
-      [bead + h * 0.74, -half * 0.84],
-      [bead + h * 0.95, -half * 0.49],
-      [radius, 0],
-      [bead + h * 0.95, half * 0.49],
-      [bead + h * 0.74, half * 0.84],
-      [bead + h * 0.42, half],
-      [bead + h * 0.18, half * 0.92],
-      [bead, half * 0.73],
-      [bead, -half * 0.73],
-    ]);
+    const tireId = brake + "-tire";
+    b.mechanic(tireId, () =>
+      ring("tire", [
+        [bead, -half * 0.73],
+        [bead + h * 0.18, -half * 0.92],
+        [bead + h * 0.42, -half],
+        [bead + h * 0.74, -half * 0.84],
+        [bead + h * 0.95, -half * 0.49],
+        [radius, 0],
+        [bead + h * 0.95, half * 0.49],
+        [bead + h * 0.74, half * 0.84],
+        [bead + h * 0.42, half],
+        [bead + h * 0.18, half * 0.92],
+        [bead, half * 0.73],
+        [bead, -half * 0.73],
+      ]),
+    );
     ring(rim, [
       [bead, -bed],
       [bead + 1.2, -bed],
@@ -81,15 +84,17 @@ export function studioCompactWheel(
       d.disc("hardware", x, y, s * (bed + 1.1), hub * 0.5, 2.6, 18);
       for (let i = 0; i < 30; i++) {
         const a = (tau * (i + (s === 1 ? 0.36 : 0))) / 30;
-        d.tube(
-          "tread",
-          [
-            circle(radius - 0.06, a, s * half * 0.15),
-            circle(radius - h * 0.057, a + 0.065, s * half * 0.39),
-            circle(radius - h * 0.159, a + 0.112, s * half * 0.62),
-          ],
-          0.21,
-          5,
+        b.mechanic(tireId, () =>
+          d.tube(
+            "tread",
+            [
+              circle(radius - 0.06, a, s * half * 0.15),
+              circle(radius - h * 0.057, a + 0.065, s * half * 0.39),
+              circle(radius - h * 0.159, a + 0.112, s * half * 0.62),
+            ],
+            0.21,
+            5,
+          ),
         );
       }
     }

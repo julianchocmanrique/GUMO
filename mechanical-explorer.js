@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.js";
 import { buildMechanicalGraph } from "./mechanical-graph.js";
-import { assemblyOffsets } from "./mechanical-overview.js";
+import { assemblyViews } from "./mechanical-overview.js";
 
 const availability = {
   modeled: "Disponible en 3D",
@@ -200,7 +200,7 @@ export function mountMechanicalExplorer({
     .setFromObject(bike.root)
     .getSize(new THREE.Vector3());
   const length = Math.max(0.01, bounds.length());
-  const overviewOffsets = assemblyOffsets(groups, bounds, moto.category);
+  const views = assemblyViews(groups, bounds, moto.category);
   const overview = { id: "overview", nodes: [...baseline.keys()] };
   const initialPan = orbit.enablePan;
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -308,6 +308,25 @@ export function mountMechanicalExplorer({
   const stableActions = element("div", "gme-stable-actions");
   const viewAssembly = action("Vista de ensamble", "overview", showOverview);
   const separation = element("div", "gme-separation");
+  const systems = element("select", "gme-systems");
+  systems.id = panelId + "-systems";
+  const systemsLabel = element("label", "gme-label", "Conjunto a separar");
+  systemsLabel.htmlFor = systems.id;
+  for (const [id, view] of views) systems.add(new Option(view.label, id));
+  const assemblyParts = element("div", "gme-assembly-parts");
+  assemblyParts.setAttribute("role", "group");
+  assemblyParts.setAttribute("aria-label", "Piezas que se separan");
+  on(assemblyParts, "click", (event) => {
+    const id = event.target.closest("button")?.dataset.mechanicalAssemblyPart;
+    if (id) confirm(id);
+  });
+  on(systems, "change", () => {
+    if (!overviewActive) return;
+    selection = null;
+    onSelection?.();
+    hideHighlight();
+    moveOverview();
+  });
   const separationLabel = element("label", "gme-label", "Separación de piezas");
   const range = element("input");
   range.id = panelId + "-separation";
@@ -319,7 +338,19 @@ export function mountMechanicalExplorer({
   separationLabel.htmlFor = range.id;
   const separationValue = element("output");
   separationValue.setAttribute("for", range.id);
-  separation.append(separationLabel, separationValue, range);
+  const overviewFrame = action("Reencuadrar conjunto", "overview-frame", () => {
+    const view = fit(overview, overviewTargets(1), true);
+    if (view) transition({ cameraEnd: view, time: 330 });
+  });
+  separation.append(
+    systemsLabel,
+    systems,
+    separationLabel,
+    separationValue,
+    range,
+    assemblyParts,
+    overviewFrame,
+  );
   on(range, "input", () => {
     if (!overviewActive || range.disabled) return;
     cancelTransition();
@@ -362,6 +393,7 @@ export function mountMechanicalExplorer({
       exposedId: exposureId,
       isolatedId,
       overviewActive,
+      assemblyView: overviewActive ? systems.value : null,
       hiddenIds: Array.from(hidden),
     };
   }
@@ -376,11 +408,17 @@ export function mountMechanicalExplorer({
     stage.dataset.mechanicalState = active ? state : "mounted";
     stage.dataset.mechanicalIsolated = isolatedId ?? "";
     stage.dataset.mechanicalOverview = active && overviewActive ? "true" : "";
-    viewAssembly.hidden = !overviewOffsets.size;
+    viewAssembly.hidden = !views.size;
     viewAssembly.setAttribute("aria-pressed", String(overviewActive));
     separation.hidden = !overviewActive;
     range.disabled = state === "opening-overview";
+    overviewFrame.disabled = range.disabled;
     separationValue.textContent = `${range.value} %`;
+    for (const item of assemblyParts.children)
+      item.setAttribute(
+        "aria-pressed",
+        String(item.dataset.mechanicalAssemblyPart === selection),
+      );
     detail.hidden = !selected;
     if (selected) {
       currentPath.textContent = pathFor(selected);
@@ -682,7 +720,7 @@ export function mountMechanicalExplorer({
     );
     const direction = (
       fullAssembly
-        ? new THREE.Vector3(0.25, 0.32, 1)
+        ? views.get(systems.value).direction.clone()
         : standardAngle
           ? (graph.view(component.id)?.clone() ??
             new THREE.Vector3(0.35, 0.25, 1))
@@ -802,7 +840,7 @@ export function mountMechanicalExplorer({
   }
   const posesFor = (id) => posesFromOffsets(id ? graph.exposure(id) : null);
   const overviewTargets = (strength) =>
-    posesFromOffsets(overviewOffsets, strength);
+    posesFromOffsets(views.get(systems.value).offsets, strength);
 
   function transition({
     targets = new Map(),
@@ -913,6 +951,12 @@ export function mountMechanicalExplorer({
       publish(`${component.label}. El interior sigue pendiente en 3D.`);
       return { status: "documented" };
     }
+    if (overviewActive && state === "overview") {
+      relatedHidden(component);
+      syncVisibility();
+      publish(component.label + " seleccionado");
+      return focusInOverview(component);
+    }
     if (graph.ensureComponent) {
       state = "preparing";
       publish("Preparando " + component.label);
@@ -967,6 +1011,7 @@ export function mountMechanicalExplorer({
     const part = components.get(id);
     if (!active || !physical(part))
       return Promise.resolve({ status: "unavailable" });
+    if (overviewActive && state === "overview") return focusInOverview(part);
     if (state === "assembling" || exposureId !== id)
       return inspectComponent(id);
     const targets = motion ? posesFor(isolatedId ? null : id) : null;
@@ -978,6 +1023,18 @@ export function mountMechanicalExplorer({
     return transition({
       cameraEnd: view,
       time: 320,
+      after: () => {
+        startHighlight();
+        publish(part.label + " enfocado");
+      },
+    });
+  }
+  function focusInOverview(part) {
+    const view = fit(part, null, false);
+    if (!view) return Promise.resolve({ status: "unavailable" });
+    return transition({
+      cameraEnd: view,
+      time: 330,
       after: () => {
         startHighlight();
         publish(part.label + " enfocado");
@@ -1087,9 +1144,30 @@ export function mountMechanicalExplorer({
     completedExposure = completedIsolation = null;
     hidden.clear();
     syncVisibility();
-    state = "opening-overview";
     if (compactQuery.matches) expandBrowser(false);
-    publish("Vista de ensamble");
+    return moveOverview();
+  }
+
+  function moveOverview() {
+    const selectedView = views.get(systems.value);
+    overview.nodes = ["front", "rear"].includes(systems.value)
+      ? Array.from(selectedView.offsets.keys(), (id) => groups.get(id))
+      : [...baseline.keys()];
+    assemblyParts.replaceChildren();
+    if (systems.value !== "all")
+      for (const id of selectedView.offsets.keys()) {
+        if (
+          ["front-wheel", "rear-wheel"].includes(id) &&
+          selectedView.offsets.has(id.replace("wheel", "rim"))
+        )
+          continue;
+        const item = action(components.get(id).label, "assembly-part");
+        item.dataset.mechanicalAssemblyPart = id;
+        assemblyParts.append(item);
+      }
+    assemblyParts.hidden = !assemblyParts.children.length;
+    state = "opening-overview";
+    publish(selectedView.label + " · Vista de ensamble");
     return transition({
       targets: overviewTargets(range.valueAsNumber / 100),
       cameraEnd: fit(overview, overviewTargets(1), true),

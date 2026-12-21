@@ -342,13 +342,16 @@ function wheel(b, d, front) {
     [w * 0.17, rad - 0.3],
     [0, rad],
   ];
-  d.turning(tireMaterial(b, front), x, y, [
-    ...q,
-    ...q
-      .slice(0, -1)
-      .reverse()
-      .map(([z, r]) => [-z, r]),
-  ]);
+  const tireId = front ? "front-tire" : "rear-tire";
+  b.mechanic(tireId, () =>
+    d.turning(tireMaterial(b, front), x, y, [
+      ...q,
+      ...q
+        .slice(0, -1)
+        .reverse()
+        .map(([z, r]) => [-z, r]),
+    ]),
+  );
   const face = [
     [lip - 4, 192],
     [lip - 1, 196],

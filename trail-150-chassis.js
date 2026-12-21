@@ -6,6 +6,9 @@ const up = new T.Vector3(0, 1, 0);
 
 function wheel(b, data, front) {
   const group = new T.Group();
+  const end = front ? "front" : "rear";
+  const rimId = end + "-rim";
+  const tireId = end + "-tire";
   const width = front ? 0.09 : 0.11;
   const bead = ((front ? 19 : 17) * 0.0254) / 2;
   const radius = bead + width * 0.9;
@@ -54,7 +57,7 @@ function wheel(b, data, front) {
       bead + (radius - bead - 0.0045) * h,
       w * width * 0.5,
     ]),
-  );
+  ).userData.mechanicalId = tireId;
   const rimWidth = front ? 0.023 : 0.032;
   const section = [
     [1, 0.002],
@@ -84,6 +87,7 @@ function wheel(b, data, front) {
     rows * 5,
   );
   lugs.name = "Bandas de rodadura";
+  lugs.userData.mechanicalId = tireId;
   group.add(lugs);
   const dummy = new T.Object3D();
   for (let i = 0; i < rows; i++) {
@@ -111,10 +115,34 @@ function wheel(b, data, front) {
   lugs.computeBoundingBox();
   const hub = !front && data.rearBrake === "drum" ? 0.069 : 0.042;
   const flange = front ? 0.037 : 0.046;
-  cylinder("cast-dark", hub, flange * 2, 0);
+  const drum = !front && data.rearBrake === "drum";
+  const hubId = drum ? "rear-drum" : rimId;
+  cylinder("cast-dark", hub, flange * 2, 0).userData.mechanicalId = hubId;
   for (const s of [-1, 1]) {
-    cylinder("cast-dark", hub + 0.004, 0.011, s * flange);
-    cylinder("steel", 0.019, 0.017, s * (flange + 0.018));
+    cylinder(
+      "cast-dark",
+      hub + 0.004,
+      0.011,
+      s * flange,
+    ).userData.mechanicalId = hubId;
+    cylinder(
+      "steel",
+      0.019,
+      0.017,
+      s * (flange + 0.018),
+    ).userData.mechanicalId = rimId;
+  }
+  if (drum) {
+    cylinder("cast-dark", 0.058, 0.009, flange + 0.012).userData.mechanicalId =
+      "rear-drum";
+    const lever = mesh(
+      "steel",
+      new T.BoxGeometry(0.009, 0.052, 0.007),
+      flange + 0.023,
+    );
+    lever.rotation.z = -0.31;
+    lever.position.set(0.026, -0.027, flange + 0.023);
+    lever.userData.mechanicalId = "rear-drum";
   }
   const spokes = new T.InstancedMesh(
     new T.CylinderGeometry(1, 1, 1, 7),
@@ -122,6 +150,7 @@ function wheel(b, data, front) {
     36,
   );
   spokes.name = "Radios cruzados";
+  spokes.userData.mechanicalId = rimId;
   for (let i = 0; i < 36; i++) {
     const s = i % 2 ? 1 : -1;
     const a = (i * tau) / 36;
@@ -146,8 +175,10 @@ function wheel(b, data, front) {
   spokes.computeBoundingBox();
   group.add(spokes);
   if (front || data.rearBrake === "disc") {
+    const side = front && road ? -1 : 1;
     const r = front ? (road ? 0.1225 : 0.12) : 0.11,
-      z = front ? 0.056 : 0.067;
+      z = side * (front ? 0.056 : 0.067);
+    const rotorStart = group.children.length;
     const shape = new T.Shape();
     for (let i = 0; i < 80; i++) {
       const a = (i * tau) / 80;
@@ -185,23 +216,67 @@ function wheel(b, data, front) {
       );
       arm.position.set(r * 0.49 * Math.cos(a), r * 0.49 * Math.sin(a), z);
       arm.rotation.z = a;
-      const screw = cylinder("steel", 0.007, 0.007, z + 0.004, 10);
+      const screw = cylinder("steel", 0.007, 0.007, z + side * 0.004, 10);
       screw.position.x = r * 0.57 * Math.cos(a);
       screw.position.y = r * 0.57 * Math.sin(a);
     }
-    const caliper = mesh(
-      "cast-dark",
-      new T.BoxGeometry(0.044, 0.074, 0.044),
-      z + 0.012,
-    );
-    caliper.position.x = front ? -0.091 : 0.05;
-    caliper.position.y = front ? 0.071 : 0.098;
-    caliper.rotation.z = front ? -0.51 : 0.42;
     if (road && front) {
-      const abs = cylinder("steel", 0.077, 0.002, z + 0.006, 64);
-      const center = cylinder("cast-dark", 0.057, 0.002, z + 0.008, 32);
-      abs.renderOrder = center.renderOrder = 1;
+      const ring = new T.Shape();
+      ring.absarc(0, 0, 0.077, 0, tau, false);
+      const bore = new T.Path();
+      bore.absarc(0, 0, 0.057, 0, tau, true);
+      ring.holes.push(bore);
+      for (let i = 0; i < 40; i++) {
+        const a = (i * tau) / 40;
+        const slot = new T.Path();
+        slot.absarc(
+          0.0675 * Math.cos(a),
+          0.0675 * Math.sin(a),
+          0.0027,
+          0,
+          tau,
+          true,
+        );
+        ring.holes.push(slot);
+      }
+      mesh(
+        "steel",
+        new T.ExtrudeGeometry(ring, {
+          depth: 0.0019,
+          bevelEnabled: false,
+          curveSegments: 6,
+        }),
+        z - 0.008,
+      );
     }
+    for (const item of group.children.slice(rotorStart))
+      item.userData.mechanicalId = end + "-disc";
+    const caliper = new T.Shape(
+      [
+        [-19, -32],
+        [7, -35],
+        [20, -24],
+        [22, 4],
+        [15, 31],
+        [-4, 37],
+        [-21, 22],
+        [-23, -10],
+      ].map(([x, y]) => new T.Vector2(x / 1000, y / 1000)),
+    );
+    const assembly = mesh(
+      "cast-dark",
+      new T.ExtrudeGeometry(caliper, {
+        depth: 0.027,
+        bevelEnabled: true,
+        bevelSegments: 2,
+        bevelSize: 0.003,
+      }),
+      z + side * 0.013 - 0.015,
+    );
+    assembly.position.x = front ? -0.091 : 0.05;
+    assembly.position.y = front ? 0.071 : 0.098;
+    assembly.rotation.z = front ? -0.51 : 0.42;
+    assembly.userData.mechanicalId = end + "-caliper";
   }
   group.name = front ? "Rueda delantera 19 in" : "Rueda trasera 17 in";
   group.position.set(((front ? 1 : -1) * data.wheelbase) / 2, radius, 0);

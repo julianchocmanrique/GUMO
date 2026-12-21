@@ -14,7 +14,8 @@ function wheel(b,drawing,at,unit,front){
     const g=new THREE.LatheGeometry(section.map(([rr,z])=>new THREE.Vector2(rr*unit,z*unit)),84);
     g.rotateX(Math.PI/2);const m=b.add(k,g);m.position.copy(at([x,y,0]));
   }
-  ring("cbRubber",[[bead-1,-half*.72],[bead+1,-half*.84],[bead+7,-half],[r-8,-half*.94],[r-3,-half*.64],[r-.4,-half*.25],[r,0],[r-.4,half*.25],[r-3,half*.64],[r-8,half*.94],[bead+7,half],[bead+1,half*.84],[bead-1,half*.72],[bead-1,-half*.72]]);
+  const tireId = front ? "front-tire" : "rear-tire";
+  b.mechanic(tireId, () => ring("cbRubber",[[bead-1,-half*.72],[bead+1,-half*.84],[bead+7,-half],[r-8,-half*.94],[r-3,-half*.64],[r-.4,-half*.25],[r,0],[r-.4,half*.25],[r-3,half*.64],[r-8,half*.94],[bead+7,half],[bead+1,half*.84],[bead-1,half*.72],[bead-1,-half*.72]]));
   ring(rim,[[bead+1,-half*.80],[bead+2,-half*.76],[bead+1,-half*.72],[bead-3,-half*.67],[bead-5,-half*.44],[bead-5,half*.44],[bead-3,half*.67],[bead+1,half*.72],[bead+2,half*.76],[bead+1,half*.80],[bead-2,half*.77],[bead-7,half*.40],[bead-7,-half*.40],[bead-2,-half*.77],[bead+1,-half*.80]]);
   for(const s of [-1,1]){
     const vv=[],ii=[];
@@ -23,7 +24,7 @@ function wheel(b,drawing,at,unit,front){
       for(const e of [-.0035,.0035]){const a=TAU*(i+(s>0?.38:0))/39+f*.072+f*f*.042+e;vv.push(...at(polar(rr,a,z)).toArray())}
       if(j<8){const k=(i*9+j)*2;ii.push(k,k+1,k+3,k,k+3,k+2)}
     }
-    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(vv,3));g.setIndex(ii);g.computeVertexNormals();b.add("cbShadow",g);
+    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(vv,3));g.setIndex(ii);g.computeVertexNormals();b.mechanic(tireId, () => b.add("cbShadow",g));
   }
   for(let i=0;i<5;i++){
     const a=i*TAU/5+.24;
@@ -32,9 +33,9 @@ function wheel(b,drawing,at,unit,front){
       d.tube(rim,[polar(31,a+.15,0),polar(45,a+.19+sign*.11,1),polar(62,a+.19+sign*.20,1.7),polar(bead-4,a+.15+sign*.25,1.8)],2.05,14);
   }
   d.disc(rim,x,y,0,10.7,half*1.65,32);
-  const discId = front ? "front-disc" : "rear-disc";
-  d = componentTools(b, drawing, discId);
   for(const s of front?[-1,1]:[1]){
+    const discId = front ? (s < 0 ? "front-disc-left" : "front-disc-right") : "rear-disc";
+    d = componentTools(b, drawing, discId);
     const z=s*(half*.82+2), outer=(front?.155:.12)/unit,inner=outer-8.4;
     const sh=new THREE.Shape();sh.absarc(0,0,outer*unit,0,TAU,false);
     const bore=new THREE.Path();bore.absarc(0,0,inner*unit,0,TAU,true);sh.holes.push(bore);
@@ -130,8 +131,8 @@ export function buildCb650Running(b,d,at,unit){
   b.mechanic("rear-wheel", () => wheel(b,d,at,unit,false));
   const swing = componentTools(b, d, "swingarm");
   const fork = componentTools(b, d, "front-suspension");
-  const caliper = componentTools(b, d, "front-caliper");
   for(const s of [-1,1]){
+    const caliper = componentTools(b, d, s < 0 ? "front-caliper-left" : "front-caliper-right");
     const shape=[[123,309],[202,281],[260,261],[291,254],[305,256],[306,265],[279,288],[238,302],[184,313],[129,326],[116,323]];
     swing.skin("cbGraphite",shape,s,(x,y)=>34+(x-120)*.05,{thickness:12,n:5});
     swing.disc("cbMetal",129,313,37*s,5.4,3,6);

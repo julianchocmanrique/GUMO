@@ -104,11 +104,14 @@ function wheel(b, d, project, scale, front, radius) {
       .map(([z, a]) => [half * z, bead + (radius - bead) * a]),
   ];
   const ringCurve = new T.SplineCurve(profile.map((p) => new T.Vector2(...p)));
-  wheelSurface(
-    key,
-    revolved(
-      ringCurve.getPoints(42).map((p) => p.toArray()),
-      104,
+  const tireId = front ? "front-tire" : "rear-tire";
+  b.mechanic(tireId, () =>
+    wheelSurface(
+      key,
+      revolved(
+        ringCurve.getPoints(42).map((p) => p.toArray()),
+        104,
+      ),
     ),
   );
   // Curved tread grooves continue around the whole tyre, independently of
@@ -173,7 +176,7 @@ function wheel(b, d, project, scale, front, radius) {
   groovesGeometry.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
   groovesGeometry.setIndex(idx);
   groovesGeometry.computeVertexNormals();
-  wheelSurface("hcTread", groovesGeometry);
+  b.mechanic(tireId, () => wheelSurface("hcTread", groovesGeometry));
   const bed = front ? 0.04445 : 0.05715;
   wheelSurface(
     rim,
@@ -294,8 +297,13 @@ function wheel(b, d, project, scale, front, radius) {
     g.translate(0, 0, -thickness / 2);
     return wheelSurface(k, g, z);
   }
-  b.mechanic(front ? "front-disc" : "rear-disc", () => {
-    for (const s of front ? [-1, 1] : [1]) {
+  for (const s of front ? [-1, 1] : [1]) {
+    const disc = front
+      ? s < 0
+        ? "front-disc-left"
+        : "front-disc-right"
+      : "rear-disc";
+    b.mechanic(disc, () => {
       const ro = front ? 0.148 : 0.12,
         ri = front ? 0.109 : 0.069,
         z = (front ? 0.06 : 0.075) * s;
@@ -357,8 +365,8 @@ function wheel(b, d, project, scale, front, radius) {
         polarCut(sensor, 0.061, 0.0033, 26);
         metalPlate("hcBlack", sensor, z - 0.0033 * s, 0.0015);
       }
-    }
-  });
+    });
+  }
   if (!front)
     b.mechanic("drivetrain", () => {
       const cog = ring(0.107, 0.032, 41);
@@ -647,14 +655,17 @@ function suspension(b, drawing) {
     d.rod("hcBlack", pos(0.425), pos(1), 6.7, 7.3, 24);
     d.rod("hcDie", pos(0.425), pos(0.45), 7.1, 7.4, 20);
     d.rod("hcSatin", pos(0.97), pos(1.025), 6.6, 6.6, 22);
-    d = componentTools(b, drawing, "front-caliper");
+    d = componentTools(
+      b,
+      drawing,
+      s < 0 ? "front-caliper-left" : "front-caliper-right",
+    );
     d.oval("hcBlack", [657, 448, 22 * s], [6.7, 12.4, 3.5], [0, 0, -0.23]);
     d.oval("hcDie", [655, 448, 25 * s], [5.4, 9.0, 2.4], [0, 0, -0.23]);
     for (const [x, y] of [
       [658, 442],
       [653, 453],
       [647, 447],
-      [697, 460],
     ])
       d.disc("hcBolt", x, y, 27.6 * s, 1.65, 1.6, 7);
     d.tube(
@@ -672,6 +683,7 @@ function suspension(b, drawing) {
       28,
     );
     d = componentTools(b, drawing, "front-suspension");
+    d.disc("hcBolt", 697, 460, 27.6 * s, 1.65, 1.6, 7);
     d.rod("hcDie", [661, 428, 26 * s], [661, 428, 33 * s], 4.9, 5.5, 16);
     d.disc("hcAmber", 661, 428, 34 * s, 4.7, 1.4, 24);
     d.skin(

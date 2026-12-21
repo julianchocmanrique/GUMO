@@ -18,7 +18,7 @@ function surface(group, geometry, material, name, paintId) {
 }
 
 // Torneado de una sección [posición axial, radio] con UV circunferenciales.
-function revolve(profile, segments = 112) {
+function revolve(profile, segments = 112, lastTextureRow = profile.length - 1) {
   const positions = [],
     uvs = [],
     indices = [];
@@ -30,7 +30,7 @@ function revolve(profile, segments = 112) {
     for (let j = 0; j < columns; j++) {
       const [z, r] = profile[j];
       positions.push(r * x, r * y, z);
-      uvs.push(i / segments, j / (columns - 1));
+      uvs.push(i / segments, Math.min(1, j / lastTextureRow));
       if (j === columns - 1 || i === segments) continue;
       const a = i * columns + j;
       indices.push(a, a + columns, a + columns + 1, a, a + columns + 1, a + 1);
@@ -462,7 +462,7 @@ function brushedTrack(radius) {
 function brake(group, front, sign, face, mat, radius, paired = false) {
   const first = group.children.length;
   const end = front ? "front" : "rear";
-  const suffix = paired ? sign < 0 ? "-left" : "-right" : "";
+  const suffix = paired ? (sign < 0 ? "-left" : "-right") : "";
   const inner = radius * (front ? 0.745 : 0.58);
   const z = sign * face,
     track = annulus(radius, inner);
@@ -711,13 +711,23 @@ export function makeR6Wheel({
     );
   const curve = new THREE.SplineCurve(outline);
   const profile = curve.getPoints(52).map((v) => [v.x, v.y]);
+  const lastTextureRow = profile.length - 1;
+  const [innerSide, beadRadius] = profile[0];
+  profile.push(
+    [-innerSide, beadRadius - 0.004],
+    [innerSide, beadRadius - 0.004],
+    profile[0],
+  );
   surface(
     group,
-    revolve(profile, 144),
+    revolve(profile, 144, lastTextureRow),
     tyreRubber(front, tyreMarking),
     "Neumático radial con surcos y flancos",
-  );
+  ).userData.mechanicalId = front ? "front-tire" : "rear-tire";
+  const firstCastPart = group.children.length;
   castWheel(group, front, bead, width, paint, spokes, spokeWidth, spokeLayout);
+  for (const child of group.children.slice(firstCastPart))
+    child.userData.mechanicalId = front ? "front-rim" : "rear-rim";
 
   const mat = {
     track: brushedTrack(front ? frontRotor : rearRotor),
@@ -732,7 +742,15 @@ export function makeR6Wheel({
   };
   if (front) {
     for (const side of frontRotorSides)
-      brake(group, true, side, 0.067, mat, frontRotor, frontRotorSides.length > 1);
+      brake(
+        group,
+        true,
+        side,
+        0.067,
+        mat,
+        frontRotor,
+        frontRotorSides.length > 1,
+      );
   } else {
     brake(group, false, 1, width * 0.48, mat, rearRotor);
     if (finalDrive === "chain") {

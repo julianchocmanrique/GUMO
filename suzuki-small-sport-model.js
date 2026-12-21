@@ -245,7 +245,7 @@ function mechanism(b, d, e) {
         const [x, y] = f ? e.front : e.rear;
         const t = 0.2165 / d.scale,
           actual = e.ground - r / d.scale;
-        b.mechanic(f ? "front-wheel" : "rear-wheel", () => {
+        b.mechanic(f ? "front-rim" : "rear-rim", () => {
           d.tube(
             "rim-line",
             Array.from({ length: 65 }, (_, i) => {

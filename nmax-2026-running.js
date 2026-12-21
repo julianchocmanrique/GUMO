@@ -20,7 +20,8 @@ function wheel(b, drawing, at, unit, front) {
     mesh.position.copy(at([x,y,0]));
     return mesh;
   }
-  ring("tire", [[bead-1,-half*.77],[bead,-half*.88],[bead+4,-half],[radius-7,-half*.94],[radius-2.3,-half*.66],[radius-.4,-half*.3],[radius,0],[radius-.4,half*.3],[radius-2.3,half*.66],[radius-7,half*.94],[bead+4,half],[bead,half*.88],[bead-1,half*.77],[bead-1,-half*.77]]);
+  const tireId = front ? "front-tire" : "rear-tire";
+  b.mechanic(tireId, () => ring("tire", [[bead-1,-half*.77],[bead,-half*.88],[bead+4,-half],[radius-7,-half*.94],[radius-2.3,-half*.66],[radius-.4,-half*.3],[radius,0],[radius-.4,half*.3],[radius-2.3,half*.66],[radius-7,half*.94],[bead+4,half],[bead,half*.88],[bead-1,half*.77],[bead-1,-half*.77]]));
   // Broken water channels sweep progressively off the shoulder rather than
   // projecting road knobs above the scooter tire. They use narrow dark strips.
   for(const side of [-1,1]){

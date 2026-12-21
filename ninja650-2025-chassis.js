@@ -223,14 +223,16 @@ function rolling(b, d, point, unit, front, radius) {
     [radius - 0.0014, width * 0.11],
     [radius, 0],
   ];
-  ring(b, tire, center, [
-    ...half,
-    ...half
-      .slice(0, -1)
-      .reverse()
-      .map(([r, z]) => [r, -z]),
-    [bead, lip * 0.96],
-  ]);
+  b.mechanic(front ? "front-tire" : "rear-tire", () =>
+    ring(b, tire, center, [
+      ...half,
+      ...half
+        .slice(0, -1)
+        .reverse()
+        .map(([r, z]) => [r, -z]),
+      [bead, lip * 0.96],
+    ]),
+  );
   ring(b, key, center, [
     [bead + 0.001, -lip],
     [bead - 0.002, -lip],
@@ -299,10 +301,12 @@ function rolling(b, d, point, unit, front, radius) {
     (front ? 0.185 : 0.215) / unit,
     16,
   );
-  if (front) b.mechanic("front-disc", () => {
-    for (const s of sides) braking(b, center, true, s * 0.064, s);
-  });
-  else {
+  if (front) {
+    for (const s of sides)
+      b.mechanic(s < 0 ? "front-disc-left" : "front-disc-right", () =>
+        braking(b, center, true, s * 0.064, s),
+      );
+  } else {
     b.mechanic("rear-disc", () => braking(b, center, false, 0.083, 1));
     const holes = [circle(30, 0.029)],
       outer = [];
@@ -329,13 +333,14 @@ function rolling(b, d, point, unit, front, radius) {
         ].map(([r, t]) => [r * Math.cos(a + t), r * Math.sin(a + t)]),
       );
     }
-    const m = b.mechanic("drivetrain", () => b.add("nxBolt", drillProfile(outer, holes, 0.005)));
+    const m = b.mechanic("drivetrain", () =>
+      b.add("nxBolt", drillProfile(outer, holes, 0.005)),
+    );
     m.position.copy(center);
     m.position.z = -0.092;
   }
 }
 function frontEnd(b, d) {
-  const caliper = componentTools(b, d, "front-caliper");
   // Conventional 41 mm fork: chrome tubes above the long graphite sliders.
   for (const s of sides) {
     const z = 37 * s;
@@ -374,6 +379,11 @@ function frontEnd(b, d) {
       ],
       1,
       26,
+    );
+    const caliper = componentTools(
+      b,
+      d,
+      s < 0 ? "front-caliper-left" : "front-caliper-right",
     );
     caliper.oval("nxCase", [730, 413, 32 * s], [11, 18, 6], [0, 0, -0.36]);
     caliper.oval("nxGraphite", [724, 420, 34 * s], [11, 11, 4], [0, 0, -0.5]);
@@ -820,7 +830,14 @@ function engineAndExhaust(b, drawing) {
         14.1,
         16,
       );
-    exhaust.rod("nxBronze", [558, 327, 17 * s], [566, 334, 17 * s], 6.1, 6.2, 18);
+    exhaust.rod(
+      "nxBronze",
+      [558, 327, 17 * s],
+      [566, 334, 17 * s],
+      6.1,
+      6.2,
+      18,
+    );
     exhaust.tube(
       "nxBronze",
       [
@@ -1103,10 +1120,19 @@ function engineAndExhaust(b, drawing) {
     ])
       d.disc("nxBolt", x, y, 49 * side, 1.7, 1.6, 8);
   }
-  const coolingFace = (u, v) => [654 - 26 * v - 8 * u * u, 291 + 76 * v, 44 * u];
+  const coolingFace = (u, v) => [
+    654 - 26 * v - 8 * u * u,
+    291 + 76 * v,
+    44 * u,
+  ];
   for (let fin = 0; fin < 31; fin++) {
     const v = fin / 30;
-    d.tube("nxGraphite", [-1, -0.66, -0.33, 0, 0.33, 0.66, 1].map(u => coolingFace(u, v)), 0.68, 14);
+    d.tube(
+      "nxGraphite",
+      [-1, -0.66, -0.33, 0, 0.33, 0.66, 1].map((u) => coolingFace(u, v)),
+      0.68,
+      14,
+    );
   }
   d = exhaust;
   // Broad low 2-into-1 chamber tapering forward, rear-facing mouth on
@@ -1255,7 +1281,9 @@ function engineAndExhaust(b, drawing) {
 export function addNinja650Chassis(b, d, point, unit, frontRadius, rearRadius) {
   b.material("nxRotorSteel", 0xc1c7c9, 0.52, 0.38);
   b.material("nxCastRib", 0x4a4d51, 0.32, 0.49);
-  b.mechanic("front-wheel", () => rolling(b, d, point, unit, true, frontRadius));
+  b.mechanic("front-wheel", () =>
+    rolling(b, d, point, unit, true, frontRadius),
+  );
   b.mechanic("rear-wheel", () => rolling(b, d, point, unit, false, rearRadius));
   b.mechanic("front-suspension", () => frontEnd(b, d));
   drivetrain(b, d);

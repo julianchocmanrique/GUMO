@@ -449,11 +449,34 @@ export function buildTrail150Model(m) {
   rackAndTail(d, data, scale);
   b.finish();
   b.root.name = data.title;
+  const frontBrake =
+    data.id === "xr150l"
+      ? m.sources?.[0]
+      : {
+          label: "Yamaha BBL3 · Disco y pinza delanteros",
+          url: "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2019/09/XTZ150-BBL3_2026.pdf#page=36",
+        };
+  const rearBrake =
+    data.id === "xr150l"
+      ? m.sources?.[0]
+      : {
+          label: "Yamaha BBL3 · Disco y pinza traseros",
+          url: "https://www.incolmotos-yamaha.com.co/wp-content/uploads/2026/10/XTZ150-BBL3_2026.pdf#page=38",
+        };
   return {
     root: b.root,
     parts: b.parts,
     dispose: b.dispose,
     studioLighting: "neutral",
+    mechanicalSources: {
+      "front-brake": frontBrake,
+      "front-disc": frontBrake,
+      "front-caliper": frontBrake,
+      "rear-brake": rearBrake,
+      "rear-disc": rearBrake,
+      "rear-caliper": rearBrake,
+      "rear-drum": rearBrake,
+    },
     description:
       data.id === "xr150l"
         ? "Honda XR150L 2025 White. Geometría reconstruida sobre el perfil de American Honda. Conserva el conjunto de tapas blancas con gráficos azules y rojos, la horquilla negra, el silenciador lateral y el tambor trasero mostrados en la edición estadounidense."
